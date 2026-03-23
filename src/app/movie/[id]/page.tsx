@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
   const title = `${movie.title} (${movie.year}) — MovieCard`
   const description = movie.synopsis
     ? movie.synopsis.slice(0, 160)
-    : `${movie.title} de ${movie.director} (${movie.year}) — ${movie.genre.join(", ")}`
+    : `${movie.title} de ${movie.director} (${movie.year}) — ${(movie.genre ?? []).join(", ")}`
 
   return {
     title,

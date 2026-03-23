@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { LockOpen } from "lucide-react"
 import type { Movie } from "@/types"
 import { Accordion } from "@/components/ui/accordion"
 
@@ -10,7 +11,7 @@ interface MovieUnlockedContentProps {
 
 export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
   const hasContent =
-    movie.anecdotes_post.length > 0 || movie.analysis || movie.influences.length > 0
+    (movie.anecdotes_post && movie.anecdotes_post.length > 0) || movie.analysis || (movie.influences && movie.influences.length > 0)
 
   if (!hasContent) return null
 
@@ -23,7 +24,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
     >
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 rounded-full bg-[var(--accent)]/20 flex items-center justify-center">
-          <span className="text-sm">🔓</span>
+          <LockOpen className="w-4 h-4 text-[var(--accent)]" />
         </div>
         <h2 className="text-xl font-semibold text-[var(--foreground)]">
           Unlocked Content
@@ -43,7 +44,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
       )}
 
       {/* Post-viewing anecdotes (may contain spoilers) */}
-      {movie.anecdotes_post.length > 0 && (
+      {movie.anecdotes_post && movie.anecdotes_post.length > 0 && (
         <section>
           <h3 className="text-lg font-medium text-[var(--foreground)] mb-2">
             Trivia <span className="text-xs text-[var(--muted)]">(contains spoilers)</span>
@@ -63,7 +64,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
       )}
 
       {/* Influences */}
-      {movie.influences.length > 0 && (
+      {movie.influences && movie.influences.length > 0 && (
         <section>
           <h3 className="text-lg font-medium text-[var(--foreground)] mb-2">
             Influences & Legacy

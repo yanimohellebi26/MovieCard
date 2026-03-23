@@ -72,7 +72,7 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
             </span>
           </p>
 
-          {movie.main_cast.length > 0 && (
+          {movie.main_cast && movie.main_cast.length > 0 && (
             <p className="text-sm text-[var(--muted)]">
               Starring{" "}
               <span className="text-[var(--foreground)]">
@@ -132,7 +132,7 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
       )}
 
       {/* Anecdotes (pre-viewing) */}
-      {movie.anecdotes_pre.length > 0 && (
+      {movie.anecdotes_pre && movie.anecdotes_pre.length > 0 && (
         <section>
           <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3">
             Anecdotes
@@ -152,7 +152,7 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
       )}
 
       {/* Influences */}
-      {movie.influences.length > 0 && (
+      {movie.influences && movie.influences.length > 0 && (
         <section>
           <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3">
             Influences
