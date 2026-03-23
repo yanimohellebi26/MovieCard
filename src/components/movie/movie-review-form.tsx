@@ -71,6 +71,7 @@ export function MovieReviewForm({
       }).catch(() => {})
 
       // Generate card after successful review
+      let cardGenerated = false
       try {
         const cardRes = await fetch("/api/cards/generate", {
           method: "POST",
@@ -86,13 +87,17 @@ export function MovieReviewForm({
               card: cardData.card as Card,
               palette: cardData.palette as CardPalette,
             })
+            cardGenerated = true
           }
         }
       } catch {
         // Card generation failure shouldn't block the review success
       }
 
-      router.refresh()
+      // Only refresh if no card reveal — let the user see the animation first
+      if (!cardGenerated) {
+        router.refresh()
+      }
     } catch {
       setError("Connection error")
     } finally {

@@ -56,6 +56,7 @@ export function WatchButton({ movieId, movie, currentStatus }: WatchButtonProps)
       }).catch(() => {})
 
       // Generate card after marking as watched
+      let cardGenerated = false
       try {
         const cardRes = await fetch("/api/cards/generate", {
           method: "POST",
@@ -70,13 +71,17 @@ export function WatchButton({ movieId, movie, currentStatus }: WatchButtonProps)
               card: cardData.card as Card,
               palette: cardData.palette as CardPalette,
             })
+            cardGenerated = true
           }
         }
       } catch {
         // Card generation failure shouldn't block the flow
       }
 
-      router.refresh()
+      // Only refresh if no card reveal to show — refresh unmounts this component
+      if (!cardGenerated) {
+        router.refresh()
+      }
     } catch {
       // Silently fail
     } finally {
