@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Flame } from "lucide-react"
 import type { Streak } from "@/types"
 
 interface StreakDisplayProps {
@@ -14,7 +15,7 @@ export function StreakDisplay({ streak, mode = "full" }: StreakDisplayProps) {
   if (mode === "compact") {
     return (
       <span className="flex items-center gap-1 text-sm">
-        <span className={isActive ? "animate-pulse" : "opacity-50"}>🔥</span>
+        <span className={isActive ? "animate-pulse" : "opacity-50"}><Flame className="w-5 h-5 text-orange-400" /></span>
         <span className="font-semibold text-[var(--foreground)]">
           {streak.current_weekly}
         </span>
@@ -28,9 +29,9 @@ export function StreakDisplay({ streak, mode = "full" }: StreakDisplayProps) {
         <motion.div
           animate={isActive ? { scale: [1, 1.1, 1] } : {}}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="text-4xl"
+          className="flex items-center"
         >
-          🔥
+          <Flame className="w-9 h-9 text-orange-400" />
         </motion.div>
         <div>
           <p className="text-2xl font-bold text-[var(--foreground)]">

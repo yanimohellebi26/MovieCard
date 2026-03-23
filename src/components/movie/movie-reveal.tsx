@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
+import { Clapperboard, Star, Play } from "lucide-react"
 import type { Movie } from "@/types"
 import { formatRuntime } from "@/lib/utils/format"
 import { Button } from "@/components/ui/button"
@@ -37,7 +38,7 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
             />
           ) : (
             <div className="w-full h-full bg-[var(--card-bg)] flex items-center justify-center">
-              <span className="text-6xl">🎬</span>
+              <Clapperboard className="w-16 h-16 text-[var(--muted)]" />
             </div>
           )}
 
@@ -102,7 +103,7 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
             transition={{ delay: 1.1, duration: 0.3, type: "spring" }}
             className="flex items-center justify-center gap-1 mt-2"
           >
-            <span className="text-yellow-400 text-lg">★</span>
+            <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
             <span className="font-semibold text-[var(--foreground)]">
               {movie.imdb_rating}
             </span>
@@ -119,7 +120,8 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
         >
           <Link href={`/movie/${movie.id}`} onClick={onAccept}>
             <Button className="w-full">
-              🎬 I'm watching this tonight
+              <Play className="w-4 h-4 mr-1.5 inline-block" />
+              I'm watching this tonight
             </Button>
           </Link>
 

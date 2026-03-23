@@ -32,7 +32,7 @@ export function BadgeGallery({ achievements }: BadgeGalleryProps) {
               }`}
               title={`${badge.name}: ${badge.description}`}
             >
-              <span className="text-2xl">{badge.icon}</span>
+              <badge.icon className="w-6 h-6 text-[var(--accent)]" />
               <span className="text-[10px] text-center text-[var(--muted)] leading-tight">
                 {badge.name}
               </span>

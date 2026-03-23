@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 import { notFound, redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { getMovieById } from "@/lib/supabase/queries/movies"
@@ -45,7 +46,8 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
             href={`/movie/${movie.id}`}
             className="text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
           >
-            ← Retour à la fiche
+            <ArrowLeft className="w-4 h-4 inline-block mr-1" />
+            Retour à la fiche
           </Link>
           <h1 className="text-2xl font-bold text-[var(--foreground)]">
             {movie.title}

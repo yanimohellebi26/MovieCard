@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Star } from "lucide-react"
 import { cn } from "@/lib/utils/cn"
 
 interface RatingStarsProps {
@@ -12,9 +13,15 @@ interface RatingStarsProps {
 }
 
 const sizeMap = {
-  sm: "text-lg gap-0.5",
-  md: "text-2xl gap-1",
-  lg: "text-3xl gap-1.5",
+  sm: "gap-0.5",
+  md: "gap-1",
+  lg: "gap-1.5",
+}
+
+const iconSizeMap = {
+  sm: "w-4 h-4",
+  md: "w-6 h-6",
+  lg: "w-7 h-7",
 }
 
 export function RatingStars({
@@ -50,7 +57,7 @@ export function RatingStars({
             onMouseEnter={() => !readonly && setHoverValue(starValue)}
             aria-label={`${starValue} sur ${max}`}
           >
-            ★
+            <Star className={cn(iconSizeMap[size], isFilled && "fill-current")} />
           </button>
         )
       })}

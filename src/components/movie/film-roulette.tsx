@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { Dices } from "lucide-react"
 import type { Movie } from "@/types"
 
 interface FilmRouletteProps {
@@ -126,7 +127,7 @@ export function FilmRoulette({ onResult, filters }: FilmRouletteProps) {
                   {selectedGenre}
                 </span>
               ) : (
-                <span className="text-2xl">🎰</span>
+                <Dices className="w-7 h-7 text-[var(--muted)]" />
               )}
             </motion.div>
           </AnimatePresence>

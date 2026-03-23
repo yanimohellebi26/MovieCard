@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import { useAuth } from "@/lib/hooks/use-auth"
 import { useSuggestion } from "@/lib/hooks/use-suggestion"
 import { SuggestionButton } from "@/components/movie/suggestion-button"
@@ -154,7 +155,8 @@ export default function Home() {
               onClick={reset}
               className="mt-6 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             >
-              ← Back
+              <ArrowLeft className="w-4 h-4 inline-block mr-1" />
+              Back
             </motion.button>
           </>
         ) : (
@@ -348,7 +350,8 @@ export default function Home() {
                   href="/login"
                   className="text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
                 >
-                  Sign in to save your progress →
+                  Sign in to save your progress
+                  <ArrowRight className="w-4 h-4 inline-block ml-1" />
                 </Link>
               </motion.div>
             )}

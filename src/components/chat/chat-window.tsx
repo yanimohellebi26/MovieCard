@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect, useCallback } from "react"
+import { Clapperboard } from "lucide-react"
 import { ChatMessage } from "./chat-message"
 import { ChatInput } from "./chat-input"
 import { ChatSuggestions } from "./chat-suggestions"
@@ -146,7 +147,7 @@ export function ChatWindow() {
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4">
         {messages.length === 0 && !isLoading && (
           <div className="text-center py-8">
-            <span className="text-4xl block mb-3">🎬</span>
+            <Clapperboard className="w-10 h-10 text-[var(--muted)] mx-auto mb-3" />
             <p className="text-[var(--muted)] text-sm">
               Hey! I'm your cinema assistant. Ask me about a film,
               request recommendations, or let's talk cinema!

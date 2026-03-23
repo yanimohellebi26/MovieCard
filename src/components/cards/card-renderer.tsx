@@ -1,5 +1,6 @@
 "use client"
 
+import { Clapperboard, Star } from "lucide-react"
 import type { Movie, Rarity } from "@/types"
 import type { CardPalette } from "@/lib/card-engine/palettes"
 import { RARITY_COLORS } from "@/lib/card-engine/constants"
@@ -74,7 +75,7 @@ export function CardRenderer({
                 className="text-xs font-bold px-1.5 py-0.5 rounded"
                 style={{ backgroundColor: `${rarityColor}30`, color: rarityColor }}
               >
-                ★ {movie.imdb_rating}
+                <Star className="w-3 h-3 fill-current inline-block mr-0.5" /> {movie.imdb_rating}
               </span>
             )}
           </div>
@@ -92,7 +93,7 @@ export function CardRenderer({
                 className="w-full h-full flex items-center justify-center"
                 style={{ backgroundColor: palette.tertiary }}
               >
-                <span className={mode === "preview" ? "text-3xl" : "text-5xl"}>🎬</span>
+                <Clapperboard className={mode === "preview" ? "w-8 h-8" : "w-12 h-12"} style={{ color: palette.accent }} />
               </div>
             )}
           </div>
@@ -130,7 +131,7 @@ export function CardRenderer({
                     className={mode === "preview" ? "text-[8px]" : "text-[10px]"}
                     style={{ color: palette.accent }}
                   >
-                    ★
+                    <Star className="w-2.5 h-2.5 fill-current" />
                   </span>
                 ))}
               </div>

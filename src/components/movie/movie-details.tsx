@@ -1,3 +1,4 @@
+import { Clapperboard, Star } from "lucide-react"
 import type { Movie, UserMovie } from "@/types"
 import { formatRuntime } from "@/lib/utils/format"
 import { Accordion } from "@/components/ui/accordion"
@@ -25,7 +26,7 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
               />
             ) : (
               <div className="w-full h-full bg-[var(--card-bg)] flex items-center justify-center">
-                <span className="text-5xl">🎬</span>
+                <Clapperboard className="w-12 h-12 text-[var(--muted)]" />
               </div>
             )}
           </div>
@@ -82,7 +83,7 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
 
           {movie.imdb_rating && (
             <div className="flex items-center gap-1">
-              <span className="text-yellow-400 text-xl">★</span>
+              <Star className="w-6 h-6 text-yellow-400 fill-yellow-400" />
               <span className="text-lg font-semibold text-[var(--foreground)]">
                 {movie.imdb_rating}
               </span>
@@ -99,7 +100,7 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
 
           {hasWatched && userMovie?.rating && (
             <div className="flex items-center gap-1 mt-2">
-              <span className="text-[var(--accent)]">★</span>
+              <Star className="w-4 h-4 text-[var(--accent)] fill-[var(--accent)]" />
               <span className="text-sm font-medium text-[var(--foreground)]">
                 Your rating: {userMovie.rating}/10
               </span>

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface WatchButtonProps {
@@ -55,7 +56,8 @@ export function WatchButton({ movieId, currentStatus }: WatchButtonProps) {
 
   return (
     <Button onClick={handleWatch} loading={loading}>
-      🎬 I'm watching this tonight
+      <Play className="w-4 h-4 mr-1.5 inline-block" />
+      I'm watching this tonight
     </Button>
   )
 }
