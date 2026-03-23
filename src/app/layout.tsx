@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
 import { Navbar } from "@/components/layout/navbar";
@@ -28,7 +28,6 @@ export const metadata: Metadata = {
   description:
     "Discover masterpieces of world cinema and collect unique cards for every film you watch.",
   manifest: "/manifest.json",
-  themeColor: "#d4a853",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -38,6 +37,10 @@ export const metadata: Metadata = {
     icon: "/icons/icon.svg",
     apple: "/icons/icon.svg",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#d4a853",
 };
 
 export default function RootLayout({
