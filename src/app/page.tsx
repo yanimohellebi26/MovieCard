@@ -260,6 +260,10 @@ export default function Home() {
               ) : (
                 <FilmRoulette
                   onResult={() => {
+                    if (!user) {
+                      window.location.href = "/login?redirect=/"
+                      return
+                    }
                     suggest(filters)
                   }}
                   filters={filters}

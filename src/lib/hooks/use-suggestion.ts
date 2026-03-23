@@ -43,6 +43,10 @@ export function useSuggestion(): UseSuggestionReturn {
       })
 
       if (!res.ok) {
+        if (res.status === 401) {
+          window.location.href = "/login?redirect=/"
+          return
+        }
         const data = await res.json()
         setError(data.error ?? "Error getting suggestion")
         setMovie(null)
