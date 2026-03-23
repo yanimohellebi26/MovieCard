@@ -1,65 +1,356 @@
-import Image from "next/image";
+"use client"
+
+import { useState, useCallback, useEffect, useRef } from "react"
+import { motion } from "framer-motion"
+import Link from "next/link"
+import { useAuth } from "@/lib/hooks/use-auth"
+import { useSuggestion } from "@/lib/hooks/use-suggestion"
+import { SuggestionButton } from "@/components/movie/suggestion-button"
+import { MovieReveal } from "@/components/movie/movie-reveal"
+import { MovieFilters } from "@/components/movie/movie-filters"
+import { FilmRoulette } from "@/components/movie/film-roulette"
+import { PosterMarquee } from "@/components/home/poster-marquee"
+
+const DEFAULT_GENRES = [
+  "Drama", "Thriller", "Animation", "Comedy",
+  "Sci-Fi", "Crime", "Romance", "Action",
+]
+
+const SUBTITLE_TEXT = "200+ masterpieces of world cinema. An algorithm that learns your taste. Cards to collect."
+
+function useTypingEffect(text: string, speed: number = 30, delay: number = 600) {
+  const [displayed, setDisplayed] = useState("")
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    let i = 0
+    setDisplayed("")
+    setDone(false)
+
+    const startTimeout = setTimeout(() => {
+      const interval = setInterval(() => {
+        i++
+        if (i <= text.length) {
+          setDisplayed(text.slice(0, i))
+        } else {
+          setDone(true)
+          clearInterval(interval)
+        }
+      }, speed)
+      return () => clearInterval(interval)
+    }, delay)
+
+    return () => clearTimeout(startTimeout)
+  }, [text, speed, delay])
+
+  return { displayed, done }
+}
 
 export default function Home() {
+  const { user } = useAuth()
+  const { movie, isLoading, error, suggest, skip, accept, reset } = useSuggestion()
+  const { displayed: typedSubtitle, done: typingDone } = useTypingEffect(SUBTITLE_TEXT, 25, 700)
+
+  const [genres, setGenres] = useState<string[]>([])
+  const [countries, setCountries] = useState<string[]>([])
+  const [filters, setFilters] = useState<{
+    genre?: string
+    country?: string
+    maxRuntime?: number
+    decade?: string
+  }>({})
+  const [stats, setStats] = useState<{ watched: number; streak: number } | null>(null)
+  const [mode, setMode] = useState<"standard" | "roulette">("standard")
+  const [activeGenre, setActiveGenre] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch("/api/movies/meta")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.genres) setGenres(data.genres)
+        if (data.countries) setCountries(data.countries)
+      })
+      .catch(() => {})
+
+    if (user) {
+      fetch("/api/user-movies")
+        .then((r) => r.json())
+        .then((data) => {
+          const watched = (data.userMovies ?? []).filter(
+            (um: { status: string }) => um.status === "watched"
+          ).length
+          setStats({ watched, streak: 0 })
+        })
+        .catch(() => {})
+    }
+  }, [user])
+
+  const handleSuggest = useCallback(() => {
+    if (!user) {
+      window.location.href = "/login?redirect=/"
+      return
+    }
+    suggest(filters)
+  }, [user, filters, suggest])
+
+  const handleAccept = useCallback(() => {
+    accept()
+  }, [accept])
+
+  const handleSkip = useCallback(() => {
+    skip()
+  }, [skip])
+
+  const handleGenreClick = useCallback(
+    (genre: string) => {
+      if (!user) {
+        window.location.href = "/login?redirect=/"
+        return
+      }
+      setActiveGenre(genre)
+      setFilters({ genre })
+      suggest({ genre })
+    },
+    [user, suggest]
+  )
+
+  const displayGenres = genres.length > 0 ? genres.slice(0, 8) : DEFAULT_GENRES
+
+  // Spring scatter animation for genre pills
+  const scatterVariants = {
+    hidden: { opacity: 0, scale: 0.3, y: 20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        type: "spring" as const,
+        stiffness: 260,
+        damping: 20,
+        delay: 0.6 + i * 0.06,
+      },
+    }),
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="relative flex min-h-[calc(100vh-10rem)] flex-col items-center justify-center overflow-hidden">
+      {/* Poster marquee background */}
+      <PosterMarquee />
+
+      {/* Dark gradient overlay for readability */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--background)]/90 via-[var(--background)]/50 to-[var(--background)]/90" />
+      <div className="pointer-events-none absolute inset-0 bg-radial-[ellipse_at_center] from-transparent via-transparent to-[var(--background)]/70" />
+
+      <div className="relative z-10 flex flex-col items-center w-full max-w-2xl px-4 py-16">
+        {movie ? (
+          /* ─── Movie Reveal State ─── */
+          <>
+            <MovieReveal movie={movie} onAccept={handleAccept} onSkip={handleSkip} />
+            <motion.button
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.5 }}
+              onClick={reset}
+              className="mt-6 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              ← Back
+            </motion.button>
+          </>
+        ) : (
+          /* ─── Home State ─── */
+          <>
+            {/* Title section — asymmetric staggered layout */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="relative text-center mb-2"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              {/* Decorative film-frame SVG */}
+              <motion.div
+                initial={{ opacity: 0, rotate: -12 }}
+                animate={{ opacity: 0.08, rotate: -8 }}
+                transition={{ delay: 0.3, duration: 1 }}
+                className="absolute -top-8 -left-12 w-24 h-24 pointer-events-none hidden sm:block"
+              >
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[var(--accent)]">
+                  <rect x="10" y="10" width="80" height="80" rx="4" />
+                  <rect x="10" y="10" width="80" height="12" />
+                  <rect x="10" y="78" width="80" height="12" />
+                  {[18, 30, 42, 54, 66, 78].map((x) => (
+                    <rect key={x} x={x} y="13" width="6" height="6" rx="1" />
+                  ))}
+                  {[18, 30, 42, 54, 66, 78].map((x) => (
+                    <rect key={`b-${x}`} x={x} y="81" width="6" height="6" rx="1" />
+                  ))}
+                </svg>
+              </motion.div>
+
+              <h1 className="font-display text-5xl sm:text-7xl text-[var(--foreground)]">
+                What are we watching tonight<span className="text-[var(--accent)]"> ?</span>
+              </h1>
+            </motion.div>
+
+            {/* Typing subtitle */}
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="text-[var(--muted)] text-center mb-8 max-w-md min-h-[3rem]"
+            >
+              <span>{typedSubtitle}</span>
+              {!typingDone && (
+                <span className="typing-cursor" />
+              )}
+            </motion.p>
+
+            {/* Mode toggle */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.4 }}
+              className="flex items-center gap-1 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-full p-1 mb-6"
+            >
+              <button
+                onClick={() => setMode("standard")}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  mode === "standard"
+                    ? "bg-[var(--accent)] text-black"
+                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                Suggestion
+              </button>
+              <button
+                onClick={() => setMode("roulette")}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  mode === "roulette"
+                    ? "bg-[var(--accent)] text-black"
+                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                Roulette
+              </button>
+            </motion.div>
+
+            {/* CTA area */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.4 }}
+              className="w-full flex flex-col items-center gap-5"
+            >
+              {mode === "standard" ? (
+                <>
+                  <SuggestionButton onClick={handleSuggest} isLoading={isLoading} />
+
+                  {error && (
+                    <p className="text-sm text-red-400 bg-red-950/30 px-3 py-2 rounded-lg">
+                      {error}
+                    </p>
+                  )}
+
+                  <MovieFilters
+                    genres={genres}
+                    countries={countries}
+                    onFiltersChange={setFilters}
+                  />
+                </>
+              ) : (
+                <FilmRoulette
+                  onResult={() => {
+                    suggest(filters)
+                  }}
+                  filters={filters}
+                />
+              )}
+            </motion.div>
+
+            {/* Genre quick-access pills with spring scatter */}
+            {displayGenres.length > 0 && mode === "standard" && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+                className="mt-10 flex flex-col items-center gap-3"
+              >
+                <p className="text-xs uppercase tracking-widest text-[var(--muted)]">
+                  Explore by genre
+                </p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {displayGenres.map((genre, i) => (
+                    <motion.button
+                      key={genre}
+                      type="button"
+                      custom={i}
+                      variants={scatterVariants}
+                      initial="hidden"
+                      animate="visible"
+                      whileHover={{ scale: 1.1, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => handleGenreClick(genre)}
+                      className={`genre-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--card-bg)] border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/30 transition-all ${
+                        activeGenre === genre ? "genre-pill-active" : ""
+                      }`}
+                    >
+                      {genre}
+                    </motion.button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Quick stats for authenticated users */}
+            {user && stats && stats.watched > 0 && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.7, duration: 0.5 }}
+                className="mt-8 flex items-center gap-4 text-sm text-[var(--muted)]"
+              >
+                <Link
+                  href="/collection"
+                  className="flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                  <strong className="text-[var(--foreground)]">{stats.watched}</strong>
+                  {stats.watched === 1 ? "film watched" : "films watched"}
+                </Link>
+                {stats.streak > 0 && (
+                  <>
+                    <span className="text-[var(--card-border)]">·</span>
+                    <Link
+                      href="/progress"
+                      className="flex items-center gap-1 hover:text-[var(--foreground)] transition-colors"
+                    >
+                      <strong className="text-[var(--foreground)]">{stats.streak}</strong>
+                      {stats.streak === 1 ? "week" : "weeks"}
+                    </Link>
+                  </>
+                )}
+              </motion.div>
+            )}
+
+            {/* Not logged in — subtle prompt */}
+            {!user && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8, duration: 0.5 }}
+                className="mt-10"
+              >
+                <Link
+                  href="/login"
+                  className="text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+                >
+                  Sign in to save your progress →
+                </Link>
+              </motion.div>
+            )}
+          </>
+        )}
+      </div>
     </div>
-  );
+  )
 }

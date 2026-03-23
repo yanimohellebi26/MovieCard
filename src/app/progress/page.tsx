@@ -1,0 +1,91 @@
+import { redirect } from "next/navigation"
+import { createClient } from "@/lib/supabase/server"
+import { getStreak } from "@/lib/supabase/queries/streaks"
+import { getUserMovies, countUserMoviesByGenre, countUserMoviesByCountry, getTotalWatchedRuntime } from "@/lib/supabase/queries/user-movies"
+import { getAchievements } from "@/lib/supabase/queries/achievements"
+import { countUserCards } from "@/lib/supabase/queries/cards"
+import { StatsGrid } from "@/components/progress/stats-grid"
+import { StreakDisplay } from "@/components/progress/streak-display"
+import { GenreRadar } from "@/components/progress/genre-radar"
+import { CountryChart } from "@/components/progress/country-chart"
+import { BadgeGallery } from "@/components/progress/badge-gallery"
+
+export default async function ProgressPage() {
+  const supabase = await createClient()
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) redirect("/login?redirect=/progress")
+
+  const [streak, userMovies, genreCounts, countryCounts, achievements, totalCards, totalRuntime] =
+    await Promise.all([
+      getStreak(supabase, user.id),
+      getUserMovies(supabase, user.id, "watched"),
+      countUserMoviesByGenre(supabase, user.id),
+      countUserMoviesByCountry(supabase, user.id),
+      getAchievements(supabase, user.id),
+      countUserCards(supabase, user.id),
+      getTotalWatchedRuntime(supabase, user.id),
+    ])
+
+  const totalWatched = userMovies.length
+  const ratings = userMovies.filter((um) => um.rating).map((um) => um.rating!)
+  const avgRating = ratings.length > 0
+    ? ratings.reduce((s, r) => s + r, 0) / ratings.length
+    : 0
+  // Approximate: 200 movies in catalog
+  const collectionPercent = Math.round((totalCards / 200) * 100)
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      <h1 className="text-3xl font-bold text-[var(--foreground)]">
+        My Progress
+      </h1>
+
+      {/* Stats grid */}
+      <StatsGrid
+        totalWatched={totalWatched}
+        totalHours={Math.round(totalRuntime / 60)}
+        avgRating={avgRating}
+        collectionPercent={collectionPercent}
+      />
+
+      {/* Streak */}
+      {streak && <StreakDisplay streak={streak} />}
+
+      {/* Charts */}
+      {totalWatched > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-4">
+            <h2 className="text-lg font-semibold text-[var(--foreground)] mb-2">
+              Genres
+            </h2>
+            <GenreRadar data={genreCounts} />
+          </div>
+
+          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-4">
+            <h2 className="text-lg font-semibold text-[var(--foreground)] mb-2">
+              Countries
+            </h2>
+            <CountryChart data={countryCounts} />
+          </div>
+        </div>
+      )}
+
+      {/* Badges */}
+      <BadgeGallery achievements={achievements} />
+
+      {/* Empty state */}
+      {totalWatched === 0 && (
+        <div className="text-center py-12 text-[var(--muted)]">
+          <p className="text-lg">No films watched yet</p>
+          <p className="text-sm mt-1">
+            Start by getting a film suggestion on the home page!
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}
