@@ -2,17 +2,24 @@
 
 import { useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { RatingStars } from "@/components/ui/rating-stars"
 import { Button } from "@/components/ui/button"
+import { CardReveal } from "@/components/cards/card-reveal"
+import type { Card, Movie } from "@/types"
+import type { CardPalette } from "@/lib/card-engine/palettes"
 
 interface MovieReviewFormProps {
   readonly movieId: string
+  readonly movie: Movie
   readonly initialRating?: number
   readonly initialComment?: string
 }
 
 export function MovieReviewForm({
   movieId,
+  movie,
   initialRating,
   initialComment,
 }: MovieReviewFormProps) {
@@ -22,6 +29,10 @@ export function MovieReviewForm({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  const [generatedCard, setGeneratedCard] = useState<{
+    card: Card
+    palette: CardPalette
+  } | null>(null)
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -51,12 +62,65 @@ export function MovieReviewForm({
       }
 
       setSuccess(true)
+
+      // Trigger enrichment in background (anecdotes, analysis, influences)
+      fetch("/api/movies/enrich", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ movieId }),
+      }).catch(() => {})
+
+      // Generate card after successful review
+      try {
+        const cardRes = await fetch("/api/cards/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ movieId }),
+        })
+
+        if (cardRes.ok) {
+          const cardData = await cardRes.json()
+          // Only show reveal for newly generated cards (palette is present)
+          if (cardData.palette) {
+            setGeneratedCard({
+              card: cardData.card as Card,
+              palette: cardData.palette as CardPalette,
+            })
+          }
+        }
+      } catch {
+        // Card generation failure shouldn't block the review success
+      }
+
       router.refresh()
     } catch {
       setError("Connection error")
     } finally {
       setLoading(false)
     }
+  }
+
+  if (generatedCard) {
+    return (
+      <div className="space-y-6">
+        <p className="text-sm text-green-400 bg-green-950/30 px-3 py-2 rounded-lg text-center">
+          Review saved! Here&apos;s your new card:
+        </p>
+        <CardReveal
+          card={generatedCard.card}
+          movie={movie}
+          palette={generatedCard.palette}
+          userRating={rating}
+        />
+        <Link
+          href="/collection"
+          className="flex items-center justify-center gap-2 text-sm text-[var(--accent)] hover:underline"
+        >
+          See my collection
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+    )
   }
 
   return (
@@ -96,7 +160,7 @@ export function MovieReviewForm({
         </p>
       )}
 
-      {success && (
+      {success && !generatedCard && (
         <p className="text-sm text-green-400 bg-green-950/30 px-3 py-2 rounded-lg">
           Review saved!
         </p>

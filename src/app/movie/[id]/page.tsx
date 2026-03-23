@@ -81,7 +81,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
         {/* Action buttons */}
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           {!hasWatched && user && (
-            <WatchButton movieId={movie.id} currentStatus={userMovie?.status} />
+            <WatchButton movieId={movie.id} movie={movie} currentStatus={userMovie?.status} />
           )}
 
           {hasWatched && (

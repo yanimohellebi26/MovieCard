@@ -1,0 +1,174 @@
+import { NextResponse, type NextRequest } from "next/server"
+import { createClient } from "@supabase/supabase-js"
+import { createClient as createServerClient } from "@/lib/supabase/server"
+
+interface EnrichmentResult {
+  readonly anecdotes_post: string[]
+  readonly analysis: string
+  readonly influences: string[]
+}
+
+export async function POST(request: NextRequest) {
+  const serverSupabase = await createServerClient()
+
+  const {
+    data: { user },
+  } = await serverSupabase.auth.getUser()
+
+  if (!user) {
+    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
+  const { movieId } = (await request.json()) as { movieId: string }
+
+  if (!movieId) {
+    return NextResponse.json({ error: "movieId requis" }, { status: 400 })
+  }
+
+  // Fetch movie data
+  const { data: movie, error: fetchError } = await serverSupabase
+    .from("movies")
+    .select("*")
+    .eq("id", movieId)
+    .single()
+
+  if (fetchError || !movie) {
+    return NextResponse.json({ error: "Film non trouvé" }, { status: 404 })
+  }
+
+  // Skip if already enriched
+  if (movie.anecdotes_post && movie.anecdotes_post.length > 0) {
+    return NextResponse.json({
+      anecdotes_post: movie.anecdotes_post,
+      analysis: movie.analysis,
+      influences: movie.influences,
+    })
+  }
+
+  const geminiKey = process.env.GEMINI_API_KEY
+  if (!geminiKey) {
+    return NextResponse.json(
+      { error: "AI provider not configured" },
+      { status: 503 }
+    )
+  }
+
+  // Generate anecdotes via Gemini
+  const enrichment = await generateEnrichment(geminiKey, movie)
+
+  if (!enrichment) {
+    return NextResponse.json(
+      { error: "Failed to generate anecdotes" },
+      { status: 502 }
+    )
+  }
+
+  // Save to DB using service role key to bypass RLS
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+
+  if (!serviceRoleKey || !supabaseUrl) {
+    return NextResponse.json(
+      { error: "Service configuration missing" },
+      { status: 503 }
+    )
+  }
+
+  const adminSupabase = createClient(supabaseUrl, serviceRoleKey)
+
+  const { error: updateError } = await adminSupabase
+    .from("movies")
+    .update({
+      anecdotes_post: enrichment.anecdotes_post,
+      analysis: enrichment.analysis,
+      influences: enrichment.influences,
+    })
+    .eq("id", movieId)
+
+  if (updateError) {
+    console.error("Failed to save enrichment:", updateError)
+    return NextResponse.json(
+      { error: "Failed to save anecdotes" },
+      { status: 500 }
+    )
+  }
+
+  return NextResponse.json(enrichment)
+}
+
+async function generateEnrichment(
+  apiKey: string,
+  movie: Record<string, unknown>
+): Promise<EnrichmentResult | null> {
+  const prompt = `Tu es un cinéphile passionné. Pour le film suivant, génère du contenu en français qui serait parfait à sortir lors d'une soirée entre amis — des anecdotes surprenantes, drôles ou impressionnantes.
+
+Film : "${movie.title}" (${movie.year})
+Réalisateur : ${movie.director}
+Genre : ${Array.isArray(movie.genre) ? (movie.genre as string[]).join(", ") : ""}
+Pays : ${Array.isArray(movie.country) ? (movie.country as string[]).join(", ") : ""}
+${movie.synopsis ? `Synopsis : ${(movie.synopsis as string).slice(0, 300)}` : ""}
+${movie.main_cast ? `Acteurs principaux : ${Array.isArray(movie.main_cast) ? (movie.main_cast as string[]).slice(0, 5).join(", ") : ""}` : ""}
+
+Réponds UNIQUEMENT en JSON valide avec cette structure exacte (pas de markdown, pas de backticks) :
+{
+  "anecdotes_post": ["anecdote 1", "anecdote 2", "anecdote 3", "anecdote 4", "anecdote 5"],
+  "analysis": "Une analyse post-visionnage en 2-3 phrases : thèmes, mise en scène, ce qui rend ce film marquant.",
+  "influences": ["Film ou mouvement influencé 1", "Film ou mouvement influencé 2", "Film ou mouvement influencé 3"]
+}
+
+Règles :
+- 5 anecdotes de tournage, de production, sur les acteurs ou le contexte historique. Elles doivent être VRAIES, vérifiables, et surprenantes.
+- Chaque anecdote fait 1-3 phrases max.
+- L'analyse doit donner envie d'en discuter après le film.
+- Les influences doivent être des films ou mouvements artistiques concrets.`
+
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2048,
+            responseMimeType: "application/json",
+          },
+        }),
+      }
+    )
+
+    if (!response.ok) {
+      console.error("Gemini API error:", response.status, await response.text())
+      return null
+    }
+
+    const data = await response.json()
+    const text =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ?? ""
+
+    const parsed = JSON.parse(text) as EnrichmentResult
+
+    // Validate the structure
+    if (
+      !Array.isArray(parsed.anecdotes_post) ||
+      parsed.anecdotes_post.length === 0 ||
+      typeof parsed.analysis !== "string"
+    ) {
+      console.error("Invalid enrichment structure:", parsed)
+      return null
+    }
+
+    return {
+      anecdotes_post: parsed.anecdotes_post.slice(0, 5),
+      analysis: parsed.analysis,
+      influences: Array.isArray(parsed.influences)
+        ? parsed.influences.slice(0, 5)
+        : [],
+    }
+  } catch (error) {
+    console.error("Enrichment generation failed:", error)
+    return null
+  }
+}

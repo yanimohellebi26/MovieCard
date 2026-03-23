@@ -65,6 +65,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
         </h2>
         <MovieReviewForm
           movieId={movie.id}
+          movie={movie}
           initialRating={userMovie?.rating ?? undefined}
           initialComment={userMovie?.comment ?? undefined}
         />
