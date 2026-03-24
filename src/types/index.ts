@@ -88,3 +88,154 @@ export interface Achievement {
   readonly description: string | null;
   readonly unlocked_at: string;
 }
+
+// ─── Education Types ─────────────────────────────────────
+
+export interface PreWatchContext {
+  readonly historical_context: string;
+  readonly what_to_look_for: readonly string[];
+  readonly viewing_tips: readonly string[];
+  readonly movement_context: string;
+  readonly director_context: string;
+  readonly fun_fact: string;
+}
+
+export interface Movement {
+  readonly id: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly name_fr: string;
+  readonly period: string;
+  readonly country: readonly string[];
+  readonly description: string;
+  readonly key_characteristics: readonly string[];
+  readonly key_directors: readonly string[];
+  readonly historical_context: string | null;
+  readonly influenced_by: readonly string[];
+  readonly influenced: readonly string[];
+  readonly cultural_impact: string | null;
+  readonly image_url: string | null;
+  readonly created_at: string;
+}
+
+export interface Director {
+  readonly id: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly birth_year: number | null;
+  readonly death_year: number | null;
+  readonly nationality: readonly string[];
+  readonly biography: string | null;
+  readonly visual_style: string | null;
+  readonly recurring_themes: readonly string[];
+  readonly key_collaborators: readonly string[];
+  readonly influences: readonly string[];
+  readonly influenced: readonly string[];
+  readonly signature_techniques: readonly string[];
+  readonly awards: readonly string[];
+  readonly photo_url: string | null;
+  readonly movement_slugs: readonly string[];
+  readonly quote: string | null;
+  readonly created_at: string;
+}
+
+export type ConnectionType =
+  | "inspired_by"
+  | "remake_of"
+  | "same_movement"
+  | "spiritual_sequel"
+  | "response_to"
+  | "technique_pioneer"
+  | "thematic_link";
+
+export interface FilmConnection {
+  readonly id: string;
+  readonly source_movie_id: string;
+  readonly target_movie_id: string;
+  readonly connection_type: ConnectionType;
+  readonly description: string | null;
+  readonly created_at: string;
+}
+
+export type JourneyCategory = "movement" | "director" | "theme" | "skill";
+export type Difficulty = "beginner" | "intermediate" | "advanced";
+
+export interface Journey {
+  readonly id: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly title_fr: string;
+  readonly description: string;
+  readonly category: JourneyCategory;
+  readonly difficulty: Difficulty;
+  readonly estimated_hours: number | null;
+  readonly cover_image_url: string | null;
+  readonly created_at: string;
+}
+
+export interface JourneyStep {
+  readonly id: string;
+  readonly journey_id: string;
+  readonly movie_id: string;
+  readonly step_order: number;
+  readonly intro_text: string | null;
+  readonly transition_text: string | null;
+}
+
+export interface UserJourney {
+  readonly id: string;
+  readonly user_id: string;
+  readonly journey_id: string;
+  readonly current_step: number;
+  readonly started_at: string;
+  readonly completed_at: string | null;
+}
+
+export type GlossaryCategory = "camera" | "editing" | "sound" | "narrative" | "theory" | "industry";
+
+export interface GlossaryTerm {
+  readonly id: string;
+  readonly term: string;
+  readonly term_fr: string;
+  readonly definition: string;
+  readonly example_film_ids: readonly string[];
+  readonly example_description: string | null;
+  readonly category: GlossaryCategory;
+  readonly difficulty: Difficulty;
+  readonly created_at: string;
+}
+
+export type FactType = "release" | "birthday" | "award" | "event" | "death";
+
+export interface DailyFact {
+  readonly id: string;
+  readonly month: number;
+  readonly day: number;
+  readonly year_event: number | null;
+  readonly fact_text: string;
+  readonly fact_type: FactType;
+  readonly related_movie_id: string | null;
+  readonly related_director: string | null;
+  readonly source: string | null;
+  readonly created_at: string;
+}
+
+export interface Challenge {
+  readonly id: string;
+  readonly title: string;
+  readonly title_fr: string;
+  readonly description: string;
+  readonly movie_ids: readonly string[];
+  readonly starts_at: string;
+  readonly ends_at: string;
+  readonly badge_key: string | null;
+  readonly created_at: string;
+}
+
+export interface UserChallenge {
+  readonly id: string;
+  readonly user_id: string;
+  readonly challenge_id: string;
+  readonly completed_movie_ids: readonly string[];
+  readonly completed_at: string | null;
+}

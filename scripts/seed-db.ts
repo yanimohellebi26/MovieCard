@@ -96,14 +96,36 @@ async function enrichAndInsert(seed: SeedMovie, index: number) {
     movement: seed.movement ?? null,
   };
 
-  const { error } = await supabase
-    .from("movies")
-    .upsert(movie, { onConflict: "tmdb_id" });
+  // If we have a tmdb_id, upsert on that. Otherwise check if title+year already exists.
+  if (movie.tmdb_id) {
+    const { error } = await supabase
+      .from("movies")
+      .upsert(movie, { onConflict: "tmdb_id" });
 
-  if (error) {
-    console.error(`  Error inserting ${seed.title}:`, error.message);
+    if (error) {
+      console.error(`  Error inserting ${seed.title}:`, error.message);
+    } else {
+      console.log(`  OK: ${seed.title} (TMDB: ${movie.tmdb_id})`);
+    }
   } else {
-    console.log(`  OK: ${seed.title} (TMDB: ${movie.tmdb_id ?? "N/A"})`);
+    // Check for existing movie by title + year to avoid duplicates
+    const { data: existing } = await supabase
+      .from("movies")
+      .select("id")
+      .eq("title", seed.title)
+      .eq("year", seed.year)
+      .limit(1);
+
+    if (existing && existing.length > 0) {
+      console.log(`  SKIP (exists): ${seed.title}`);
+    } else {
+      const { error } = await supabase.from("movies").insert(movie);
+      if (error) {
+        console.error(`  Error inserting ${seed.title}:`, error.message);
+      } else {
+        console.log(`  OK: ${seed.title} (no TMDB match)`);
+      }
+    }
   }
 }
 

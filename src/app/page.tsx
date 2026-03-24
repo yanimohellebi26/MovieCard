@@ -3,13 +3,12 @@
 import { useState, useCallback, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, BookOpen, Users, Clapperboard, Library } from "lucide-react"
 import { useAuth } from "@/lib/hooks/use-auth"
 import { useSuggestion } from "@/lib/hooks/use-suggestion"
 import { SuggestionButton } from "@/components/movie/suggestion-button"
 import { MovieReveal } from "@/components/movie/movie-reveal"
 import { MovieFilters } from "@/components/movie/movie-filters"
-import { FilmRoulette } from "@/components/movie/film-roulette"
 import { PosterMarquee } from "@/components/home/poster-marquee"
 
 const DEFAULT_GENRES = [
@@ -17,7 +16,28 @@ const DEFAULT_GENRES = [
   "Sci-Fi", "Crime", "Romance", "Action",
 ]
 
-const SUBTITLE_TEXT = "200+ masterpieces of world cinema. An algorithm that learns your taste. Cards to collect."
+const SUBTITLE_TEXT = "340+ chefs-d'oeuvre du cinema mondial. Un algorithme qui apprend vos gouts. Des cartes a collectionner."
+
+const EDUCATION_CARDS = [
+  {
+    href: "/catalog",
+    icon: Library,
+    title: "Catalogue",
+    desc: "340+ films essentiels, de 1920 a aujourd'hui",
+  },
+  {
+    href: "/movements",
+    icon: BookOpen,
+    title: "Mouvements",
+    desc: "22 courants qui ont forge le cinema mondial",
+  },
+  {
+    href: "/directors",
+    icon: Users,
+    title: "Realisateurs",
+    desc: "Les cineastes qui ont defini le septieme art",
+  },
+]
 
 function useTypingEffect(text: string, speed: number = 30, delay: number = 600) {
   const [displayed, setDisplayed] = useState("")
@@ -61,7 +81,6 @@ export default function Home() {
     decade?: string
   }>({})
   const [stats, setStats] = useState<{ watched: number; streak: number } | null>(null)
-  const [mode, setMode] = useState<"standard" | "roulette">("standard")
   const [activeGenre, setActiveGenre] = useState<string | null>(null)
 
   useEffect(() => {
@@ -207,35 +226,6 @@ export default function Home() {
               )}
             </motion.p>
 
-            {/* Mode toggle */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.4 }}
-              className="flex items-center gap-1 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-full p-1 mb-6"
-            >
-              <button
-                onClick={() => setMode("standard")}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  mode === "standard"
-                    ? "bg-[var(--accent)] text-black"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                Suggestion
-              </button>
-              <button
-                onClick={() => setMode("roulette")}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  mode === "roulette"
-                    ? "bg-[var(--accent)] text-black"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                Roulette
-              </button>
-            </motion.div>
-
             {/* CTA area */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -243,38 +233,23 @@ export default function Home() {
               transition={{ delay: 0.3, duration: 0.4 }}
               className="w-full flex flex-col items-center gap-5"
             >
-              {mode === "standard" ? (
-                <>
-                  <SuggestionButton onClick={handleSuggest} isLoading={isLoading} />
+              <SuggestionButton onClick={handleSuggest} isLoading={isLoading} />
 
-                  {error && (
-                    <p className="text-sm text-red-400 bg-red-950/30 px-3 py-2 rounded-lg">
-                      {error}
-                    </p>
-                  )}
-
-                  <MovieFilters
-                    genres={genres}
-                    countries={countries}
-                    onFiltersChange={setFilters}
-                  />
-                </>
-              ) : (
-                <FilmRoulette
-                  onResult={() => {
-                    if (!user) {
-                      window.location.href = "/login?redirect=/"
-                      return
-                    }
-                    suggest(filters)
-                  }}
-                  filters={filters}
-                />
+              {error && (
+                <p className="text-sm text-red-400 bg-red-950/30 px-3 py-2 rounded-lg">
+                  {error}
+                </p>
               )}
+
+              <MovieFilters
+                genres={genres}
+                countries={countries}
+                onFiltersChange={setFilters}
+              />
             </motion.div>
 
             {/* Genre quick-access pills with spring scatter */}
-            {displayGenres.length > 0 && mode === "standard" && (
+            {displayGenres.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -306,6 +281,37 @@ export default function Home() {
                 </div>
               </motion.div>
             )}
+
+            {/* Education section — Cinephile Builder */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.5 }}
+              className="mt-12 w-full"
+            >
+              <p className="text-xs uppercase tracking-widest text-[var(--muted)] text-center mb-4">
+                Devenez cinephile
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {EDUCATION_CARDS.map((card) => (
+                  <Link
+                    key={card.href}
+                    href={card.href}
+                    className="group flex items-start gap-3 p-3 rounded-xl bg-[var(--card-bg)]/60 border border-[var(--card-border)] hover:border-[var(--accent)]/30 hover:bg-[var(--card-bg)] transition-all"
+                  >
+                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center">
+                      <card.icon className="w-4 h-4 text-[var(--accent)]" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                        {card.title}
+                      </p>
+                      <p className="text-xs text-[var(--muted)] mt-0.5">{card.desc}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
 
             {/* Quick stats for authenticated users */}
             {user && stats && stats.watched > 0 && (
