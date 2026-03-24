@@ -2,10 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
-import { getMovieById } from "@/lib/supabase/queries/movies"
+import { getMovieById, getMoviesByIds } from "@/lib/supabase/queries/movies"
 import { getUserMovie } from "@/lib/supabase/queries/user-movies"
+import { getConnectionsForMovie } from "@/lib/supabase/queries/connections"
 import { MovieDetails } from "@/components/movie/movie-details"
 import { WatchButton } from "./watch-button"
+import type { PreWatchContext, FilmConnection, Movie } from "@/types"
 
 interface MoviePageProps {
   params: Promise<{ id: string }>
@@ -54,10 +56,45 @@ export default async function MoviePage({ params }: MoviePageProps) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  let userMovie = null
-  if (user) {
-    userMovie = await getUserMovie(supabase, user.id, movie.id)
+  // Fetch all enrichment data in parallel
+  const [userMovie, connectionsRaw, directorRow, journeyStepsData] = await Promise.all([
+    user ? getUserMovie(supabase, user.id, movie.id) : Promise.resolve(null),
+    getConnectionsForMovie(supabase, movie.id).catch(() => [] as FilmConnection[]),
+    Promise.resolve(supabase.from("directors").select("slug").eq("name", movie.director).single()).then(r => r.data).catch(() => null),
+    Promise.resolve(supabase.from("journey_steps").select("journey_id").eq("movie_id", movie.id)).then(r => r.data ?? []).catch(() => []),
+  ])
+
+  // Resolve connections to movies
+  const linkedMovieIds = connectionsRaw
+    .map((c) => c.source_movie_id === movie.id ? c.target_movie_id : c.source_movie_id)
+    .filter((id) => id !== movie.id)
+  const linkedMovies = linkedMovieIds.length > 0
+    ? await getMoviesByIds(supabase, [...new Set(linkedMovieIds)])
+    : []
+  const linkedMovieMap = new Map(linkedMovies.map((m) => [m.id, m]))
+
+  const connections = connectionsRaw
+    .map((c) => {
+      const linkedId = c.source_movie_id === movie.id ? c.target_movie_id : c.source_movie_id
+      const linkedMovie = linkedMovieMap.get(linkedId)
+      if (!linkedMovie) return null
+      return { connection: c, linkedMovie }
+    })
+    .filter((x): x is { connection: FilmConnection; linkedMovie: Movie } => x !== null)
+
+  // Resolve journey info
+  const journeyIds = [...new Set(journeyStepsData.map((s: { journey_id: string }) => s.journey_id))]
+  let journeyInfo: { slug: string; title_fr: string }[] = []
+  if (journeyIds.length > 0) {
+    const { data: journeys } = await supabase
+      .from("journeys")
+      .select("slug, title_fr")
+      .in("id", journeyIds)
+    journeyInfo = journeys ?? []
   }
+
+  // Parse pre-watch context
+  const preWatchContext = (movie as unknown as Record<string, unknown>).pre_watch_context as PreWatchContext | null
 
   const hasWatched = userMovie?.status === "watched"
 
@@ -76,7 +113,14 @@ export default async function MoviePage({ params }: MoviePageProps) {
       )}
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 py-8">
-        <MovieDetails movie={movie} userMovie={userMovie} />
+        <MovieDetails
+          movie={movie}
+          userMovie={userMovie}
+          preWatchContext={preWatchContext}
+          connections={connections}
+          directorSlug={directorRow?.slug ?? null}
+          journeyInfo={journeyInfo}
+        />
 
         {/* Action buttons */}
         <div className="mt-8 flex flex-col sm:flex-row gap-3">

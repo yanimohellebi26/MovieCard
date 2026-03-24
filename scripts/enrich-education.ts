@@ -851,15 +851,23 @@ async function main() {
     case "connections":
       await enrichConnections()
       break
+    case "glossary":
+      await enrichGlossary()
+      break
+    case "daily-facts":
+      await enrichDailyFacts()
+      break
     case "all":
       await enrichMovements()
       await enrichDirectors()
       await enrichPreWatch()
       await enrichConnections()
+      await enrichGlossary()
+      await enrichDailyFacts()
       break
     default:
       console.error(`Unknown mode: ${mode}`)
-      console.log("Usage: npx tsx scripts/enrich-education.ts [pre-watch|directors|movements|connections|all]")
+      console.log("Usage: npx tsx scripts/enrich-education.ts [pre-watch|directors|movements|connections|glossary|daily-facts|all]")
       process.exit(1)
   }
 

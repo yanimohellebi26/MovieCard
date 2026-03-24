@@ -1,14 +1,29 @@
-import { Clapperboard, Star } from "lucide-react"
-import type { Movie, UserMovie } from "@/types"
+import Link from "next/link"
+import { Clapperboard, Star, Eye, Lightbulb, BookOpen, ArrowRight, Link2, User } from "lucide-react"
+import type { Movie, UserMovie, PreWatchContext, FilmConnection } from "@/types"
 import { formatRuntime } from "@/lib/utils/format"
 import { Accordion } from "@/components/ui/accordion"
+
+const CONNECTION_LABELS: Record<string, string> = {
+  inspired_by: "Inspire par",
+  remake_of: "Remake de",
+  same_movement: "Meme mouvement",
+  spiritual_sequel: "Suite spirituelle de",
+  response_to: "Reponse a",
+  technique_pioneer: "Technique pionniere",
+  thematic_link: "Lien thematique avec",
+}
 
 interface MovieDetailsProps {
   readonly movie: Movie
   readonly userMovie?: UserMovie | null
+  readonly preWatchContext?: PreWatchContext | null
+  readonly connections?: readonly { connection: FilmConnection; linkedMovie: Movie }[]
+  readonly directorSlug?: string | null
+  readonly journeyInfo?: readonly { slug: string; title_fr: string }[]
 }
 
-export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
+export function MovieDetails({ movie, userMovie, preWatchContext, connections, directorSlug, journeyInfo }: MovieDetailsProps) {
   const hasWatched = userMovie?.status === "watched"
 
   return (
@@ -66,10 +81,14 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
           </div>
 
           <p className="text-sm text-[var(--muted)]">
-            Directed by{" "}
-            <span className="text-[var(--foreground)] font-medium">
-              {movie.director}
-            </span>
+            Realise par{" "}
+            {directorSlug ? (
+              <Link href={`/directors/${directorSlug}`} className="text-[var(--accent)] font-medium hover:underline">
+                {movie.director}
+              </Link>
+            ) : (
+              <span className="text-[var(--foreground)] font-medium">{movie.director}</span>
+            )}
           </p>
 
           {movie.main_cast && movie.main_cast.length > 0 && (
@@ -92,10 +111,13 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
           )}
 
           {movie.movement && (
-            <p className="text-xs text-[var(--muted)]">
-              Movement:{" "}
-              <span className="text-[var(--foreground)]">{movie.movement}</span>
-            </p>
+            <Link
+              href={`/movements/${movie.movement}`}
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 hover:bg-[var(--accent)]/20 transition-colors"
+            >
+              <BookOpen className="w-3 h-3" />
+              {movie.movement.replace(/-/g, " ")}
+            </Link>
           )}
 
           {hasWatched && userMovie?.rating && (
@@ -151,6 +173,62 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
         </section>
       )}
 
+      {/* Pre-watch context */}
+      {preWatchContext && (
+        <section className="rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/5 p-5">
+          <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4 flex items-center gap-2">
+            <Eye className="w-5 h-5 text-[var(--accent)]" />
+            Avant de regarder
+          </h2>
+
+          {preWatchContext.historical_context && (
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-[var(--foreground)] mb-1">Contexte historique</h3>
+              <p className="text-sm text-[var(--muted)] leading-relaxed">{preWatchContext.historical_context}</p>
+            </div>
+          )}
+
+          {preWatchContext.what_to_look_for?.length > 0 && (
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-[var(--foreground)] mb-2 flex items-center gap-1">
+                <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
+                A observer
+              </h3>
+              <ul className="space-y-1.5">
+                {preWatchContext.what_to_look_for.map((item, i) => (
+                  <li key={i} className="text-sm text-[var(--muted)] flex gap-2">
+                    <span className="text-[var(--accent)] mt-0.5">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {preWatchContext.viewing_tips?.length > 0 && (
+            <div className="mb-4">
+              <h3 className="text-sm font-bold text-[var(--foreground)] mb-2">Conseils de visionnage</h3>
+              <ul className="space-y-1.5">
+                {preWatchContext.viewing_tips.map((tip, i) => (
+                  <li key={i} className="text-sm text-[var(--muted)] flex gap-2">
+                    <span className="text-[var(--accent)] mt-0.5">•</span>
+                    {tip}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {preWatchContext.fun_fact && (
+            <div className="mt-3 pt-3 border-t border-[var(--accent)]/20">
+              <p className="text-xs text-[var(--accent)] italic">
+                Le saviez-vous ? {preWatchContext.fun_fact}
+              </p>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Influences */}
       {movie.influences && movie.influences.length > 0 && (
         <section>
@@ -165,6 +243,60 @@ export function MovieDetails({ movie, userMovie }: MovieDetailsProps) {
               >
                 {inf}
               </span>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Film connections */}
+      {connections && connections.length > 0 && (
+        <section>
+          <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3 flex items-center gap-2">
+            <Link2 className="w-5 h-5 text-[var(--accent)]" />
+            Films lies
+          </h2>
+          <div className="space-y-2">
+            {connections.map(({ connection, linkedMovie }) => (
+              <Link
+                key={connection.id}
+                href={`/movie/${linkedMovie.id}`}
+                className="group flex items-center justify-between p-3 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[var(--accent)]/30 transition-all"
+              >
+                <div>
+                  <p className="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                    {linkedMovie.title} ({linkedMovie.year})
+                  </p>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">
+                    {CONNECTION_LABELS[connection.connection_type] ?? connection.connection_type}
+                    {connection.description && ` — ${connection.description}`}
+                  </p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Journey membership */}
+      {journeyInfo && journeyInfo.length > 0 && (
+        <section>
+          <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3 flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-[var(--accent)]" />
+            Fait partie de
+          </h2>
+          <div className="space-y-2">
+            {journeyInfo.map((j) => (
+              <Link
+                key={j.slug}
+                href={`/journeys/${j.slug}`}
+                className="group flex items-center justify-between p-3 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[var(--accent)]/30 transition-all"
+              >
+                <span className="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+                  {j.title_fr}
+                </span>
+                <ArrowRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
+              </Link>
             ))}
           </div>
         </section>

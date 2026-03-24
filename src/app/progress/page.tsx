@@ -4,11 +4,13 @@ import { getStreak } from "@/lib/supabase/queries/streaks"
 import { getUserMovies, countUserMoviesByGenre, countUserMoviesByCountry, getTotalWatchedRuntime } from "@/lib/supabase/queries/user-movies"
 import { getAchievements } from "@/lib/supabase/queries/achievements"
 import { countUserCards } from "@/lib/supabase/queries/cards"
+import { calculateCinephileScore } from "@/lib/score/calculator"
 import { StatsGrid } from "@/components/progress/stats-grid"
 import { StreakDisplay } from "@/components/progress/streak-display"
 import { GenreRadar } from "@/components/progress/genre-radar"
 import { CountryChart } from "@/components/progress/country-chart"
 import { BadgeGallery } from "@/components/progress/badge-gallery"
+import { CinephileScoreDisplay } from "@/components/progress/cinephile-score"
 
 export default async function ProgressPage() {
   const supabase = await createClient()
@@ -19,7 +21,7 @@ export default async function ProgressPage() {
 
   if (!user) redirect("/login?redirect=/progress")
 
-  const [streak, userMovies, genreCounts, countryCounts, achievements, totalCards, totalRuntime] =
+  const [streak, userMovies, genreCounts, countryCounts, achievements, totalCards, totalRuntime, cinephileScore] =
     await Promise.all([
       getStreak(supabase, user.id),
       getUserMovies(supabase, user.id, "watched"),
@@ -28,6 +30,7 @@ export default async function ProgressPage() {
       getAchievements(supabase, user.id),
       countUserCards(supabase, user.id),
       getTotalWatchedRuntime(supabase, user.id),
+      calculateCinephileScore(supabase, user.id),
     ])
 
   const totalWatched = userMovies.length
@@ -43,6 +46,9 @@ export default async function ProgressPage() {
       <h1 className="text-3xl font-bold text-[var(--foreground)]">
         My Progress
       </h1>
+
+      {/* Cinephile score */}
+      <CinephileScoreDisplay score={cinephileScore} />
 
       {/* Stats grid */}
       <StatsGrid

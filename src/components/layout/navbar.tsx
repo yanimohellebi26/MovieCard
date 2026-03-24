@@ -10,8 +10,10 @@ import { useAuth } from "@/lib/hooks/use-auth"
 const publicLinks = [
   { href: "/", label: "Home" },
   { href: "/catalog", label: "Catalogue" },
-  { href: "/movements", label: "Mouvements" },
-  { href: "/directors", label: "Realisateurs" },
+  { href: "/journeys", label: "Parcours" },
+  { href: "/glossary", label: "Glossaire" },
+  { href: "/timeline", label: "Frise" },
+  { href: "/today", label: "Aujourd'hui" },
 ]
 
 const authLinks = [
