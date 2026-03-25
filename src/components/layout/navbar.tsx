@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { Search } from "lucide-react"
 import { cn } from "@/lib/utils/cn"
 import { useAuth } from "@/lib/hooks/use-auth"
 
@@ -12,6 +13,7 @@ const publicLinks = [
   { href: "/catalog", label: "Catalogue" },
   { href: "/journeys", label: "Parcours" },
   { href: "/glossary", label: "Glossaire" },
+  { href: "/challenges", label: "Defis" },
   { href: "/timeline", label: "Frise" },
   { href: "/today", label: "Aujourd'hui" },
 ]
@@ -95,6 +97,13 @@ export function Navbar() {
 
         {/* Right section */}
         <div className="hidden md:flex items-center gap-3">
+          <Link
+            href="/search"
+            className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-white/5 transition-colors"
+            aria-label="Recherche"
+          >
+            <Search className="w-4 h-4" />
+          </Link>
           {user ? (
             <div className="flex items-center gap-3">
               <Link

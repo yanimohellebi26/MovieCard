@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import { getStreak } from "@/lib/supabase/queries/streaks"
 import { getUserMovies, countUserMoviesByGenre, countUserMoviesByCountry, getTotalWatchedRuntime } from "@/lib/supabase/queries/user-movies"
@@ -43,9 +44,17 @@ export default async function ProgressPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
-      <h1 className="text-3xl font-bold text-[var(--foreground)]">
-        My Progress
-      </h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold text-[var(--foreground)]">
+          Ma progression
+        </h1>
+        <Link
+          href="/recap"
+          className="px-4 py-2 text-sm font-medium rounded-lg border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 transition-colors"
+        >
+          Mon annee cinema
+        </Link>
+      </div>
 
       {/* Cinephile score */}
       <CinephileScoreDisplay score={cinephileScore} />
