@@ -24,7 +24,7 @@
 
 ## Context
 
-**MovieCard** est une app web de découverte cinématographique avec cards collectibles uniques (style Pokémon/Yu-Gi-Oh). Le projet est à la Phase 1 partielle : le scaffold Next.js 16, les types, les clients Supabase, le schéma DB, les 200+ films seed et le script TMDB sont prêts. Il reste à tout construire : auth, suggestion, fiches films, cards, streaks, chatbot RAG.
+**MovieCard** est une app web de découverte cinématographique avec cards collectibles uniques (style Pokémon/Yu-Gi-Oh). Le projet est actuellement entre la fin de la Phase 4 et la Phase 5: l'auth, la suggestion, les fiches films, les cards, les streaks, les achievements et l'interface de chat sont en place. Le principal reste concerne la recherche semantique vectorielle (embeddings/pgvector), des composants de progression avances (timeline/top realisateurs/top acteurs) et les items de polish final.
 
 **Stack :** Next.js 16.1.6 · React 19 · TypeScript 5 · Tailwind CSS v4 · Framer Motion · Supabase (PostgreSQL + Auth + Storage + pgvector) · TMDB API · html-to-image · Recharts · Claude API
 
