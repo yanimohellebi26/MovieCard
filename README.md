@@ -119,3 +119,7 @@ npm run build
 ```
 
 La CI GitHub Actions (`.github/workflows/ci.yml`) lance ces trois commandes à chaque push et pull request.
+
+## Licence
+
+[MIT](LICENSE). Données et affiches de films : [TMDB](https://www.themoviedb.org/) (ce produit utilise l'API TMDB sans être approuvé ni certifié par TMDB).
