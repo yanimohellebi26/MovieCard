@@ -276,7 +276,7 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
       {!loading && movies.length === 0 && (
         <div className="text-center py-16">
           <p className="text-[var(--muted)] text-lg">Aucun film trouve</p>
-          <p className="text-[var(--muted)] text-sm mt-1">Essayez d'ajuster vos filtres</p>
+          <p className="text-[var(--muted)] text-sm mt-1">Essayez d&apos;ajuster vos filtres</p>
         </div>
       )}
 

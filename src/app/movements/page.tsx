@@ -51,7 +51,7 @@ export default async function MovementsPage() {
           Mouvements cinematographiques
         </h1>
         <p className="text-[var(--muted)] mt-2 max-w-2xl">
-          Du cinema muet a aujourd'hui, explorez les courants artistiques qui ont
+          Du cinema muet a aujourd&apos;hui, explorez les courants artistiques qui ont
           revolutionne le septieme art et apprenez a reconnaitre leur influence.
         </p>
       </div>
@@ -139,7 +139,7 @@ function EmptyState() {
       </h2>
       <p className="text-[var(--muted)] max-w-md mx-auto">
         Les mouvements cinematographiques sont en cours de preparation.
-        Revenez bientot pour explorer l'histoire du cinema.
+        Revenez bientot pour explorer l&apos;histoire du cinema.
       </p>
     </div>
   )

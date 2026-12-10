@@ -120,7 +120,7 @@ export function WatchButton({ movieId, movie, currentStatus }: WatchButtonProps)
   return (
     <Button onClick={handleWatch} loading={loading}>
       <Play className="w-4 h-4 mr-1.5 inline-block" />
-      I'm watching this tonight
+      I&apos;m watching this tonight
     </Button>
   )
 }

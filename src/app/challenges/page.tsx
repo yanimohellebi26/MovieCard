@@ -12,8 +12,8 @@ export default async function ChallengesPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  let activeChallenges = await getActiveChallenges(supabase).catch(() => [])
-  let pastChallenges = await getPastChallenges(supabase).catch(() => [])
+  const activeChallenges = await getActiveChallenges(supabase).catch(() => [])
+  const pastChallenges = await getPastChallenges(supabase).catch(() => [])
 
   // Collect all movie IDs from challenges
   const allMovieIds = new Set<string>()

@@ -17,16 +17,14 @@ const AuthContext = createContext<AuthContextValue>({
 })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-
   const configured = isSupabaseConfigured()
 
+  const [user, setUser] = useState<User | null>(null)
+  // Without Supabase there is no session to wait for
+  const [loading, setLoading] = useState(configured)
+
   useEffect(() => {
-    if (!configured) {
-      setLoading(false)
-      return
-    }
+    if (!configured) return
 
     const supabase = createClient()
 

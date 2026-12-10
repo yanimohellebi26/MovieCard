@@ -121,7 +121,7 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
           <Link href={`/movie/${movie.id}`} onClick={onAccept}>
             <Button className="w-full">
               <Play className="w-4 h-4 mr-1.5 inline-block" />
-              I'm watching this tonight
+              I&apos;m watching this tonight
             </Button>
           </Link>
 

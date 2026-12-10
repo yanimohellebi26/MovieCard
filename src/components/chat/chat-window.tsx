@@ -149,8 +149,8 @@ export function ChatWindow() {
           <div className="text-center py-8">
             <Clapperboard className="w-10 h-10 text-[var(--muted)] mx-auto mb-3" />
             <p className="text-[var(--muted)] text-sm">
-              Hey! I'm your cinema assistant. Ask me about a film,
-              request recommendations, or let's talk cinema!
+              Hey! I&apos;m your cinema assistant. Ask me about a film,
+              request recommendations, or let&apos;s talk cinema!
             </p>
           </div>
         )}

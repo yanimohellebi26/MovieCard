@@ -38,7 +38,7 @@ export default async function TodayPage() {
     <div className="max-w-3xl mx-auto px-4 py-12">
       <div className="text-center mb-10">
         <p className="text-xs uppercase tracking-widest text-[var(--muted)] mb-2">
-          Aujourd'hui dans le cinema
+          Aujourd&apos;hui dans le cinema
         </p>
         <h1 className="text-4xl font-bold text-[var(--foreground)] font-display capitalize">
           {dateStr}
@@ -51,7 +51,7 @@ export default async function TodayPage() {
         <div className="text-center py-16">
           <Calendar className="w-12 h-12 text-[var(--accent)] mx-auto mb-4" />
           <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">
-            Pas de fait pour aujourd'hui
+            Pas de fait pour aujourd&apos;hui
           </h2>
           <p className="text-[var(--muted)]">
             Les faits quotidiens sont en cours de preparation.
