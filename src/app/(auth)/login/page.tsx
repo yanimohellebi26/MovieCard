@@ -30,7 +30,11 @@ function LoginContent() {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(
+    searchParams.get("error") === "visitor"
+      ? "The demo account is unavailable right now. Please try again in a minute."
+      : null
+  )
   const [loading, setLoading] = useState(false)
 
   // Pick a deterministic quote based on the day
@@ -174,6 +178,16 @@ function LoginContent() {
             </svg>
             Continue with Google
           </Button>
+
+          <a
+            href="/visiteur"
+            className="mt-3 flex w-full items-center justify-center rounded-xl border border-[var(--accent)]/40 px-4 py-2.5 text-sm font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/10"
+          >
+            Explore as a visitor
+          </a>
+          <p className="mt-2 text-center text-xs text-[var(--muted)]">
+            A demo collection, read-only. No account needed.
+          </p>
         </motion.div>
 
         <motion.p

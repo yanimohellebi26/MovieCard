@@ -1,6 +1,7 @@
 import { type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { buildChatContext, buildSystemPrompt } from "@/lib/rag/chat"
+import { getVertexConfig, streamVertexChat } from "@/lib/ai/vertex"
 
 export const runtime = "nodejs"
 
@@ -37,7 +38,19 @@ export async function POST(request: NextRequest) {
   const context = await buildChatContext(supabase, user.id, message)
   const systemPrompt = buildSystemPrompt(context)
 
-  // Check for API key — use Anthropic, OpenAI, or fallback to built-in response
+  if (message.length > 2000) {
+    return new Response(
+      JSON.stringify({ error: "Message too long" }),
+      { status: 413, headers: { "Content-Type": "application/json" } }
+    )
+  }
+
+  // Gemini through Vertex AI first, then Anthropic, OpenAI, or the built-in response
+  const vertex = getVertexConfig()
+  if (vertex) {
+    return streamFromVertex(vertex, systemPrompt, message, history ?? [])
+  }
+
   const anthropicKey = process.env.ANTHROPIC_API_KEY
   const openaiKey = process.env.OPENAI_API_KEY
 
@@ -51,6 +64,43 @@ export async function POST(request: NextRequest) {
 
   // Fallback: generate a context-aware response without an LLM
   return streamFallbackResponse(context, message)
+}
+
+/**
+ * Stream response from Gemini on Vertex AI (OpenAI-compatible SSE)
+ */
+async function streamFromVertex(
+  config: NonNullable<ReturnType<typeof getVertexConfig>>,
+  systemPrompt: string,
+  message: string,
+  history: readonly { role: string; content: string }[]
+) {
+  const messages = [
+    { role: "system" as const, content: systemPrompt },
+    ...history.slice(-10).map((m) => ({
+      role: (m.role === "assistant" ? "assistant" : "user") as "user" | "assistant",
+      content: String(m.content).slice(0, 4000),
+    })),
+    { role: "user" as const, content: message },
+  ]
+
+  const response = await streamVertexChat(config, messages)
+
+  if (!response.ok || !response.body) {
+    console.error("Vertex AI error:", response.status, await response.text())
+    return new Response(
+      JSON.stringify({ error: "Gemini API error" }),
+      { status: 502, headers: { "Content-Type": "application/json" } }
+    )
+  }
+
+  return new Response(transformOpenAIStream(response.body), {
+    headers: {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      Connection: "keep-alive",
+    },
+  })
 }
 
 /**
@@ -195,6 +245,8 @@ function transformOpenAIStream(body: ReadableStream<Uint8Array>): ReadableStream
   const reader = body.getReader()
   const decoder = new TextDecoder()
   const encoder = new TextEncoder()
+  // An SSE line can be split across two network chunks: keep the unfinished tail.
+  let pending = ""
 
   return new ReadableStream({
     async pull(controller) {
@@ -205,10 +257,12 @@ function transformOpenAIStream(body: ReadableStream<Uint8Array>): ReadableStream
         return
       }
 
-      const text = decoder.decode(value, { stream: true })
-      const lines = text.split("\n")
+      pending += decoder.decode(value, { stream: true })
+      const lines = pending.split("\n")
+      pending = lines.pop() ?? ""
 
-      for (const line of lines) {
+      for (const raw of lines) {
+        const line = raw.trimEnd()
         if (line.startsWith("data: ") && line !== "data: [DONE]") {
           try {
             const data = JSON.parse(line.slice(6))

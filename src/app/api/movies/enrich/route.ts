@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createClient } from "@supabase/supabase-js"
 import { createClient as createServerClient } from "@/lib/supabase/server"
+import { completeVertex, getVertexConfig, parseJsonAnswer } from "@/lib/ai/vertex"
 
 interface EnrichmentResult {
   readonly anecdotes_post: string[]
@@ -45,16 +46,17 @@ export async function POST(request: NextRequest) {
     })
   }
 
+  const vertex = getVertexConfig()
   const geminiKey = process.env.GEMINI_API_KEY
-  if (!geminiKey) {
+  if (!vertex && !geminiKey) {
     return NextResponse.json(
       { error: "AI provider not configured" },
       { status: 503 }
     )
   }
 
-  // Generate anecdotes via Gemini
-  const enrichment = await generateEnrichment(geminiKey, movie)
+  // Generate anecdotes via Gemini (Vertex AI first, AI Studio key otherwise)
+  const enrichment = await generateEnrichment(vertex, geminiKey, movie)
 
   if (!enrichment) {
     return NextResponse.json(
@@ -97,7 +99,8 @@ export async function POST(request: NextRequest) {
 }
 
 async function generateEnrichment(
-  apiKey: string,
+  vertex: ReturnType<typeof getVertexConfig>,
+  apiKey: string | undefined,
   movie: Record<string, unknown>
 ): Promise<EnrichmentResult | null> {
   const prompt = `Tu es un cinéphile passionné. Pour le film suivant, génère du contenu en français qui serait parfait à sortir lors d'une soirée entre amis — des anecdotes surprenantes, drôles ou impressionnantes.
@@ -123,6 +126,41 @@ Règles :
 - Les influences doivent être des films ou mouvements artistiques concrets.`
 
   try {
+    const text = vertex
+      ? await completeVertex(vertex, [{ role: "user", content: prompt }], {
+          maxTokens: 2048,
+          temperature: 0.7,
+        })
+      : await generateWithStudio(apiKey ?? "", prompt)
+    if (!text) return null
+
+    const parsed = parseJsonAnswer<EnrichmentResult>(text)
+
+    // Validate the structure
+    if (
+      !Array.isArray(parsed.anecdotes_post) ||
+      parsed.anecdotes_post.length === 0 ||
+      typeof parsed.analysis !== "string"
+    ) {
+      console.error("Invalid enrichment structure:", parsed)
+      return null
+    }
+
+    return {
+      anecdotes_post: parsed.anecdotes_post.slice(0, 5),
+      analysis: parsed.analysis,
+      influences: Array.isArray(parsed.influences)
+        ? parsed.influences.slice(0, 5)
+        : [],
+    }
+  } catch (error) {
+    console.error("Enrichment generation failed:", error)
+    return null
+  }
+}
+
+async function generateWithStudio(apiKey: string, prompt: string): Promise<string | null> {
+  try {
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
@@ -145,30 +183,10 @@ Règles :
     }
 
     const data = await response.json()
-    const text =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ?? ""
-
-    const parsed = JSON.parse(text) as EnrichmentResult
-
-    // Validate the structure
-    if (
-      !Array.isArray(parsed.anecdotes_post) ||
-      parsed.anecdotes_post.length === 0 ||
-      typeof parsed.analysis !== "string"
-    ) {
-      console.error("Invalid enrichment structure:", parsed)
-      return null
-    }
-
-    return {
-      anecdotes_post: parsed.anecdotes_post.slice(0, 5),
-      analysis: parsed.analysis,
-      influences: Array.isArray(parsed.influences)
-        ? parsed.influences.slice(0, 5)
-        : [],
-    }
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text
+    return typeof text === "string" ? text : null
   } catch (error) {
-    console.error("Enrichment generation failed:", error)
+    console.error("Gemini (AI Studio) call failed:", error)
     return null
   }
 }

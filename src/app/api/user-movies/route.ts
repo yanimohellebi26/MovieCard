@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo"
 import { createUserMovie, getUserMovies } from "@/lib/supabase/queries/user-movies"
 import type { MovieStatus } from "@/types"
 
@@ -27,6 +28,10 @@ export async function POST(request: NextRequest) {
 
   if (!user) {
     return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse()
   }
 
   const body = await request.json()

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo"
 import { getUserMovie } from "@/lib/supabase/queries/user-movies"
 import { getUserCardForMovie, createCard, getNextSerialNumber } from "@/lib/supabase/queries/cards"
 import { generateCardTraits } from "@/lib/card-engine/generator"
@@ -13,6 +14,10 @@ export async function POST(request: NextRequest) {
 
   if (!user) {
     return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse()
   }
 
   const { movieId } = (await request.json()) as { movieId: string }

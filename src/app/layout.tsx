@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
 import { Navbar } from "@/components/layout/navbar";
+import { VisitorBanner } from "@/components/layout/visitor-banner";
 import { Footer } from "@/components/layout/footer";
 import { PageTransition } from "@/components/layout/page-transition";
 import "./globals.css";
@@ -55,6 +56,7 @@ export default function RootLayout({
       >
         <Providers>
           <Navbar />
+          <VisitorBanner />
           <main className="flex-1">
             <PageTransition>{children}</PageTransition>
           </main>
