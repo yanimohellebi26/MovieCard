@@ -2,8 +2,13 @@ import { type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { buildChatContext, buildSystemPrompt } from "@/lib/rag/chat"
 import { getVertexConfig, streamVertexChat } from "@/lib/ai/vertex"
+import { clientIp, createRateLimiter } from "@/lib/rate-limit"
 
 export const runtime = "nodejs"
+
+// The public demo shares one visitor account: cap LLM calls per client IP.
+const chatLimiter = createRateLimiter(15, 10 * 60 * 1000)
+const CHAT_MAX_TOKENS = 600
 
 interface ChatRequestBody {
   readonly message: string
@@ -42,6 +47,22 @@ export async function POST(request: NextRequest) {
     return new Response(
       JSON.stringify({ error: "Message too long" }),
       { status: 413, headers: { "Content-Type": "application/json" } }
+    )
+  }
+
+  const limit = chatLimiter.check(clientIp(request.headers))
+  if (!limit.allowed) {
+    return new Response(
+      JSON.stringify({
+        error: `Too many messages. Try again in ${Math.ceil(limit.retryAfterSeconds / 60)} min.`,
+      }),
+      {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(limit.retryAfterSeconds),
+        },
+      }
     )
   }
 
@@ -84,7 +105,16 @@ async function streamFromVertex(
     { role: "user" as const, content: message },
   ]
 
-  const response = await streamVertexChat(config, messages)
+  let response: Response
+  try {
+    response = await streamVertexChat(config, messages, CHAT_MAX_TOKENS)
+  } catch (error) {
+    console.error("Vertex AI call failed:", error)
+    return new Response(
+      JSON.stringify({ error: "The assistant took too long to answer" }),
+      { status: 504, headers: { "Content-Type": "application/json" } }
+    )
+  }
 
   if (!response.ok || !response.body) {
     console.error("Vertex AI error:", response.status, await response.text())
