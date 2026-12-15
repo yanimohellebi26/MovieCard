@@ -2,6 +2,7 @@ import { type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { buildChatContext, buildSystemPrompt } from "@/lib/rag/chat"
 import { getVertexConfig, streamVertexChat } from "@/lib/ai/vertex"
+import { anthropicDeltaText, openAiDeltaText, transformSseStream } from "@/lib/ai/sse"
 import { clientIp, createRateLimiter } from "@/lib/rate-limit"
 
 export const runtime = "nodejs"
@@ -124,7 +125,7 @@ async function streamFromVertex(
     )
   }
 
-  return new Response(transformOpenAIStream(response.body), {
+  return new Response(transformSseStream(response.body, openAiDeltaText), {
     headers: {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
@@ -173,7 +174,7 @@ async function streamFromAnthropic(
     )
   }
 
-  return new Response(transformAnthropicStream(response.body), {
+  return new Response(transformSseStream(response.body, anthropicDeltaText), {
     headers: {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
@@ -221,92 +222,11 @@ async function streamFromOpenAI(
     )
   }
 
-  return new Response(transformOpenAIStream(response.body), {
+  return new Response(transformSseStream(response.body, openAiDeltaText), {
     headers: {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
       Connection: "keep-alive",
-    },
-  })
-}
-
-/**
- * Transform Anthropic SSE stream to our unified format
- */
-function transformAnthropicStream(body: ReadableStream<Uint8Array>): ReadableStream {
-  const reader = body.getReader()
-  const decoder = new TextDecoder()
-  const encoder = new TextEncoder()
-
-  return new ReadableStream({
-    async pull(controller) {
-      const { done, value } = await reader.read()
-      if (done) {
-        controller.enqueue(encoder.encode("data: [DONE]\n\n"))
-        controller.close()
-        return
-      }
-
-      const text = decoder.decode(value, { stream: true })
-      const lines = text.split("\n")
-
-      for (const line of lines) {
-        if (line.startsWith("data: ")) {
-          try {
-            const data = JSON.parse(line.slice(6))
-            if (data.type === "content_block_delta" && data.delta?.text) {
-              controller.enqueue(
-                encoder.encode(`data: ${JSON.stringify({ content: data.delta.text })}\n\n`)
-              )
-            }
-          } catch {
-            // Skip non-JSON lines
-          }
-        }
-      }
-    },
-  })
-}
-
-/**
- * Transform OpenAI SSE stream to our unified format
- */
-function transformOpenAIStream(body: ReadableStream<Uint8Array>): ReadableStream {
-  const reader = body.getReader()
-  const decoder = new TextDecoder()
-  const encoder = new TextEncoder()
-  // An SSE line can be split across two network chunks: keep the unfinished tail.
-  let pending = ""
-
-  return new ReadableStream({
-    async pull(controller) {
-      const { done, value } = await reader.read()
-      if (done) {
-        controller.enqueue(encoder.encode("data: [DONE]\n\n"))
-        controller.close()
-        return
-      }
-
-      pending += decoder.decode(value, { stream: true })
-      const lines = pending.split("\n")
-      pending = lines.pop() ?? ""
-
-      for (const raw of lines) {
-        const line = raw.trimEnd()
-        if (line.startsWith("data: ") && line !== "data: [DONE]") {
-          try {
-            const data = JSON.parse(line.slice(6))
-            const content = data.choices?.[0]?.delta?.content
-            if (content) {
-              controller.enqueue(
-                encoder.encode(`data: ${JSON.stringify({ content })}\n\n`)
-              )
-            }
-          } catch {
-            // Skip non-JSON lines
-          }
-        }
-      }
     },
   })
 }
