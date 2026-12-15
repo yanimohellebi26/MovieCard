@@ -4,6 +4,8 @@
  */
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite"
+// Upper bound for one call, streaming included, so a stuck request cannot hold the function.
+const REQUEST_TIMEOUT_MS = 30_000
 
 interface VertexConfig {
   readonly apiKey: string
@@ -53,7 +55,10 @@ function requestBody(
   }
 }
 
-/** Calls Gemini with streaming on; the response body is OpenAI-style SSE. */
+/**
+ * Calls Gemini with streaming on; the response body is OpenAI-style SSE.
+ * Rejects with a TimeoutError after REQUEST_TIMEOUT_MS.
+ */
 export async function streamVertexChat(
   config: VertexConfig,
   messages: readonly ChatMessage[],
@@ -61,6 +66,7 @@ export async function streamVertexChat(
 ): Promise<Response> {
   return fetch(endpoint(config), {
     method: "POST",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": config.apiKey,
@@ -71,26 +77,33 @@ export async function streamVertexChat(
   })
 }
 
-/** One complete answer, as text. Returns null when the call fails. */
+/** One complete answer, as text. Returns null when the call fails or times out. */
 export async function completeVertex(
   config: VertexConfig,
   messages: readonly ChatMessage[],
   options: { maxTokens?: number; temperature?: number } = {}
 ): Promise<string | null> {
-  const response = await fetch(endpoint(config), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": config.apiKey,
-    },
-    body: JSON.stringify(
-      requestBody(config, messages, {
-        maxTokens: options.maxTokens ?? 2048,
-        temperature: options.temperature ?? 0.7,
-        stream: false,
-      })
-    ),
-  })
+  let response: Response
+  try {
+    response = await fetch(endpoint(config), {
+      method: "POST",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": config.apiKey,
+      },
+      body: JSON.stringify(
+        requestBody(config, messages, {
+          maxTokens: options.maxTokens ?? 2048,
+          temperature: options.temperature ?? 0.7,
+          stream: false,
+        })
+      ),
+    })
+  } catch (error) {
+    console.error("Vertex AI call failed:", error)
+    return null
+  }
   if (!response.ok) {
     console.error("Vertex AI error:", response.status, await response.text())
     return null

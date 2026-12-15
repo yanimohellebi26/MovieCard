@@ -2,17 +2,17 @@
 
 [![CI](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml)
 
+**Démo : [moviecard-seven.vercel.app](https://moviecard-seven.vercel.app)** · sans compte : page *Sign in* → **Explore as a visitor**
+
 Plateforme ludique pour devenir cinéphile : 341 chefs-d'œuvre du cinéma mondial à découvrir, une suggestion qui pousse hors de ses habitudes, et pour chaque film vu une **carte à collectionner unique**, générée de façon déterministe.
 
-**Démo : [moviecard-seven.vercel.app](https://moviecard-seven.vercel.app)**
+![Page d'accueil : « What are we watching tonight? » et le bouton Suggest a film](docs/screenshots/accueil.webp)
 
-> ⚠️ Décembre 2026 : la base Supabase de la démo est hors ligne. Les pages s'affichent, mais le catalogue, les fiches film et la connexion restent vides tant qu'elle n'est pas restaurée.
+| Collection (mode visiteur) | Fiche film | Progression |
+|---|---|---|
+| ![30 cartes de la collection de démonstration, avec leur rareté](docs/screenshots/collection.webp) | ![Fiche de Past Lives : synopsis, « Why this film matters », contexte avant de regarder](docs/screenshots/fiche-film.webp) | ![Score cinéphile, statistiques et série de 18 semaines](docs/screenshots/progression.webp) |
 
-> **Stack** : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Recharts · Supabase (PostgreSQL, Auth, RLS) · TMDB · Gemini 2.5 Flash · Claude Haiku 4.5 / GPT-4o-mini · Vitest · Vercel
-
-<!-- Capture de l'accueil à ajouter : docs/screenshots/accueil.webp
-![Page d'accueil](docs/screenshots/accueil.webp)
--->
+> **Stack** : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Recharts · Supabase (PostgreSQL, Auth, RLS) · TMDB · Gemini 3.5 Flash-Lite sur Vertex AI · Vitest · GitHub Actions · Vercel (+ Cron)
 
 ---
 
@@ -27,9 +27,20 @@ Letterboxd sert à noter ses films, MUBI à en choisir, mais aucun des deux n'ap
 | 🎲 Suggestion | « Suggest a film » choisit un film non vu en favorisant les genres, pays, réalisateurs et décennies encore inexplorés, et en pénalisant ce qui ressemble aux derniers films vus (`src/lib/suggestion/`). Filtres optionnels : genre, pays, décennie, durée. |
 | 🃏 Cartes à collectionner | Après un visionnage, une carte est générée : 5 raretés (commune 50 %, peu commune 25 %, rare 15 %, épique 8 %, légendaire 2 %), 6 emplacements de traits (fond, bordure, holo, texture, accent, typographie) parmi 51 options, et une palette de 4 couleurs. Export en PNG. |
 | 📚 Catalogue | 341 films de 1920 à aujourd'hui, avec recherche et filtres (genre, pays, décennie, tri). |
-| 🎓 Contenu éducatif | 22 mouvements, fiches réalisateurs, liens entre films, contexte avant visionnage, glossaire des techniques, « Aujourd'hui dans le cinéma », parcours guidés, défis et frise chronologique. Le contenu est généré une fois par Gemini 2.5 Flash (`scripts/enrich-education.ts`) puis stocké dans Supabase. |
+| 🎓 Contenu éducatif | 22 mouvements, fiches réalisateurs, liens entre films, contexte avant visionnage, glossaire des techniques, « Aujourd'hui dans le cinéma », parcours guidés, défis et frise chronologique. Le contenu a été généré une fois par Gemini 2.5 Flash (`scripts/enrich-education.ts`) puis stocké dans Supabase. |
 | 📈 Progression | Score cinéphile sur 100 en 6 composantes (films vus, mouvements, pays, époques, réalisateurs, parcours) et 8 niveaux, de *Spectateur* à *Légende* ; séries hebdomadaires et mensuelles ; 50 badges ; graphiques Recharts ; récap annuel. |
-| 💬 CineBot | `/api/chat` cherche par mots-clés dans le catalogue et l'historique de l'utilisateur, injecte ces films dans le prompt, puis répond en streaming avec Claude Haiku 4.5 (repli sur GPT-4o-mini, puis sur une réponse sans LLM si aucune clé n'est configurée). |
+| 💬 CineBot | `/api/chat` cherche par mots-clés dans le catalogue et l'historique de l'utilisateur, injecte ces films dans le prompt, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Replis : Claude Haiku 4.5, GPT-4o-mini, puis une réponse sans LLM si aucune clé n'est configurée. Les anecdotes des fiches film (`/api/movies/enrich`) passent par le même client Vertex et sont mises en cache en base. |
+| 👀 Mode visiteur | Un bouton sur la page de connexion ouvre un compte de démonstration en lecture seule (voir plus bas). |
+
+## Mode visiteur
+
+Un recruteur ou un curieux doit pouvoir voir l'application sans créer de compte, sans pour autant écrire dans la vraie base.
+
+- **Entrée.** *Explore as a visitor* sur `/login` mène à `/visiteur`, une route serveur qui connecte le compte de démonstration et redirige vers la collection. Le mot de passe de ce compte n'existe que dans l'environnement serveur (`DEMO_USER_PASSWORD`), jamais dans le code ni dans le navigateur.
+- **Données.** 30 films vus et notés, 6 suggestions, 30 cartes, une série de 18 semaines et 11 badges, produits par `scripts/seed-visitor.ts` avec le code de l'application elle-même (moteur de cartes, séries, badges).
+- **Lecture seule, à deux niveaux.** Dans la base, des politiques RLS *restrictives* refusent toute écriture de ce compte (`supabase/migration-visitor.sql`). Côté API, les routes d'écriture répondent 403 avec un message clair (`src/lib/demo.ts`).
+- **Bandeau.** Un bandeau signale le mode visiteur, avec un lien « Create my account ». La déconnexion est locale : un visiteur qui part ne déconnecte pas les autres.
+- **Coût du chat.** Tous les visiteurs partagent ce compte et le CineBot appelle Gemini en direct. `/api/chat` est donc limité à 15 messages par tranche de 10 minutes et par adresse IP (`src/lib/rate-limit.ts`, compteur en mémoire par instance), les réponses à 600 tokens, et chaque appel à 30 secondes.
 
 ## Le moteur de cartes
 
@@ -51,29 +62,35 @@ Les tests (`src/lib/card-engine/card-engine.test.ts`) vérifient le déterminism
 flowchart LR
   U[Navigateur] --> N[Next.js 16<br/>pages + routes API]
   N --> S[(Supabase<br/>Postgres + Auth + RLS)]
-  N --> L[Claude Haiku 4.5<br/>ou GPT-4o-mini]
-  N --> G[Gemini 2.5 Flash]
+  N --> V[Gemini 3.5 Flash-Lite<br/>Vertex AI]
+  C[Vercel Cron<br/>2 fois par jour] --> K[/api/keepalive/] --> S
   Seed[scripts/seed-*.ts<br/>enrich-education.ts] --> S
   Seed --> T[TMDB API]
-  Seed --> G
+  Seed --> G[Gemini 2.5 Flash]
 ```
+
+Une base Supabase gratuite se met en pause après une semaine sans activité, ce qui vidait la démo. Vercel Cron appelle `/api/keepalive` (une lecture) deux fois par jour pour l'éviter.
 
 ```
 src/
-├── app/            # Pages (catalog, movie/[id], collection, progress, journeys, chat…) et routes API
-├── components/     # cards/, chat/, movie/, layout/, home/…
+├── app/            # Pages (catalog, movie/[id], collection, progress, journeys, chat…),
+│                   # routes API et /visiteur
+├── components/     # cards/, chat/, movie/, layout/ (dont le bandeau visiteur), home/…
 ├── data/           # seed-movies.ts : les 341 films de départ
 ├── lib/
+│   ├── ai/             # client Gemini sur Vertex AI (point d'accès compatible OpenAI)
 │   ├── card-engine/    # génération déterministe des cartes
 │   ├── suggestion/     # algorithme de suggestion et ses poids
 │   ├── score/          # score cinéphile
 │   ├── streaks/        # séries hebdomadaires et mensuelles
 │   ├── achievements/   # 50 badges
 │   ├── rag/            # contexte du CineBot
-│   └── supabase/       # clients et requêtes
+│   ├── supabase/       # clients et requêtes
+│   ├── demo.ts         # compte visiteur
+│   └── rate-limit.ts   # limite par IP du chat
 └── proxy.ts        # session Supabase et routes protégées
-supabase/           # schema.sql + migration-education.sql
-scripts/            # remplissage de la base (TMDB, Gemini)
+supabase/           # schema.sql, migration-education.sql, migration-visitor.sql
+scripts/            # remplissage de la base (TMDB, Gemini, compte visiteur)
 ```
 
 ## Lancer le projet
@@ -90,7 +107,7 @@ Sans variables Supabase, l'app démarre mais n'affiche aucune donnée.
 
 ### Base de données
 
-1. Dans l'éditeur SQL de Supabase, exécuter `supabase/schema.sql`, puis `supabase/migration-education.sql`.
+1. Dans l'éditeur SQL de Supabase, exécuter `supabase/schema.sql`, puis `supabase/migration-education.sql`, et `supabase/migration-visitor.sql` pour le mode visiteur.
 2. Remplir la base :
 
 ```bash
@@ -98,23 +115,30 @@ npx tsx --env-file=.env.local scripts/seed-db.ts           # 341 films, enrichis
 npx tsx --env-file=.env.local scripts/enrich-education.ts  # contenu éducatif (Gemini)
 npx tsx --env-file=.env.local scripts/seed-journeys.ts     # parcours guidés
 npx tsx --env-file=.env.local scripts/seed-challenges.ts   # défis
+npx tsx scripts/seed-visitor.ts films.json > visitor-seed.sql  # collection du compte visiteur (mode d'emploi en tête du script)
 ```
 
 ### Variables d'environnement
 
+Toutes les clés restent côté serveur, sauf les deux variables `NEXT_PUBLIC_*` de Supabase.
+
 | Variable | Usage |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Auth et lecture des données |
-| `SUPABASE_SERVICE_ROLE_KEY` | Scripts de remplissage, `/api/movies/enrich` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Scripts de remplissage, `/api/movies/enrich`, `/visiteur` |
 | `TMDB_ACCESS_TOKEN` | `scripts/seed-db.ts` (affiches, synopsis, casting) |
-| `GEMINI_API_KEY` | Contenu éducatif |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | CineBot (facultatif) |
+| `VERTEX_API_KEY`, `VERTEX_PROJECT` | CineBot et anecdotes : Gemini sur Vertex AI (clé en mode express) |
+| `VERTEX_LOCATION`, `GEMINI_MODEL` | Facultatifs : `global` et `gemini-3.5-flash-lite` par défaut |
+| `GEMINI_API_KEY` | `scripts/enrich-education.ts`, et repli des anecdotes sans Vertex |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | Replis du CineBot sans Vertex (facultatifs) |
+| `DEMO_USER_PASSWORD` | Mot de passe du compte visiteur |
+| `CRON_SECRET` | Facultatif : si défini, seul Vercel Cron peut appeler `/api/keepalive` |
 
 ## Qualité
 
 ```bash
 npm run lint    # ESLint (config Next.js)
-npm test        # Vitest : moteur de cartes, séries, badges
+npm test        # Vitest : moteur de cartes, séries, badges, config Vertex, limite du chat
 npm run build
 ```
 
