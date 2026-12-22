@@ -16,7 +16,7 @@ const DEFAULT_GENRES = [
   "Sci-Fi", "Crime", "Romance", "Action",
 ]
 
-const SUBTITLE_TEXT = "340+ chefs-d'oeuvre du cinema mondial. Un algorithme qui apprend vos gouts. Des cartes a collectionner."
+const SUBTITLE_TEXT = "340+ chefs-d'oeuvre du cinema mondial. Un tirage qui favorise les genres, pays et decennies que vous n'avez pas encore explores. Des cartes a collectionner."
 
 const EDUCATION_CARDS = [
   {
