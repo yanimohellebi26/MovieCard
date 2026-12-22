@@ -67,12 +67,12 @@ export async function POST(request: NextRequest) {
       .map((um) => new Date(um.watched_at!))
 
     const streakResult = calculateStreak(watchedDates)
-    await ensureStreak(supabase, user.id)
+    const stored = await ensureStreak(supabase, user.id)
     await updateStreak(supabase, user.id, {
       current_weekly: streakResult.currentWeekly,
-      best_weekly: streakResult.bestWeekly,
+      best_weekly: Math.max(stored.best_weekly, streakResult.bestWeekly),
       current_monthly: streakResult.currentMonthly,
-      best_monthly: streakResult.bestMonthly,
+      best_monthly: Math.max(stored.best_monthly, streakResult.bestMonthly),
       last_watched_at: new Date().toISOString(),
     })
     streakUpdated = true

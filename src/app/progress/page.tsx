@@ -1,11 +1,13 @@
 import { redirect } from "next/navigation"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
-import { getStreak } from "@/lib/supabase/queries/streaks"
+import { getCurrentStreak } from "@/lib/supabase/queries/streaks"
 import { getUserMovies, countUserMoviesByGenre, countUserMoviesByCountry, getTotalWatchedRuntime } from "@/lib/supabase/queries/user-movies"
 import { getAchievements } from "@/lib/supabase/queries/achievements"
 import { countUserCards } from "@/lib/supabase/queries/cards"
+import { countMovies } from "@/lib/supabase/queries/movies"
 import { calculateCinephileScore } from "@/lib/score/calculator"
+import { collectionPercent } from "@/lib/score/collection"
 import { StatsGrid } from "@/components/progress/stats-grid"
 import { StreakDisplay } from "@/components/progress/streak-display"
 import { GenreRadar } from "@/components/progress/genre-radar"
@@ -22,9 +24,9 @@ export default async function ProgressPage() {
 
   if (!user) redirect("/login?redirect=/progress")
 
-  const [streak, userMovies, genreCounts, countryCounts, achievements, totalCards, totalRuntime, cinephileScore] =
+  const [streak, userMovies, genreCounts, countryCounts, achievements, totalCards, totalRuntime, cinephileScore, catalogueSize] =
     await Promise.all([
-      getStreak(supabase, user.id),
+      getCurrentStreak(supabase, user.id),
       getUserMovies(supabase, user.id, "watched"),
       countUserMoviesByGenre(supabase, user.id),
       countUserMoviesByCountry(supabase, user.id),
@@ -32,6 +34,7 @@ export default async function ProgressPage() {
       countUserCards(supabase, user.id),
       getTotalWatchedRuntime(supabase, user.id),
       calculateCinephileScore(supabase, user.id),
+      countMovies(supabase),
     ])
 
   const totalWatched = userMovies.length
@@ -39,8 +42,6 @@ export default async function ProgressPage() {
   const avgRating = ratings.length > 0
     ? ratings.reduce((s, r) => s + r, 0) / ratings.length
     : 0
-  // Approximate: 200 movies in catalog
-  const collectionPercent = Math.round((totalCards / 200) * 100)
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
@@ -64,7 +65,7 @@ export default async function ProgressPage() {
         totalWatched={totalWatched}
         totalHours={Math.round(totalRuntime / 60)}
         avgRating={avgRating}
-        collectionPercent={collectionPercent}
+        collectionPercent={collectionPercent(totalCards, catalogueSize)}
       />
 
       {/* Streak */}

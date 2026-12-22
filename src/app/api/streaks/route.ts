@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
-import { getStreak } from "@/lib/supabase/queries/streaks"
+import { getCurrentStreak } from "@/lib/supabase/queries/streaks"
 import { countUserMovies } from "@/lib/supabase/queries/user-movies"
 
 export async function GET() {
@@ -15,7 +15,7 @@ export async function GET() {
   }
 
   const [streak, totalWatched] = await Promise.all([
-    getStreak(supabase, user.id),
+    getCurrentStreak(supabase, user.id),
     countUserMovies(supabase, user.id),
   ])
 

@@ -38,6 +38,7 @@ Un recruteur ou un curieux doit pouvoir voir l'application sans créer de compte
 
 - **Entrée.** *Explore as a visitor* sur `/login` mène à `/visiteur`, une route serveur qui connecte le compte de démonstration et redirige vers la collection. Le mot de passe de ce compte n'existe que dans l'environnement serveur (`DEMO_USER_PASSWORD`), jamais dans le code ni dans le navigateur.
 - **Données.** 30 films vus et notés, 6 suggestions, 30 cartes, une série de 18 semaines et 11 badges, produits par `scripts/seed-visitor.ts` avec le code de l'application elle-même (moteur de cartes, séries, badges).
+- **Dates.** Les films du compte sont datés par rapport au jour du remplissage ; elles sont décalées à la lecture (`src/lib/demo.ts`), pour que la série reste en cours sans écrire en base.
 - **Lecture seule, à deux niveaux.** Dans la base, des politiques RLS *restrictives* refusent toute écriture de ce compte (`supabase/migration-visitor.sql`). Côté API, les routes d'écriture répondent 403 avec un message clair (`src/lib/demo.ts`).
 - **Bandeau.** Un bandeau signale le mode visiteur, avec un lien « Create my account ». La déconnexion est locale : un visiteur qui part ne déconnecte pas les autres.
 - **Coût du chat.** Tous les visiteurs partagent ce compte et le CineBot appelle Gemini en direct. `/api/chat` est donc limité à 15 messages par tranche de 10 minutes et par adresse IP (`src/lib/rate-limit.ts`, compteur en mémoire par instance), les réponses à 600 tokens, et chaque appel à 30 secondes.
