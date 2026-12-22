@@ -49,6 +49,15 @@ export async function getMovies(
   return { data: (data ?? []) as Movie[], count: count ?? 0 }
 }
 
+export async function countMovies(supabase: SupabaseClient): Promise<number> {
+  const { count, error } = await supabase
+    .from("movies")
+    .select("id", { count: "exact", head: true })
+
+  if (error) throw error
+  return count ?? 0
+}
+
 export async function getMovieById(
   supabase: SupabaseClient,
   id: string

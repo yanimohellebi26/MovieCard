@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { buildChatContext, buildSystemPrompt } from "@/lib/rag/chat"
-import { getVertexConfig, streamVertexChat } from "@/lib/ai/vertex"
+import { embedQuery, getVertexConfig, streamVertexChat } from "@/lib/ai/vertex"
 import { anthropicDeltaText, openAiDeltaText, transformSseStream } from "@/lib/ai/sse"
 import { clientIp, createRateLimiter } from "@/lib/rate-limit"
 
@@ -40,10 +40,6 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // Build RAG context
-  const context = await buildChatContext(supabase, user.id, message)
-  const systemPrompt = buildSystemPrompt(context)
-
   if (message.length > 2000) {
     return new Response(
       JSON.stringify({ error: "Message too long" }),
@@ -67,8 +63,17 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // Gemini through Vertex AI first, then Anthropic, OpenAI, or the built-in response
+  // Build RAG context, after the limits: embedding the question is a paid call too
   const vertex = getVertexConfig()
+  const context = await buildChatContext(
+    supabase,
+    user.id,
+    message,
+    vertex ? (text, dimensions) => embedQuery(vertex, text, dimensions) : undefined
+  )
+  const systemPrompt = buildSystemPrompt(context)
+
+  // Gemini through Vertex AI first, then Anthropic, OpenAI, or the built-in response
   if (vertex) {
     return streamFromVertex(vertex, systemPrompt, message, history ?? [])
   }

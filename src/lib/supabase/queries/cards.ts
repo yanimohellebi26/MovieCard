@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Card, Rarity } from "@/types"
+import { DEMO_USER_ID, shiftDemoCard } from "@/lib/demo"
 
 export interface CardFilters {
   readonly rarity?: Rarity
@@ -25,7 +26,17 @@ export async function getCardsByUser(
 
   const { data, error } = await query.order("created_at", { ascending: false })
   if (error) throw error
-  return (data ?? []) as Card[]
+  const cards = (data ?? []) as Card[]
+  if (userId !== DEMO_USER_ID || cards.length === 0) return cards
+
+  // Visitor: same date shift as the films, from the day the account was filled.
+  const { data: seeded } = await supabase
+    .from("user_movies")
+    .select("created_at")
+    .eq("user_id", userId)
+    .limit(1)
+    .single()
+  return seeded ? cards.map((card) => shiftDemoCard(card, seeded.created_at)) : cards
 }
 
 export async function getCardById(

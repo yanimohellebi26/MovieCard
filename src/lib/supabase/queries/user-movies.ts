@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { UserMovie, MovieStatus } from "@/types"
+import { shiftDemoUserMovie } from "@/lib/demo"
 
 export async function getUserMovie(
   supabase: SupabaseClient,
@@ -14,7 +15,7 @@ export async function getUserMovie(
     .single()
 
   if (error && error.code !== "PGRST116") throw error
-  return (data as UserMovie) ?? null
+  return data ? shiftDemoUserMovie(data as UserMovie) : null
 }
 
 export async function getUserMovies(
@@ -33,7 +34,7 @@ export async function getUserMovies(
 
   const { data, error } = await query.order("created_at", { ascending: false })
   if (error) throw error
-  return (data ?? []) as UserMovie[]
+  return ((data ?? []) as UserMovie[]).map((row) => shiftDemoUserMovie(row))
 }
 
 export async function createUserMovie(

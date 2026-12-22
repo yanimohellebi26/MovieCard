@@ -1,3 +1,5 @@
+import type { Streak } from "@/types"
+
 export interface StreakResult {
   readonly currentWeekly: number
   readonly bestWeekly: number
@@ -12,7 +14,10 @@ export interface StreakResult {
  * Weekly streak: at least 1 film in each consecutive 7-day period.
  * Monthly streak: at least 4 films in each consecutive 30-day period.
  */
-export function calculateStreak(watchedDates: readonly Date[]): StreakResult {
+export function calculateStreak(
+  watchedDates: readonly Date[],
+  now: Date = new Date()
+): StreakResult {
   if (watchedDates.length === 0) {
     return {
       currentWeekly: 0,
@@ -25,7 +30,6 @@ export function calculateStreak(watchedDates: readonly Date[]): StreakResult {
   }
 
   const sorted = [...watchedDates].sort((a, b) => a.getTime() - b.getTime())
-  const now = new Date()
 
   // Weekly streak
   const { current: currentWeekly, best: bestWeekly } = calculatePeriodStreak(sorted, 7, 1, now)
@@ -47,6 +51,27 @@ export function calculateStreak(watchedDates: readonly Date[]): StreakResult {
     bestMonthly: Math.max(bestMonthly, currentMonthly),
     isStreakActive: currentWeekly > 0 && daysUntilBreak > 0,
     daysUntilBreak,
+  }
+}
+
+/**
+ * Stored streaks are only written after a review: recompute the current ones when reading,
+ * so that they expire, and keep the stored records.
+ */
+export function refreshStreak(
+  stored: Streak,
+  watchedDates: readonly Date[],
+  now: Date = new Date()
+): Streak {
+  const result = calculateStreak(watchedDates, now)
+  const latest = Math.max(...watchedDates.map((d) => d.getTime()))
+  return {
+    ...stored,
+    current_weekly: result.currentWeekly,
+    best_weekly: Math.max(stored.best_weekly, result.bestWeekly),
+    current_monthly: result.currentMonthly,
+    best_monthly: Math.max(stored.best_monthly, result.bestMonthly),
+    last_watched_at: watchedDates.length > 0 ? new Date(latest).toISOString() : stored.last_watched_at,
   }
 }
 

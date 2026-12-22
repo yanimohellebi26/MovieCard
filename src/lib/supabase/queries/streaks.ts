@@ -1,6 +1,25 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Streak } from "@/types"
+import { refreshStreak } from "@/lib/streaks/calculator"
+import { getUserMovies } from "./user-movies"
 
+/** Streak to display: current values recomputed from the watch dates, records kept. */
+export async function getCurrentStreak(
+  supabase: SupabaseClient,
+  userId: string
+): Promise<Streak | null> {
+  const [stored, watched] = await Promise.all([
+    getStreak(supabase, userId),
+    getUserMovies(supabase, userId, "watched"),
+  ])
+  if (!stored) return null
+  return refreshStreak(
+    stored,
+    watched.flatMap((um) => (um.watched_at ? [new Date(um.watched_at)] : []))
+  )
+}
+
+/** Row as stored: its current values are only right just after a review. */
 export async function getStreak(
   supabase: SupabaseClient,
   userId: string
