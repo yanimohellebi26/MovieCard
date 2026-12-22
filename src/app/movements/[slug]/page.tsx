@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Calendar, Globe, Users, Lightbulb, ArrowRight } from "lucide-react"
 import type { Movie } from "@/types"
+import { AiNotice } from "@/components/ui/ai-notice"
 
 interface Props {
   readonly params: Promise<{ slug: string }>
@@ -106,6 +107,8 @@ export default async function MovementDetailPage({ params }: Props) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main content */}
         <div className="lg:col-span-2 space-y-8">
+          <AiNotice />
+
           {/* Description */}
           <section>
             <p className="text-[var(--foreground)] leading-relaxed whitespace-pre-line">

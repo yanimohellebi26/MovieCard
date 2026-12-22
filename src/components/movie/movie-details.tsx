@@ -3,6 +3,7 @@ import { Clapperboard, Star, Eye, Lightbulb, BookOpen, ArrowRight, Link2, User }
 import type { Movie, UserMovie, PreWatchContext, FilmConnection } from "@/types"
 import { formatRuntime } from "@/lib/utils/format"
 import { Accordion } from "@/components/ui/accordion"
+import { AiNotice } from "@/components/ui/ai-notice"
 
 const CONNECTION_LABELS: Record<string, string> = {
   inspired_by: "Inspire par",
@@ -140,6 +141,8 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
           <p className="text-[var(--muted)] leading-relaxed">{movie.synopsis}</p>
         </section>
       )}
+
+      {(movie.cultural_note || preWatchContext || movie.anecdotes_pre?.length > 0) && <AiNotice />}
 
       {/* Cultural note */}
       {movie.cultural_note && (
