@@ -1,5 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Movie } from "@/types"
+import filmEmbeddings from "@/data/film-embeddings.json"
+import { buildFilmIndex, fuseRankings, parseQuestion, searchFilms, type FilmIndex } from "./search"
+import { decodeVector, rankByVector, toUnitVector, type Vector } from "./vectors"
 
 interface ChatContext {
   readonly relevantMovies: readonly Movie[]
@@ -8,77 +11,113 @@ interface ChatContext {
   readonly totalWatched: number
 }
 
+/** Question -> vector comparable with film-embeddings.json, or null to search by keywords only. */
+export type EmbedQuestion = (text: string, dimensions: number) => Promise<readonly number[] | null>
+
+const RESULTS = 5
+const FALLBACK_RESULTS = 10
+const FUSION_DEPTH = 50
+const CATALOGUE_TTL_MS = 10 * 60 * 1000
+
+let filmVectors: ReadonlyMap<string, Vector> | null = null
+function getFilmVectors(): ReadonlyMap<string, Vector> {
+  filmVectors ??= new Map(
+    Object.entries(filmEmbeddings.films).map(([id, vector]) => [id, decodeVector(vector)])
+  )
+  return filmVectors
+}
+
+// The catalogue is public and changes rarely: one copy per server instance.
+let catalogue: { readonly index: FilmIndex<Movie>; readonly loadedAt: number } | null = null
+async function getCatalogue(supabase: SupabaseClient): Promise<FilmIndex<Movie>> {
+  if (catalogue && Date.now() - catalogue.loadedAt < CATALOGUE_TTL_MS) return catalogue.index
+  const { data } = await supabase.from("movies").select("*").order("id")
+  const index = buildFilmIndex((data ?? []) as Movie[])
+  if (index.entries.length > 0) catalogue = { index, loadedAt: Date.now() }
+  return index
+}
+
+/** Random sample without replacement (Fisher-Yates on a copy). */
+function sample<T>(items: readonly T[], size: number): T[] {
+  const pool = [...items]
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return pool.slice(0, size)
+}
+
 /**
- * Build context for the chatbot from the user's history and a keyword search.
- * Uses text matching against movie titles, directors, genres, and synopsis
- * as a lightweight alternative to vector embeddings.
+ * Films to show the model for this question: keyword and filter search, fused with the
+ * precomputed embeddings when the question could be embedded.
+ * Measured on 50 annotated questions in docs/evaluation-recherche.md.
+ */
+export async function retrieveFilms(
+  index: FilmIndex<Movie>,
+  question: string,
+  watched: readonly Movie[],
+  embed?: EmbedQuestion
+): Promise<Movie[]> {
+  const parsed = parseQuestion(question)
+  const watchedIds = new Set(watched.map((m) => m.id))
+  const exclude = (m: Movie) => parsed.wantsRecommendation && watchedIds.has(m.id)
+  const candidates = index.entries.map((e) => e.film).filter((m) => !exclude(m))
+
+  const hasCriteria =
+    parsed.silent ||
+    [parsed.terms, parsed.countries, parsed.genres, parsed.decades, parsed.movements, parsed.languages]
+      .some((list) => list.length > 0)
+
+  // "Recommend a film for tonight", "Compare two films I've watched recently"
+  if (!hasCriteria) {
+    if (parsed.aboutHistory && watched.length > 0) return watched.slice(0, RESULTS)
+    return sample(candidates, FALLBACK_RESULTS)
+  }
+
+  const lexical = searchFilms(index, question, { limit: FUSION_DEPTH, exclude }).map((r) => r.film)
+  const vector = embed ? await embed(question, filmEmbeddings.dimensions) : null
+  const results = vector
+    ? fuseRankings(
+        [lexical, rankByVector(candidates, getFilmVectors(), toUnitVector(vector), FUSION_DEPTH)],
+        RESULTS
+      )
+    : lexical.slice(0, RESULTS)
+
+  return results.length > 0 ? results : sample(candidates, FALLBACK_RESULTS)
+}
+
+/**
+ * Build context for the chatbot from the user's history (most recent first) and a search
+ * in the catalogue.
  */
 export async function buildChatContext(
   supabase: SupabaseClient,
   userId: string,
-  userMessage: string
+  userMessage: string,
+  embed?: EmbedQuestion
 ): Promise<ChatContext> {
-  // Get user's watched movies with details
-  const { data: userMovies } = await supabase
-    .from("user_movies")
-    .select("movie_id, rating")
-    .eq("user_id", userId)
-    .eq("status", "watched")
+  const [{ data: userMovies }, index] = await Promise.all([
+    supabase
+      .from("user_movies")
+      .select("movie_id, rating")
+      .eq("user_id", userId)
+      .eq("status", "watched")
+      .order("watched_at", { ascending: false, nullsFirst: false }),
+    getCatalogue(supabase),
+  ])
 
-  const watchedIds = (userMovies ?? []).map((um) => um.movie_id)
-  const ratingMap = new Map(
-    (userMovies ?? []).map((um) => [um.movie_id, um.rating as number | null])
-  )
-
-  // Fetch all movies the user has watched
-  let watchedMovies: Movie[] = []
-  if (watchedIds.length > 0) {
-    const { data } = await supabase
-      .from("movies")
-      .select("*")
-      .in("id", watchedIds)
-    watchedMovies = (data ?? []) as Movie[]
-  }
-
-  const watchedMovieTitles = watchedMovies.map(
-    (m) => `${m.title} (${m.year}) - ${m.director}`
-  )
-
-  const favoriteMovies = watchedMovies
-    .filter((m) => (ratingMap.get(m.id) ?? 0) >= 8)
-    .map((m) => `${m.title} (${m.year})`)
-
-  // Keyword search: extract potential search terms from the message
-  const searchTerms = extractSearchTerms(userMessage)
-
-  // Search relevant movies from the full catalog
-  let relevantMovies: Movie[] = []
-  if (searchTerms.length > 0) {
-    const searchQuery = searchTerms.join(" | ")
-    const { data } = await supabase
-      .from("movies")
-      .select("*")
-      .or(
-        `title.ilike.%${searchTerms[0]}%,director.ilike.%${searchTerms[0]}%,synopsis.ilike.%${searchTerms[0]}%`
-      )
-      .limit(5)
-    relevantMovies = (data ?? []) as Movie[]
-  }
-
-  // If no keyword match, grab a random selection for general questions
-  if (relevantMovies.length === 0) {
-    const { data } = await supabase
-      .from("movies")
-      .select("*")
-      .limit(10)
-    relevantMovies = (data ?? []) as Movie[]
-  }
+  const byId = new Map(index.entries.map(({ film }) => [film.id, film]))
+  const history = (userMovies ?? []) as { movie_id: string; rating: number | null }[]
+  const watched = history.flatMap((um) => byId.get(um.movie_id) ?? [])
 
   return {
-    relevantMovies,
-    watchedMovieTitles,
-    favoriteMovies,
-    totalWatched: watchedIds.length,
+    relevantMovies: await retrieveFilms(index, userMessage, watched, embed),
+    watchedMovieTitles: watched.map((m) => `${m.title} (${m.year}) - ${m.director}`),
+    favoriteMovies: history
+      .filter((um) => (um.rating ?? 0) >= 8)
+      .flatMap((um) => byId.get(um.movie_id) ?? [])
+      .map((m) => `${m.title} (${m.year})`),
+    totalWatched: history.length,
   }
 }
 
@@ -107,7 +146,7 @@ export function buildSystemPrompt(context: ChatContext): string {
 
 USER CONTEXT:
 - Films watched: ${context.totalWatched}
-- Recent history:
+- Recent history (most recent first):
 - ${watchedList}
 - Favorite films (rating >= 8): ${favorites}
 
@@ -123,30 +162,4 @@ INSTRUCTIONS:
 - Be concise but informative, max 3-4 paragraphs per response
 - Do not make up factual information about films
 - If you don't know a specific film, say so honestly`
-}
-
-/**
- * Extract meaningful search terms from a user message.
- */
-function extractSearchTerms(message: string): string[] {
-  // Remove common English stop words and short words
-  const stopWords = new Set([
-    "the", "a", "an", "and", "or", "but", "in", "on", "at", "to",
-    "for", "of", "with", "by", "from", "is", "are", "was", "were",
-    "be", "been", "being", "have", "has", "had", "do", "does", "did",
-    "will", "would", "could", "should", "may", "might", "can",
-    "i", "me", "my", "you", "your", "he", "she", "it", "we", "they",
-    "this", "that", "these", "those", "what", "which", "who", "how",
-    "not", "no", "more", "most", "very", "just", "about",
-    "film", "films", "movie", "movies", "watch", "watched", "seen",
-    "tell", "recommend", "know", "think", "like",
-  ])
-
-  const words = message
-    .toLowerCase()
-    .replace(/[^\w\s'-]/g, "")
-    .split(/\s+/)
-    .filter((w) => w.length > 2 && !stopWords.has(w))
-
-  return words.slice(0, 3)
 }

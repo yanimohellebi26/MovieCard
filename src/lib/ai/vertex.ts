@@ -6,6 +6,8 @@
 const DEFAULT_MODEL = "gemini-3.5-flash-lite"
 // Upper bound for one call, streaming included, so a stuck request cannot hold the function.
 const REQUEST_TIMEOUT_MS = 30_000
+// The question's vector only improves the search: do not keep the user waiting for it.
+const EMBEDDING_TIMEOUT_MS = 3_000
 
 interface VertexConfig {
   readonly apiKey: string
@@ -111,6 +113,43 @@ export async function completeVertex(
   const data = await response.json()
   const text = data?.choices?.[0]?.message?.content
   return typeof text === "string" ? text : null
+}
+
+/**
+ * Vector of a search question, comparable with src/data/film-embeddings.json.
+ * Returns null on any failure: the caller then keeps the keyword search alone.
+ */
+export async function embedQuery(
+  config: VertexConfig,
+  text: string,
+  dimensions: number
+): Promise<number[] | null> {
+  try {
+    const response = await fetch(
+      `https://us-central1-aiplatform.googleapis.com/v1/projects/${config.project}/locations/us-central1/publishers/google/models/gemini-embedding-001:predict`,
+      {
+        method: "POST",
+        signal: AbortSignal.timeout(EMBEDDING_TIMEOUT_MS),
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": config.apiKey,
+        },
+        body: JSON.stringify({
+          instances: [{ content: text, task_type: "RETRIEVAL_QUERY" }],
+          parameters: { outputDimensionality: dimensions },
+        }),
+      }
+    )
+    if (!response.ok) {
+      console.error("Vertex AI embedding error:", response.status)
+      return null
+    }
+    const values = (await response.json())?.predictions?.[0]?.embeddings?.values
+    return Array.isArray(values) && values.length === dimensions ? values : null
+  } catch (error) {
+    console.error("Vertex AI embedding failed:", error)
+    return null
+  }
 }
 
 /** Parses a JSON answer, tolerating a ```json fence around it. */
