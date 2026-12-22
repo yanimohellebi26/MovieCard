@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { LockOpen } from "lucide-react"
 import type { Movie } from "@/types"
 import { Accordion } from "@/components/ui/accordion"
+import { AiNotice } from "@/components/ui/ai-notice"
 
 interface MovieUnlockedContentProps {
   readonly movie: Movie
@@ -30,6 +31,8 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
           Unlocked Content
         </h2>
       </div>
+
+      <AiNotice />
 
       {/* Analysis */}
       {movie.analysis && (

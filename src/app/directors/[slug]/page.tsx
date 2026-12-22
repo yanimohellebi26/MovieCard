@@ -7,6 +7,7 @@ import {
   Film, Award, Users, Lightbulb, ArrowRight,
 } from "lucide-react"
 import type { Movie } from "@/types"
+import { AiNotice } from "@/components/ui/ai-notice"
 
 interface Props {
   readonly params: Promise<{ slug: string }>
@@ -97,6 +98,10 @@ export default async function DirectorDetailPage({ params }: Props) {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="mb-6">
+        <AiNotice />
       </div>
 
       {/* Quote */}

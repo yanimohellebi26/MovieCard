@@ -1,0 +1,28 @@
+{
+  "reviewer": "Claude (AI agent), reading the quoted articles. No human review.",
+  "reviewed": "All 12 contradictions, all 39 claims without evidence, and one supported claim in four (44 of 175).",
+  "verdicts": [
+    { "film": "The Bridge on the River Kwai", "n": 1, "verdict": "error", "reason": "The march dates from 1914 (Kenneth J. Alford) and the whistling came from the set; Arnold wrote a counter-melody and his own march." },
+    { "film": "Hard Boiled", "n": 2, "verdict": "error", "reason": "Hospital scenes were shot in a studio in a former Coca-Cola bottling plant." },
+    { "film": "Léon: The Professional", "n": 2, "verdict": "error", "reason": "She auditioned for an existing role and was first turned down." },
+    { "film": "Blade Runner 2049", "n": 5, "verdict": "error", "reason": "Jóhannsson left the project; the score is by Zimmer and Wallfisch." },
+    { "film": "Princess Mononoke", "n": 0, "verdict": "error", "reason": "Titanic overtook it, not the other way round." },
+    { "film": "Persona", "n": 0, "verdict": "doubtful", "reason": "Best Film at the Guldbagge (national) and National Society of Film Critics awards: depends on what 'major international' means." },
+    { "film": "Sansho the Bailiff", "n": 1, "verdict": "doubtful", "reason": "Adapted from a 1915 short story, itself drawn from a medieval legend set in the 11th century: incomplete rather than false." },
+    { "film": "Reservoir Dogs", "n": 0, "verdict": "doubtful", "reason": "Festival awards only (Stockholm, Sitges): depends on what 'major' means." },
+    { "film": "The Intouchables", "n": 0, "verdict": "doubtful", "reason": "True until 2014, when Lucy overtook it." },
+    { "film": "Star Wars", "n": 2, "verdict": "doubtful", "reason": "THX 1138 is his first feature, after experimental shorts." },
+    { "film": "Hard Boiled", "n": 1, "verdict": "not_found", "reason": "The quotation is about one five-minute take, not the whole sequence." },
+    { "film": "Y Tu Mamá También", "n": 1, "verdict": "supported", "reason": "Screenplay award and Marcello Mastroianni award: several awards." },
+    { "film": "Roma", "n": 5, "verdict": "supported", "reason": "Quotation reformatted by the model, present in the article." },
+    { "film": "Memories of Murder", "n": 2, "verdict": "supported", "reason": "Quotation reformatted by the model, present in the article." },
+    { "film": "Caché", "n": 2, "verdict": "supported", "reason": "Quotation reformatted by the model, present in the article." },
+    { "film": "Caché", "n": 4, "verdict": "supported", "reason": "Quotation reformatted by the model, present in the article." },
+    { "film": "Hard Boiled", "n": 5, "verdict": "supported", "reason": "Released in 1992." },
+    { "film": "Drive My Car", "n": 5, "verdict": "supported", "reason": "Quotation reformatted by the model, present in the article." },
+    { "film": "Blade Runner 2049", "n": 3, "verdict": "supported", "reason": "Sicario 2015, Arrival 2016." },
+    { "film": "Dog Day Afternoon", "n": 1, "verdict": "supported", "reason": "Quotation reformatted by the model, present in the article." },
+    { "film": "Life Is Beautiful", "n": 2, "verdict": "supported", "reason": "Both writers are in the credits." },
+    { "film": "Life Is Beautiful", "n": 4, "verdict": "supported", "reason": "Released in 1997." }
+  ]
+}

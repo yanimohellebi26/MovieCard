@@ -1,0 +1,3066 @@
+{
+ "model": "gemini-3.5-flash",
+ "seed": 20261222,
+ "films": [
+  {
+   "id": "60099eb6-10f7-42b2-ba86-1cd9cc972843",
+   "title": "Roma",
+   "year": 2018,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roma_(2018_film)",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Roma",
+    "https://fr.wikipedia.org/wiki/Roma_(film%2C_2018)",
+    "https://en.wikipedia.org/wiki/Alfonso_Cuar%C3%B3n"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Roma a remporté trois Oscars.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "remporté trois Oscars",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It won three Academy Awards, including Best Foreign Language Film, becoming the first Mexican film to win this honor.",
+     "source": "https://en.wikipedia.org/wiki/Roma_(2018_film)",
+     "explanation": "Le film Roma a bien remporté trois Oscars."
+    },
+    {
+     "claim": "Alfonso Cuarón a remporté l'Oscar du Meilleur Réalisateur pour le film Roma.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "ceux du Meilleur Réalisateur pour Cuarón",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Oscar du meilleur réalisateur pour Alfonso Cuarón ;",
+     "source": "https://fr.wikipedia.org/wiki/Roma_(film%2C_2018)",
+     "explanation": "Alfonso Cuarón a remporté l'Oscar du meilleur réalisateur pour Roma."
+    },
+    {
+     "claim": "Le film Roma a remporté l'Oscar du Meilleur Film Étranger.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Meilleur Film Étranger",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Oscar du meilleur film en langue étrangère.",
+     "source": "https://fr.wikipedia.org/wiki/Roma_(film%2C_2018)",
+     "explanation": "Le film a remporté l'Oscar du meilleur film en langue étrangère (ou film étranger)."
+    },
+    {
+     "claim": "Alfonso Cuarón a officié comme directeur de la photographie sur le film Roma.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Alfonso Cuarón a également officié comme directeur de la photographie sur 'Roma'",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Alfonso Cuarón, who also served as cinematographer and co-editor.",
+     "source": "https://en.wikipedia.org/wiki/Roma_(2018_film)",
+     "explanation": "Alfonso Cuarón a lui-même assuré la direction de la photographie (cinematographer) sur le film."
+    },
+    {
+     "claim": "Alfonso Cuarón a tourné le film Roma dans l'ordre chronologique.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Il a tourné le film dans l'ordre chronologique",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Roma was shot in sequence, which Yalitza Aparicio, who plays Cleo, said helped her.",
+     "source": "https://en.wikipedia.org/wiki/Roma_(2018_film)",
+     "explanation": "Le film a été tourné dans l'ordre chronologique (in sequence)."
+    },
+    {
+     "claim": "Alfonso Cuarón a réalisé le film Gravity avant de réaliser Roma.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après des blockbusters hollywoodiens comme 'Gravity'",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Gravity (2013)\nRoma (2018)",
+     "source": null,
+     "explanation": "Alfonso Cuarón a réalisé Gravity en 2013 et Roma en 2018."
+    },
+    {
+     "claim": "Le film Roma utilise des acteurs non professionnels.",
+     "type": "production",
+     "field": "movement_context",
+     "quote": "l'utilisation d'acteurs non professionnels",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Avec des acteurs pour la plupart sans expérience",
+     "source": "https://fr.wikipedia.org/wiki/Roma_(film%2C_2018)",
+     "explanation": "Le film a été tourné avec des acteurs pour la plupart sans expérience (non professionnels)."
+    },
+    {
+     "claim": "Yalitza Aparicio joue dans le film Roma.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La performance d'une authenticité bouleversante de Yalitza Aparicio",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film stars Yalitza Aparicio and Marina de Tavira.",
+     "source": "https://en.wikipedia.org/wiki/Roma_(2018_film)",
+     "explanation": "Yalitza Aparicio tient l'un des rôles principaux du film."
+    },
+    {
+     "claim": "Yalitza Aparicio est une actrice non professionnelle.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Yalitza Aparicio, une actrice non professionnelle",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Before being cast, Aparicio, who had recently completed graduate training in preschool education, had no acting experience or formal training in acting.",
+     "source": "https://en.wikipedia.org/wiki/Roma_(2018_film)",
+     "explanation": "Yalitza Aparicio n'avait aucune expérience ni formation d'actrice avant d'être engagée."
+    },
+    {
+     "claim": "L'action du film Roma se déroule au début des années 1970.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "Le film se déroule au début des années 1970",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Au début des années 1970, une famille aisée vit à Mexico dans le quartier Colonia Roma.",
+     "source": "https://fr.wikipedia.org/wiki/Roma_(film%2C_2018)",
+     "explanation": "L'action du film se déroule au début des années 1970."
+    },
+    {
+     "claim": "L'action du film Roma se déroule à Mexico.",
+     "type": "production",
+     "field": "historical_context",
+     "quote": "à Mexico",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Au début des années 1970, une famille aisée vit à Mexico dans le quartier Colonia Roma.",
+     "source": "https://fr.wikipedia.org/wiki/Roma_(film%2C_2018)",
+     "explanation": "L'action se déroule à Mexico, dans le quartier Colonia Roma."
+    }
+   ]
+  },
+  {
+   "id": "a345753f-c6fd-4a9d-ac1a-b8ecc6e23ea6",
+   "title": "The Bridge on the River Kwai",
+   "year": 1957,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai",
+    "https://fr.wikipedia.org/wiki/Le_Pont_de_la_rivi%C3%A8re_Kwa%C3%AF_(film)",
+    "https://en.wikipedia.org/wiki/David_Lean"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Le Pont de la rivière Kwaï » a été récompensé par sept Oscars, dont ceux du Meilleur Film et du Meilleur Réalisateur.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "récompensé par sept Oscars, dont ceux du Meilleur Film et du Meilleur Réalisateur",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film won seven Academy Awards (including Best Picture) at the 30th Academy Awards.",
+     "source": "https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai",
+     "explanation": "Le film a bien remporté sept Oscars, dont celui du meilleur film et du meilleur réalisateur (David Lean)."
+    },
+    {
+     "claim": "Le compositeur Malcolm Arnold a ajouté le sifflement de la marche du Colonel Bogey à la bande originale du film « Le Pont de la rivière Kwaï ».",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le fameux sifflement de la marche du Colonel Bogey, qui est devenu indissociable du film et l'une des mélodies les plus reconnaissables du cinéma, n'était pas initialement prévu dans la bande originale et a été ajouté à la dernière minute par le compositeur Malcolm Arnold.",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "And a bloke called George Siegatz... —an expert whistler—began to whistle Colonel Bogey, and a hit was born.",
+     "source": "https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai",
+     "explanation": "Le sifflement de la marche du Colonel Bogey n'a pas été ajouté par Malcolm Arnold, mais a été initié par un figurant nommé George Siegatz sur le tournage."
+    },
+    {
+     "claim": "David Lean a réalisé les films « Lawrence d'Arabie » et « Docteur Jivago » après « Le Pont de la rivière Kwaï ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "qui inclura ensuite des films comme « Lawrence d'Arabie » et « Docteur Jivago »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He directed the large-scale epics The Bridge on the River Kwai (1957), Lawrence of Arabia (1962), Doctor Zhivago (1965)",
+     "source": "https://en.wikipedia.org/wiki/David_Lean",
+     "explanation": "David Lean a réalisé 'Lawrence d'Arabie' en 1962 et 'Docteur Jivago' en 1965, soit après 'Le Pont de la rivière Kwaï' sorti en 1957."
+    },
+    {
+     "claim": "Alec Guinness interprète le personnage du Colonel Nicholson dans le film « Le Pont de la rivière Kwaï ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "le Colonel Nicholson, interprété avec brio par Alec Guinness",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Alec Guinness as Colonel Nicholson, British commander",
+     "source": "https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai",
+     "explanation": "Alec Guinness joue bien le rôle du Colonel Nicholson dans le film."
+    },
+    {
+     "claim": "Le film « Le Pont de la rivière Kwaï » est sorti en 1957, une douzaine d'années après la fin de la Seconde Guerre mondiale.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "Le film est sorti en 1957, une douzaine d'années après la fin de la Seconde Guerre mondiale.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The Bridge on the River Kwai is a 1957 war film",
+     "source": "https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai",
+     "explanation": "Le film est sorti en 1957, soit 12 ans après la fin de la Seconde Guerre mondiale (1945), ce qui correspond à une douzaine d'années."
+    }
+   ]
+  },
+  {
+   "id": "cdaa3f10-85db-42fc-945a-742bf9967d0c",
+   "title": "Scarface",
+   "year": 1983,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Scarface_(1983_film)",
+    "https://fr.wikipedia.org/wiki/Scarface_(film%2C_1983)",
+    "https://en.wikipedia.org/wiki/Brian_De_Palma"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Scarface a été initialement classé X par la MPAA aux États-Unis.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "le film a été initialement classé X par la MPAA aux États-Unis",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Scarface was given an X rating by the MPAA for \"excessive and cumulative violence and for language\".",
+     "source": "https://en.wikipedia.org/wiki/Scarface_(1983_film)",
+     "explanation": "Le texte confirme que le film a initialement reçu un classement X de la part de la MPAA en raison de sa violence et de son langage."
+    },
+    {
+     "claim": "Le réalisateur Brian De Palma a dû se battre pour obtenir une classification R pour le film Scarface.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "forçant Brian De Palma à se battre avec acharnement pour obtenir une classification R",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le réalisateur Brian De Palma se mobilise alors et finit par obtenir un classement « R »",
+     "source": "https://fr.wikipedia.org/wiki/Scarface_(film%2C_1983)",
+     "explanation": "Le texte en français confirme que Brian De Palma s'est mobilisé pour obtenir la classification R."
+    },
+    {
+     "claim": "Le film Blow Out fait partie de la filmographie de Brian De Palma antérieure à Scarface.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "arrivant après des succès critiques comme 'Blow Out'",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The following year he directed Blow Out (1981)",
+     "source": "https://en.wikipedia.org/wiki/Brian_De_Palma",
+     "explanation": "Le film Blow Out est sorti en 1981, soit avant Scarface qui est sorti en 1983, et a été réalisé par Brian De Palma."
+    },
+    {
+     "claim": "L'acteur Al Pacino incarne le personnage de Tony Montana dans le film Scarface.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Al Pacino, qui incarne Tony Montana",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Al Pacino as Tony Montana: a Cuban-born refugee who becomes the most powerful drug lord in Miami",
+     "source": "https://en.wikipedia.org/wiki/Scarface_(1983_film)",
+     "explanation": "Al Pacino incarne bien le personnage de Tony Montana dans le film."
+    },
+    {
+     "claim": "Le Miami des années 1980 a été marqué par l'afflux de réfugiés cubains surnommés les 'Marielitos'.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Miami des années 1980, une période marquée par l'afflux des réfugiés cubains, surnommés les 'Marielitos'",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "the film reinforces stereotypes of Marielito Cubans, as it exaggerates the number of criminals in the Mariel boatlift.",
+     "source": "https://en.wikipedia.org/wiki/Scarface_(1983_film)",
+     "explanation": "Le texte mentionne les réfugiés cubains de l'exode de Mariel sous le nom de 'Marielito Cubans'."
+    },
+    {
+     "claim": "Le Miami des années 1980 a connu une explosion du trafic de cocaïne.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Miami des années 1980, une période marquée par l'afflux des réfugiés cubains, surnommés les 'Marielitos', et l'explosion sans précédent du trafic de cocaïne.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Bien que le film traite du trafic de cocaïne à Miami dans les années 1980, les articles ne mentionnent pas explicitement une explosion historique réelle de ce trafic dans le Miami de cette époque."
+    }
+   ]
+  },
+  {
+   "id": "ef8333e3-8440-4c9e-a63e-0737289ccce9",
+   "title": "Closely Watched Trains",
+   "year": 1966,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Closely_Watched_Trains",
+    "https://fr.wikipedia.org/wiki/Trains_%C3%A9troitement_surveill%C3%A9s",
+    "https://en.wikipedia.org/wiki/Ji%C5%99%C3%AD_Menzel"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"Closely Watched Trains\" a remporté l'Oscar du Meilleur film en langue étrangère en 1968.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "a remporté l'Oscar du Meilleur film en langue étrangère en 1968",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "won the Best Foreign Language Oscar at the 40th Academy Awards in 1968.",
+     "source": "https://en.wikipedia.org/wiki/Closely_Watched_Trains",
+     "explanation": "Le film a bien remporté l'Oscar du meilleur film en langue étrangère en 1968 lors de la 40e cérémonie."
+    },
+    {
+     "claim": "Le film \"Closely Watched Trains\" est une adaptation du roman éponyme de Bohumil Hrabal.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Le film est une adaptation du roman éponyme de Bohumil Hrabal",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film is based on a 1965 novella of the same name by the noted Czech author Bohumil Hrabal",
+     "source": "https://en.wikipedia.org/wiki/Closely_Watched_Trains",
+     "explanation": "Le film est basé sur le roman (ou nouvelle) du même nom de Bohumil Hrabal."
+    },
+    {
+     "claim": "Jiří Menzel a souvent collaboré avec l'auteur Bohumil Hrabal.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Bohumil Hrabal, avec qui Jiří Menzel a souvent collaboré",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The association between Menzel and Hrabal was to continue, with Larks on a String (made in 1969 but not released until 1990), Cutting It Short (1981), The Snowdrop Festival (1984)",
+     "source": "https://en.wikipedia.org/wiki/Closely_Watched_Trains",
+     "explanation": "Jiří Menzel a collaboré à de nombreuses reprises avec Bohumil Hrabal pour adapter ses œuvres."
+    },
+    {
+     "claim": "Le film \"Closely Watched Trains\" est le premier long-métrage de Jiří Menzel.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Il s'agit du premier long-métrage de Jiří Menzel",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Closely Watched Trains was the first feature film directed by Menzel",
+     "source": "https://en.wikipedia.org/wiki/Closely_Watched_Trains",
+     "explanation": "Le texte confirme explicitement que ce film était le premier long-métrage réalisé par Jiří Menzel."
+    },
+    {
+     "claim": "Le film \"Closely Watched Trains\" a été réalisé en Tchécoslovaquie à la veille du Printemps de Prague.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Le film a été réalisé en Tchécoslovaquie à la veille du Printemps de Prague",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Bien que le film ait été réalisé en 1966 en Tchécoslovaquie, les textes fournis ne mentionnent pas le contexte du Printemps de Prague."
+    },
+    {
+     "claim": "L'action du film \"Closely Watched Trains\" se déroule pendant l'occupation nazie de la Tchécoslovaquie durant la Seconde Guerre mondiale.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Il se déroule pendant l'occupation nazie de la Tchécoslovaquie durant la Seconde Guerre mondiale",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Miloš travaille dans une petite gare de Tchécoslovaquie pendant l'Occupation, lors de la Seconde Guerre mondiale.",
+     "source": "https://fr.wikipedia.org/wiki/Trains_%C3%A9troitement_surveill%C3%A9s",
+     "explanation": "L'action se déroule bien dans une gare tchécoslovaque sous l'occupation pendant la Seconde Guerre mondiale."
+    }
+   ]
+  },
+  {
+   "id": "5e8906be-1ceb-4c8d-a7ea-7a6656927102",
+   "title": "Good Will Hunting",
+   "year": 1997,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Good_Will_Hunting",
+    "https://fr.wikipedia.org/wiki/Will_Hunting",
+    "https://en.wikipedia.org/wiki/Gus_Van_Sant"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Good Will Hunting a remporté deux Oscars.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Le film a remporté deux Oscars",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It won two, including Best Screenplay for Damon and Affleck, and Best Supporting Actor Oscar for Robin Williams",
+     "source": "https://en.wikipedia.org/wiki/Gus_Van_Sant",
+     "explanation": "Le film a bien remporté deux Oscars : celui du meilleur scénario et celui du meilleur acteur dans un second rôle."
+    },
+    {
+     "claim": "Good Will Hunting a remporté l'Oscar du Meilleur Scénario Original.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "dont celui du Meilleur Scénario Original",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "won Best Supporting Actor (Williams) and Best Original Screenplay (Affleck and Damon)",
+     "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+     "explanation": "Le film a remporté l'Oscar du meilleur scénario original, écrit par Ben Affleck et Matt Damon."
+    },
+    {
+     "claim": "Robin Williams a remporté l'Oscar du Meilleur Acteur dans un Second Rôle pour sa performance dans Good Will Hunting.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "celui du Meilleur Acteur dans un Second Rôle pour la performance inoubliable de Robin Williams",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "won Best Supporting Actor (Williams)",
+     "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+     "explanation": "Robin Williams a remporté l'Oscar du meilleur acteur dans un second rôle pour sa performance."
+    },
+    {
+     "claim": "Le scénario de Good Will Hunting a été écrit par Matt Damon et Ben Affleck.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le scénario a été écrit par Matt Damon et Ben Affleck",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Good Will Hunting is a 1997 American drama film directed by Gus Van Sant and written by Ben Affleck and Matt Damon.",
+     "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+     "explanation": "Le scénario a été écrit par Ben Affleck et Matt Damon."
+    },
+    {
+     "claim": "Matt Damon a initialement commencé l'écriture du scénario de Good Will Hunting comme un devoir pour un cours à Harvard.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Damon l'ayant initialement commencé comme un devoir pour un cours à Harvard.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Damon started writing Good Will Hunting as a final assignment for a playwriting class that he attended in his fifth year at Harvard",
+     "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+     "explanation": "Matt Damon a commencé à écrire le scénario comme devoir final pour un cours d'écriture théâtrale à Harvard."
+    },
+    {
+     "claim": "Gus Van Sant a réalisé les films Drugstore Cowboy et My Own Private Idaho avant Good Will Hunting.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Après une série de films indépendants acclamés par la critique (comme « Drugstore Cowboy » ou « My Own Private Idaho »)",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He earned acclaim for a string of independent films such as the crime drama Drugstore Cowboy (1989), the adventure film My Own Private Idaho (1991)",
+     "source": "https://en.wikipedia.org/wiki/Gus_Van_Sant",
+     "explanation": "Gus Van Sant a réalisé Drugstore Cowboy en 1989 et My Own Private Idaho en 1991, soit avant Good Will Hunting (1997)."
+    },
+    {
+     "claim": "Le film Good Will Hunting utilise les décors de la ville de Boston.",
+     "type": "production",
+     "field": "what_to_look_for",
+     "quote": "comment il utilise les décors de Boston",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Filming took place in Toronto for the interiors and in the Greater Boston area for the exteriors and a few interiors.",
+     "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+     "explanation": "Le film a été tourné en partie dans la région du Grand Boston pour les extérieurs et certains intérieurs."
+    },
+    {
+     "claim": "À la fin des années 90, l'Amérique post-Guerre Froide connaissait une période de prospérité économique.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "À la fin des années 90, l'Amérique post-Guerre Froide connaissait une période de relatif optimisme et de prospérité économique.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne contiennent aucune information sur la situation économique de l'Amérique post-Guerre Froide à la fin des années 90."
+    }
+   ]
+  },
+  {
+   "id": "241c6496-aa6b-4700-a814-874ee2942286",
+   "title": "La Strada",
+   "year": 1954,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/La_Strada",
+    "https://fr.wikipedia.org/wiki/La_strada",
+    "https://en.wikipedia.org/wiki/Federico_Fellini"
+   ],
+   "claims": [
+    {
+     "claim": "Le film La Strada a valu à Federico Fellini l'Oscar du Meilleur film étranger en 1957.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "lui valant l'Oscar du Meilleur film étranger en 1957",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It won the inaugural Academy Award for Best Foreign Language Film in 1957.",
+     "source": "https://en.wikipedia.org/wiki/La_Strada",
+     "explanation": "Le film a remporté le premier Oscar du meilleur film en langue étrangère en 1957."
+    },
+    {
+     "claim": "La première projection du film La Strada a eu lieu à la Mostra de Venise.",
+     "type": "history",
+     "field": "fun_fact",
+     "quote": "Lors de sa première projection à la Mostra de Venise",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film premiered at the 15th Venice International Film Festival on 6 September 1954",
+     "source": "https://en.wikipedia.org/wiki/La_Strada",
+     "explanation": "La première du film a eu lieu à la Mostra de Venise le 6 septembre 1954."
+    },
+    {
+     "claim": "Le film La Strada a remporté le Lion d'Argent.",
+     "type": "award",
+     "field": "fun_fact",
+     "quote": "a finalement remporté le Lion d'Argent",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "considéré comme l'un des chefs-d'œuvre de Fellini, le film remporte le Lion d'argent en 1954",
+     "source": "https://fr.wikipedia.org/wiki/La_strada",
+     "explanation": "Le film a bien remporté le Lion d'argent en 1954."
+    },
+    {
+     "claim": "Giulietta Masina incarne le personnage de Gelsomina dans le film La Strada.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Giulietta Masina, qui incarne Gelsomina",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le film raconte l'histoire de Gelsomina, une jeune femme simple d'esprit (Giulietta Masina)",
+     "source": "https://fr.wikipedia.org/wiki/La_strada",
+     "explanation": "Giulietta Masina interprète le rôle de Gelsomina."
+    },
+    {
+     "claim": "Nino Rota a composé la musique du film La Strada.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "la musique de Nino Rota",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La bande originale de La strada est entièrement composée par Nino Rota après la fin du tournage.",
+     "source": "https://fr.wikipedia.org/wiki/La_strada",
+     "explanation": "Nino Rota est le compositeur de la musique du film."
+    }
+   ]
+  },
+  {
+   "id": "33301d05-91e6-4d4a-9b58-28d0a5fabcc6",
+   "title": "12 Years a Slave",
+   "year": 2013,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_12_Years_a_Slave_(film)",
+    "https://fr.wikipedia.org/wiki/Twelve_Years_a_Slave",
+    "https://en.wikipedia.org/wiki/Steve_McQueen_(director)"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « 12 Years a Slave » a été récompensé par l'Oscar du Meilleur Film.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "récompensé par l'Oscar du Meilleur Film",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The Best Picture win made McQueen the first Black producer to ever receive the award and the first Black director of a Best Picture winner.",
+     "source": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)",
+     "explanation": "Le film a bien remporté l'Oscar du Meilleur Film (Best Picture)."
+    },
+    {
+     "claim": "L'acteur Brad Pitt est producteur du film « 12 Years a Slave » via sa société Plan B Entertainment.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Brad Pitt n'est pas seulement un producteur majeur du film via sa société Plan B Entertainment",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "After a lengthy development process, Brad Pitt's production company Plan B Entertainment backed the project, which eventually helped get financing from various other film studios.",
+     "source": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)",
+     "explanation": "Brad Pitt a produit le film via sa société Plan B Entertainment."
+    },
+    {
+     "claim": "Brad Pitt joue le rôle secondaire de Samuel Bass, un Canadien abolitionniste, dans « 12 Years a Slave ».",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "il y fait également une apparition notable dans un rôle secondaire clé, celui de Samuel Bass, un Canadien abolitionniste.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He begins constructing a gazebo with Canadian laborer Samuel Bass. Bass, citing his Christian faith, strongly opposes slavery and castigates Epps.",
+     "source": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)",
+     "explanation": "Brad Pitt joue le rôle de Samuel Bass, un ouvrier canadien opposé à l'esclavage."
+    },
+    {
+     "claim": "Steve McQueen a réalisé les films « Hunger » et « Shame » avant « 12 Years a Slave ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "la carrière de Steve McQueen, après ses films acclamés mais plus intimistes, « Hunger » et « Shame ».",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "McQueen made his feature-length directorial film debut with the historical drama Hunger (2008), which focused on the 1981 Irish hunger strike, followed by the erotic psychological drama Shame (2011)",
+     "source": "https://en.wikipedia.org/wiki/Steve_McQueen_(director)",
+     "explanation": "Steve McQueen a réalisé « Hunger » en 2008 et « Shame » en 2011 avant « 12 Years a Slave » sorti en 2013."
+    },
+    {
+     "claim": "Chiwetel Ejiofor incarne le personnage de Solomon dans « 12 Years a Slave ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "la performance magistrale de Chiwetel Ejiofor, qui incarne avec une dignité et une vulnérabilité incroyables la lutte de Solomon",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "In the film, Chiwetel Ejiofor stars as Solomon Northup.",
+     "source": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)",
+     "explanation": "Chiwetel Ejiofor interprète bien le rôle principal de Solomon Northup."
+    }
+   ]
+  },
+  {
+   "id": "f2e59e5e-3624-47f5-8d8c-437a8e812d87",
+   "title": "Persona",
+   "year": 1966,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Persona_(1966_film)",
+    "https://fr.wikipedia.org/wiki/Persona_(film)",
+    "https://en.wikipedia.org/wiki/Ingmar_Bergman"
+   ],
+   "claims": [
+    {
+     "claim": "Le film «Persona» n'a pas remporté de grands prix internationaux à sa sortie.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Sans avoir remporté de grands prix internationaux à sa sortie",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "It won Best Film at the 4th Guldbagge Awards, and was Sweden's entry for the Academy Award for Best Foreign Language Film.",
+     "source": "https://en.wikipedia.org/wiki/Persona_(1966_film)",
+     "explanation": "Le film a remporté le prix du meilleur film aux 4e prix Guldbagge et a été sélectionné pour représenter la Suède aux Oscars."
+    },
+    {
+     "claim": "Ingmar Bergman a intentionnellement conçu la séquence d'ouverture de «Persona» où la pellicule semble brûler et défiler de manière chaotique.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "La séquence d'ouverture, où la pellicule semble brûler et défiler de manière chaotique, n'est pas un accident mais une déclaration intentionnelle de Bergman",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La découverte d’une lettre dans laquelle Elizabeth divulgue cette confession à son amie médecin provoque alors une violente crise entre les deux femmes.",
+     "source": "https://fr.wikipedia.org/wiki/Persona_(film)",
+     "explanation": "Le synopsis confirme que la pellicule semble exploser, se déchirer et brûler, ce qui fait partie de la mise en scène et de la conception de Bergman."
+    },
+    {
+     "claim": "Ingmar Bergman a réalisé les films «Le Silence» et «Les Communiants» avant «Persona».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après une série d'œuvres introspectives comme «Le Silence» et «Les Communiants»",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "In the early 1960s he directed three films that explored the theme of faith and doubt in God, Through a Glass Darkly (Såsom i en Spegel, 1961), Winter Light (Nattvardsgästerna, 1962), and The Silence (Tystnaden, 1963).",
+     "source": "https://en.wikipedia.org/wiki/Ingmar_Bergman",
+     "explanation": "Ingmar Bergman a réalisé « Winter Light » (Les Communiants) en 1962 et « The Silence » (Le Silence) en 1963, soit avant « Persona » sorti en 1966."
+    },
+    {
+     "claim": "Le film «Persona» met en scène le personnage d'Elisabeth qui reste silencieuse et le personnage d'Alma qui parle continuellement.",
+     "type": "other",
+     "field": "what_to_look_for",
+     "quote": "le silence absolu et obstiné d'Elisabeth et le flot ininterrompu de paroles et de confessions d'Alma",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le silence permanent d'Elizabeth conduit Alma à parler sans cesse et à se confier.",
+     "source": "https://fr.wikipedia.org/wiki/Persona_(film)",
+     "explanation": "Le texte français confirme explicitement que le silence permanent d'Elizabeth pousse Alma à parler sans cesse."
+    },
+    {
+     "claim": "La Suède était en pleine construction de son État-providence durant les années 60.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "En Suède, pays alors en pleine construction de son État-providence",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne contiennent aucune information sur la construction de l'État-providence en Suède durant les années 1960."
+    }
+   ]
+  },
+  {
+   "id": "14a2216b-83c4-4794-88b3-b3c57568cbbc",
+   "title": "Memories of Murder",
+   "year": 2003,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Memories_of_Murder",
+    "https://fr.wikipedia.org/wiki/Memories_of_Murder",
+    "https://en.wikipedia.org/wiki/Bong_Joon_Ho"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Memories of Murder a remporté de nombreux prix.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Le film a été encensé par la critique et a remporté de nombreux prix",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It received numerous awards and nominations, and is widely considered one of the greatest films of the 21st century.",
+     "source": "https://en.wikipedia.org/wiki/Memories_of_Murder",
+     "explanation": "Le film a reçu de nombreuses récompenses et nominations."
+    },
+    {
+     "claim": "Le film Memories of Murder est basé sur l'histoire vraie des meurtres en série de Hwaseong.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Le film est basé sur une histoire vraie, celle des meurtres en série de Hwaseong, une affaire non résolue pendant des décennies.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "inspirée de l'histoire vraie des premiers meurtres en série de l'histoire de la Corée ayant lieu, entre 1986 et 1991, à Hwaseong",
+     "source": "https://fr.wikipedia.org/wiki/Memories_of_Murder",
+     "explanation": "Le film est inspiré de l'histoire vraie des meurtres en série de Hwaseong."
+    },
+    {
+     "claim": "L'identité du véritable tueur de l'affaire de Hwaseong a été découverte en 2019 grâce à de nouvelles preuves ADN.",
+     "type": "date",
+     "field": "fun_fact",
+     "quote": "L'identité du véritable tueur n'a été découverte qu'en 2019, bien après la sortie du film, grâce à de nouvelles preuves ADN.",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Le mercredi 18 septembre 2019, les autorités coréennes annoncent l'identification d'un suspect dans cette affaire : il s'agit de Lee Choon-jae",
+     "source": null,
+     "explanation": "Le suspect Lee Choon-jae a été identifié en septembre 2019 grâce à des analyses ADN."
+    },
+    {
+     "claim": "Memories of Murder est le deuxième long-métrage de Bong Joon-ho.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "« Memories of Murder » est le deuxième long-métrage de Bong Joon-ho",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Il s'agit du deuxième long métrage de Bong Joon-ho",
+     "source": "https://fr.wikipedia.org/wiki/Memories_of_Murder",
+     "explanation": "Le texte confirme explicitement qu'il s'agit du deuxième long-métrage du réalisateur."
+    },
+    {
+     "claim": "Song Kang-ho est l'un des acteurs du film Memories of Murder.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Les performances incroyablement nuancées des acteurs, en particulier Song Kang-ho",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It stars Song Kang-ho and Kim Sang-kyung.",
+     "source": "https://en.wikipedia.org/wiki/Memories_of_Murder",
+     "explanation": "Song Kang-ho est l'un des acteurs principaux du film."
+    },
+    {
+     "claim": "L'action du film Memories of Murder se déroule dans la Corée du Sud des années 1980.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Le film se déroule dans la Corée du Sud des années 1980",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "by placing it in a Korean context, particularly that of the 1980s, a dark time symbolized by political oppression and cultural conservatism.",
+     "source": "https://en.wikipedia.org/wiki/Memories_of_Murder",
+     "explanation": "L'action du film se déroule dans le contexte de la Corée du Sud des années 1980."
+    }
+   ]
+  },
+  {
+   "id": "825a9036-09a5-4e63-9256-4698859e2a96",
+   "title": "Caché",
+   "year": 2005,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cach%C3%A9_(film)",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Cach%C3%A9",
+    "https://fr.wikipedia.org/wiki/Cach%C3%A9",
+    "https://en.wikipedia.org/wiki/Michael_Haneke"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Caché » a été récompensé du Prix de la mise en scène au Festival de Cannes.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "récompensé du Prix de la mise en scène au Festival de Cannes",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Caché est un film français réalisé par Michael Haneke et sorti en 2005. Ce long métrage a été primé au festival de Cannes 2005 pour sa mise en scène.",
+     "source": "https://fr.wikipedia.org/wiki/Cach%C3%A9",
+     "explanation": "Le texte confirme que le film a été primé au festival de Cannes 2005 pour sa mise en scène."
+    },
+    {
+     "claim": "Michael Haneke a storyboardé chaque plan du film « Caché ».",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Pour « Caché », il a storyboardé chaque plan du film",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne mentionnent pas si Michael Haneke a storyboardé chaque plan du film."
+    },
+    {
+     "claim": "Le film « Caché » est sorti après le film « La Pianiste » de Michael Haneke.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "« Caché » est un film pivot dans la carrière de Haneke, venant après des œuvres remarquées comme « La Pianiste »",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "He went on to win the Cannes Film Festival's Grand Prix for The Piano Teacher (2001) as well as its Palme d'Or twice, for The White Ribbon (2009) and Amour (2012), the latter of which received five Academy Award nominations and won the Academy Award for Best Foreign Language Film. He also directed Funny Games (1997) and its 2007 remake, Code Unknown (2000), Time of the Wolf (2003), Caché (2005), and Happy End (2017).",
+     "source": null,
+     "explanation": "Le film « La Pianiste » (The Piano Teacher) est sorti en 2001, tandis que « Caché » est sorti en 2005."
+    },
+    {
+     "claim": "Michael Haneke a réalisé les films « Le Ruban blanc » et « Amour » après « Caché ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "ses succès futurs comme « Le Ruban blanc » et « Amour »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He also directed Funny Games (1997) and its 2007 remake, Code Unknown (2000), Time of the Wolf (2003), Caché (2005), and Happy End (2017).",
+     "source": "https://en.wikipedia.org/wiki/Michael_Haneke",
+     "explanation": "Le texte indique que « Caché » est sorti en 2005, tandis que « Le Ruban blanc » (The White Ribbon) est sorti en 2009 et « Amour » en 2012."
+    },
+    {
+     "claim": "Daniel Auteuil et Juliette Binoche jouent dans le film « Caché ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "le jeu de Daniel Auteuil et Juliette Binoche",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Caché (fr), also known as Hidden, is a 2005 neo-noir psychological thriller film written and directed by Michael Haneke and starring Daniel Auteuil and Juliette Binoche.",
+     "source": null,
+     "explanation": "Le texte confirme que Daniel Auteuil et Juliette Binoche sont les acteurs principaux du film."
+    }
+   ]
+  },
+  {
+   "id": "c24c0130-96f7-47d7-a09c-051bcf77f8d8",
+   "title": "Spring, Summer, Fall, Winter... and Spring",
+   "year": 2003,
+   "judged": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Spring%2C_Summer%2C_Fall%2C_Winter..._and_Spring",
+    "https://fr.wikipedia.org/wiki/Printemps%2C_%C3%A9t%C3%A9%2C_automne%2C_hiver%E2%80%A6_et_printemps",
+    "https://en.wikipedia.org/wiki/Kim_Ki-duk"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"Printemps, été, automne, hiver... et printemps\" a remporté le Grand Prix du Festival de San Sebastián.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Lauréat de nombreux prix dans des festivals prestigieux (comme le Grand Prix du Festival de San Sebastián)",
+     "verdict": "not_found",
+     "model_verdict": null,
+     "evidence": "",
+     "source": null,
+     "explanation": ""
+    },
+    {
+     "claim": "Le réalisateur Kim Ki-duk incarne le moine adulte dans la dernière partie du film \"Printemps, été, automne, hiver... et printemps\".",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le réalisateur Kim Ki-duk lui-même incarne le moine adulte dans la dernière partie du film",
+     "verdict": "not_found",
+     "model_verdict": null,
+     "evidence": "",
+     "source": null,
+     "explanation": ""
+    },
+    {
+     "claim": "Le temple flottant du film \"Printemps, été, automne, hiver... et printemps\" a été entièrement construit pour les besoins du tournage sur un lac isolé.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "le magnifique temple flottant a été entièrement construit pour les besoins du tournage sur un lac isolé.",
+     "verdict": "not_found",
+     "model_verdict": null,
+     "evidence": "",
+     "source": null,
+     "explanation": ""
+    },
+    {
+     "claim": "Au début des années 2000, le cinéma sud-coréen connaissait une effervescence créative.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Au début des années 2000, le cinéma sud-coréen connaissait une effervescence créative",
+     "verdict": "not_found",
+     "model_verdict": null,
+     "evidence": "",
+     "source": null,
+     "explanation": ""
+    }
+   ]
+  },
+  {
+   "id": "36fa382f-a9dd-4de0-853f-3dee408efc58",
+   "title": "The World of Apu",
+   "year": 1959,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_World_of_Apu",
+    "https://fr.wikipedia.org/wiki/Le_Monde_d'Apu",
+    "https://en.wikipedia.org/wiki/Satyajit_Ray"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Le Monde d'Apu » est le troisième et dernier volet de la Trilogie d'Apu de Satyajit Ray.",
+     "type": "filmography",
+     "field": "cultural_note",
+     "quote": "« Le Monde d'Apu » n'est pas seulement le point culminant et la conclusion magistrale de la légendaire Trilogie d'Apu de Satyajit Ray",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le Monde d'Apu (bengali: অপুর সংসার Opur Shôngshar), ou Apur Sansar, est un film indien réalisé en 1959. C'est le troisième et dernier volet de la célèbre trilogie d'Apu de Satyajit Ray",
+     "source": "https://fr.wikipedia.org/wiki/Le_Monde_d'Apu",
+     "explanation": "Le texte confirme explicitement que le film est le troisième et dernier volet de la trilogie d'Apu de Satyajit Ray."
+    },
+    {
+     "claim": "Le film « Le Monde d'Apu » a remporté le Sutherland Award au BFI London Film Festival.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Récompensé par de nombreux prix internationaux, dont le Sutherland Award au BFI London Film Festival",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Sutherland Trophy au 2e Festival du film de Londres en 1959",
+     "source": "https://fr.wikipedia.org/wiki/Le_Monde_d'Apu",
+     "explanation": "Le film a bien remporté le Sutherland Trophy (ou Sutherland Award) au Festival du film de Londres."
+    },
+    {
+     "claim": "Soumitra Chatterjee et Sharmila Tagore font leurs débuts au cinéma dans « Le Monde d'Apu » en incarnant respectivement Apu et Aparna.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Soumitra Chatterjee et Sharmila Tagore, qui jouent Apu et Aparna, faisaient tous deux leurs débuts au cinéma dans ce film.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film stars Soumitra Chatterjee in his debut role as Apu, alongside Sharmila Tagore as Apu's wife, Aparna",
+     "source": "https://en.wikipedia.org/wiki/The_World_of_Apu",
+     "explanation": "Le texte confirme que Soumitra Chatterjee fait ses débuts dans le rôle d'Apu et Sharmila Tagore dans celui d'Aparna."
+    },
+    {
+     "claim": "Le film « Le Monde d'Apu » s'inscrit dans le mouvement cinématographique du « Cinéma Parallèle Indien ».",
+     "type": "other",
+     "field": "movement_context",
+     "quote": "Ce film est une pierre angulaire du « Cinéma Parallèle Indien »",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Bien que le terme 'Parallel Cinema' apparaisse dans la section 'See also', les articles ne contiennent pas de phrase affirmant explicitement que ce film s'inscrit dans ce mouvement."
+    },
+    {
+     "claim": "À la fin des années 1950, l'Inde post-indépendance traversait une période de construction nationale.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "À la fin des années 1950, l'Inde post-indépendance était en pleine construction nationale",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne mentionnent pas le contexte historique de la construction nationale de l'Inde post-indépendance à la fin des années 1950."
+    }
+   ]
+  },
+  {
+   "id": "4932917a-800c-4614-a8b0-24ba413da7cb",
+   "title": "Hard Boiled",
+   "year": 1992,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hard_Boiled",
+    "https://fr.wikipedia.org/wiki/%C3%80_toute_%C3%A9preuve_(film%2C_1992)",
+    "https://en.wikipedia.org/wiki/John_Woo"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Hard Boiled n'a pas remporté de prix majeurs internationaux à sa sortie.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Bien qu'il n'ait pas remporté de prix majeurs internationaux à sa sortie",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent des récompenses locales comme les Hong Kong Film Awards et des nominations, mais ne permettent pas de déterminer de manière exhaustive si le film a remporté ou non des prix majeurs internationaux à sa sortie."
+    },
+    {
+     "claim": "La séquence de fusillade à l'hôpital dans Hard Boiled dure environ 40 minutes.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "La célèbre séquence de fusillade à l'hôpital, d'une durée d'environ 40 minutes",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "to be a five-minute long take, so as to shorten the time needed to film.",
+     "source": "https://en.wikipedia.org/wiki/Hard_Boiled",
+     "explanation": "La séquence de fusillade en plan-séquence dans les couloirs de l'hôpital dure cinq minutes, et non 40 minutes."
+    },
+    {
+     "claim": "La séquence de fusillade à l'hôpital dans Hard Boiled a été tournée dans un hôpital réellement désaffecté.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "a été tournée dans un hôpital réellement désaffecté",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "were shot at a studio called \"The Coca-Cola Factory\", named for its former use as a Coca-Cola bottling plant.",
+     "source": "https://en.wikipedia.org/wiki/Hard_Boiled",
+     "explanation": "Les scènes de l'hôpital ont été tournées dans un studio appelé \"The Coca-Cola Factory\", une ancienne usine d'embouteillage de Coca-Cola, et non dans un véritable hôpital désaffecté."
+    },
+    {
+     "claim": "Le film Hard Boiled a été réalisé avant le départ de John Woo pour Hollywood.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "avant son départ pour Hollywood",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film was Woo's final Hong Kong film before his transition to Hollywood.",
+     "source": "https://en.wikipedia.org/wiki/Hard_Boiled",
+     "explanation": "Le texte confirme que Hard Boiled était le dernier film hongkongais de John Woo avant sa transition vers Hollywood."
+    },
+    {
+     "claim": "Le réalisateur John Woo a collaboré avec l'acteur Chow Yun-Fat sur le film Hard Boiled.",
+     "type": "person",
+     "field": "director_context",
+     "quote": "sa collaboration avec Chow Yun-Fat",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He is known for his collaborations with actor Chow Yun-fat in five Hong Kong action films: A Better Tomorrow (1986), which made Chow a box-office superstar in Asia, A Better Tomorrow II (1987), The Killer (1989), Once a Thief (1991), and Hard Boiled (1992).",
+     "source": "https://en.wikipedia.org/wiki/John_Woo",
+     "explanation": "Le texte confirme la collaboration entre John Woo et Chow Yun-fat sur plusieurs films, dont Hard Boiled en 1992."
+    },
+    {
+     "claim": "Le film Hard Boiled a été réalisé avant la rétrocession de Hong Kong à la Chine en 1997.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "la rétrocession imminente à la Chine en 1997",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Hard Boiled (1992, John Woo)",
+     "source": null,
+     "explanation": "Le film est sorti en 1992, ce qui est bien avant la rétrocession de Hong Kong à la Chine en 1997."
+    }
+   ]
+  },
+  {
+   "id": "b13098e6-4bdb-4750-882f-b39b10537e88",
+   "title": "Y Tu Mamá También",
+   "year": 2001,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+    "https://fr.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+    "https://en.wikipedia.org/wiki/Alfonso_Cuar%C3%B3n"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Y Tu Mamá También a obtenu une nomination aux Oscars pour le Meilleur Scénario Original.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "une nomination aux Oscars pour le Meilleur Scénario Original",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It received Academy Award and Golden Globe nominations for Best Original Screenplay and Best Foreign Language Film, respectively",
+     "source": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+     "explanation": "Le film a bien reçu une nomination aux Oscars pour le meilleur scénario original."
+    },
+    {
+     "claim": "Le film Y Tu Mamá También a remporté plusieurs prix à Venise.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "plusieurs prix à Venise",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "Y tu mamá también won the Best Screenplay Award at the Venice Film Festival.",
+     "source": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+     "explanation": "Le film n'a remporté qu'un seul prix à Venise (le prix du meilleur scénario), bien que les acteurs aient reçu individuellement le prix Marcello-Mastroianni."
+    },
+    {
+     "claim": "Alfonso Cuarón a fait improviser une grande partie de leurs dialogues aux acteurs de Y Tu Mamá También.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Alfonso Cuarón a souvent laissé les acteurs improviser une grande partie de leurs dialogues",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Throughout the film, the actors improvised.",
+     "source": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+     "explanation": "Le texte confirme que les acteurs ont improvisé tout au long du film."
+    },
+    {
+     "claim": "Alfonso Cuarón a réalisé le film \"Harry Potter et le Prisonnier d'Azkaban\" après Y Tu Mamá También.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "lui permettant ensuite de réaliser des blockbusters comme \"Harry Potter et le Prisonnier d'Azkaban\"",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "In 2004, Cuarón directed the third film in the Harry Potter series, Harry Potter and the Prisoner of Azkaban.",
+     "source": "https://en.wikipedia.org/wiki/Alfonso_Cuar%C3%B3n",
+     "explanation": "Alfonso Cuarón a réalisé le troisième film Harry Potter en 2004, soit après la sortie de Y Tu Mamá También en 2001."
+    },
+    {
+     "claim": "Le mouvement du \"Nouveau Cinéma Mexicain\" a émergé à la fin des années 90.",
+     "type": "history",
+     "field": "movement_context",
+     "quote": "un mouvement qui a émergé à la fin des années 90",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent le cinéma latino-américain du milieu du XXe siècle et le cinéma mexicain, mais ne parlent pas de l'émergence d'un mouvement appelé 'Nouveau Cinéma Mexicain' à la fin des années 90."
+    },
+    {
+     "claim": "Diego Luna, Gael García Bernal et Maribel Verdú composent le trio d'acteurs principal de Y Tu Mamá También.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "le trio principal, Diego Luna, Gael García Bernal et Maribel Verdú",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "stars Diego Luna, Gael García Bernal, and Maribel Verdú",
+     "source": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+     "explanation": "Ces trois acteurs sont bien confirmés comme étant les têtes d'affiche du film."
+    },
+    {
+     "claim": "Le Mexique de la fin des années 90 a entamé une transition politique après des décennies de règne du PRI.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "le Mexique de la fin des années 90, une période de transition politique et sociale où le pays commençait à s'ouvrir après des décennies de règne du PRI",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "unfolds against the backdrop of Mexico's political and economic realities at the close of seven uninterrupted decades of Institutional Revolutionary Party (PRI) presidencies and the rise of the opposition led by Vicente Fox.",
+     "source": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n",
+     "explanation": "Le film se déroule en effet sur fond de transition politique marquant la fin de sept décennies de présidence du PRI au Mexique."
+    }
+   ]
+  },
+  {
+   "id": "4165603a-6a3e-403f-b5a0-e96c1d6aebce",
+   "title": "The Third Man",
+   "year": 1949,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Third_Man",
+    "https://fr.wikipedia.org/wiki/Le_Troisi%C3%A8me_Homme_(film)",
+    "https://en.wikipedia.org/wiki/Carol_Reed"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Le Troisième Homme » a été récompensé par le Grand Prix (Palme d'Or) au Festival de Cannes.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Récompensé par le Grand Prix (Palme d'Or) au Festival de Cannes",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le Troisième Homme a reçu le grand prix du festival de Cannes 1949",
+     "source": "https://fr.wikipedia.org/wiki/Le_Troisi%C3%A8me_Homme_(film)",
+     "explanation": "Le film a bien reçu le Grand Prix du festival de Cannes en 1949."
+    },
+    {
+     "claim": "Le film « Le Troisième Homme » a remporté un Oscar pour sa cinématographie.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "un Oscar pour sa cinématographie exceptionnelle",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Oscar de la meilleure photographie 1951.",
+     "source": "https://fr.wikipedia.org/wiki/Le_Troisi%C3%A8me_Homme_(film)",
+     "explanation": "Le film a remporté l'Oscar de la meilleure photographie (Best Cinematography) en 1951."
+    },
+    {
+     "claim": "La mélodie à la cithare du film « Le Troisième Homme » a été composée et interprétée par Anton Karas.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "La célèbre mélodie à la cithare, devenue indissociable du film, a été composée et interprétée par Anton Karas",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La musique du film, composée et jouée à la cithare par Anton Karas, demeure très célèbre.",
+     "source": "https://fr.wikipedia.org/wiki/Le_Troisi%C3%A8me_Homme_(film)",
+     "explanation": "La musique a été composée et jouée à la cithare par Anton Karas."
+    },
+    {
+     "claim": "Carol Reed a découvert le musicien autrichien Anton Karas dans une taverne (Heuriger) de Vienne et l'a engagé pour le film.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Anton Karas, un musicien autrichien inconnu que Carol Reed a découvert dans un petit Heuriger (taverne) de Vienne et qu'il a personnellement engagé pour le projet",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "In Vienna one night Reed listened to a wine-garden zitherist named Anton Karas",
+     "source": "https://en.wikipedia.org/wiki/The_Third_Man",
+     "explanation": "Carol Reed a découvert Anton Karas dans une taverne de vin (Heuriger / wine-garden) à Vienne."
+    },
+    {
+     "claim": "Carol Reed a réalisé les films « Huit Heures de Sursis » et « Le Secret de la Femme en Noir ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après des succès comme « Huit Heures de Sursis » et « Le Secret de la Femme en Noir »",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent d'autres films de Carol Reed comme 'Odd Man Out' ou 'The Fallen Idol', mais pas les titres français 'Huit Heures de Sursis' ou 'Le Secret de la Femme en Noir'."
+    },
+    {
+     "claim": "Après la Seconde Guerre mondiale, la ville de Vienne était divisée en quatre zones d'occupation alliées.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Vienne, après la Seconde Guerre mondiale, est une ville dévastée et divisée en quatre zones d'occupation alliées.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Vienne de l'après-guerre, capitale divisée en quatre secteurs d'occupation alliés",
+     "source": "https://fr.wikipedia.org/wiki/Le_Troisi%C3%A8me_Homme_(film)",
+     "explanation": "Le texte confirme que la ville de Vienne était divisée en quatre secteurs d'occupation alliés après la guerre."
+    }
+   ]
+  },
+  {
+   "id": "530725dc-aba8-4d8e-80fb-d4ca4b8d7e47",
+   "title": "Léon: The Professional",
+   "year": 1994,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/L%C3%A9on%3A_The_Professional",
+    "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+    "https://en.wikipedia.org/wiki/Luc_Besson"
+   ],
+   "claims": [
+    {
+     "claim": "Natalie Portman était âgée de seulement 12 ans lors de sa révélation dans le film Léon.",
+     "type": "person",
+     "field": "cultural_note",
+     "quote": "le talent brut de Natalie Portman, alors âgée de seulement 12 ans",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Ce film marque également la première apparition à l'écran de Natalie Portman, alors âgée de douze ans, comme le personnage qu'elle incarne, dans le rôle de Mathilda.",
+     "source": "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+     "explanation": "Le texte confirme que Natalie Portman avait douze ans lors de sa première apparition à l'écran dans le rôle de Mathilda."
+    },
+    {
+     "claim": "Éric Serra a composé la bande-son du film Léon.",
+     "type": "person",
+     "field": "cultural_note",
+     "quote": "sa bande-son mémorable d'Éric Serra",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La bande originale du film a été composée par Éric Serra",
+     "source": "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+     "explanation": "Le texte indique explicitement que la bande originale du film a été composée par Éric Serra."
+    },
+    {
+     "claim": "Le rôle de Mathilda a été écrit spécifiquement pour Natalie Portman après que Luc Besson l'ait vue lors d'une audition.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le rôle de Mathilda a été écrit spécifiquement pour Natalie Portman après que Luc Besson l'ait vue lors d'une audition.",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "Pourtant, le directeur de casting l'a d'abord refusée pour le rôle à cause de son jeune âge. Mais Natalie Portman persévère et retourne au casting",
+     "source": "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+     "explanation": "Le rôle n'a pas été écrit spécifiquement pour elle, puisqu'elle a d'abord été refusée par le directeur de casting en raison de son jeune âge avant de persévérer."
+    },
+    {
+     "claim": "Natalie Portman a insisté pour passer une deuxième audition pour le rôle de Mathilda.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "elle a insisté pour une deuxième audition",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Pourtant, le directeur de casting l'a d'abord refusée pour le rôle à cause de son jeune âge. Mais Natalie Portman persévère et retourne au casting",
+     "source": "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+     "explanation": "Le texte confirme que Natalie Portman a persévéré et est retournée au casting après avoir été initialement refusée."
+    },
+    {
+     "claim": "Le film Léon est sorti après le succès du film Nikita.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "consolidant sa réputation internationale après le succès de « Nikita »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "L'idée de Léon provient en partie d'un précédent film de Luc Besson, Nikita (1990)",
+     "source": "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+     "explanation": "Le film Léon (1994) est sorti après Nikita (1990), qui est décrit comme un précédent film de Luc Besson."
+    },
+    {
+     "claim": "Le film Léon a été réalisé avant Le Cinquième Élément.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "le préparant à des productions encore plus ambitieuses comme « Le Cinquième Élément »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Besson's films include Subway (1985), The Big Blue (1988), La Femme Nikita (1990), Léon: The Professional (1994), The Fifth Element (1997)",
+     "source": "https://en.wikipedia.org/wiki/Luc_Besson",
+     "explanation": "Léon est sorti en 1994, tandis que Le Cinquième Élément est sorti en 1997."
+    },
+    {
+     "claim": "Luc Besson était un des principaux représentants du mouvement du 'Cinéma du look' français des années 80-90.",
+     "type": "person",
+     "field": "movement_context",
+     "quote": "le 'Cinéma du look' français des années 80-90, dont Luc Besson était un des principaux représentants",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Besson as a pivotal figure in the Cinéma du look movement—a specific, highly visual style produced from the 1980s into the early 1990s.",
+     "source": "https://en.wikipedia.org/wiki/Luc_Besson",
+     "explanation": "Luc Besson est décrit comme une figure pivot du mouvement du 'Cinéma du look' des années 1980 au début des années 1990."
+    },
+    {
+     "claim": "Le film Léon est sorti en 1994.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "Sorti en 1994",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Léon, ou Le Professionnel au Québec, est un film français écrit, coproduit et réalisé par Luc Besson, sorti en 1994.",
+     "source": "https://fr.wikipedia.org/wiki/L%C3%A9on_(film)",
+     "explanation": "Le texte confirme que le film Léon est sorti en 1994."
+    }
+   ]
+  },
+  {
+   "id": "7f8c4c71-57a9-4e46-b385-86d2b201f7ce",
+   "title": "Drive My Car",
+   "year": 2021,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Drive_My_Car_(film)",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Drive_My_Car_(film)",
+    "https://fr.wikipedia.org/wiki/Drive_My_Car_(film)",
+    "https://en.wikipedia.org/wiki/Ryusuke_Hamaguchi"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Drive My Car a remporté l'Oscar du Meilleur Film International.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Lauréat de l'Oscar du Meilleur Film International",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "winning Best International Feature Film",
+     "source": "https://en.wikipedia.org/wiki/Drive_My_Car_(film)",
+     "explanation": "Le film a bien remporté l'Oscar du meilleur film international (Best International Feature Film)."
+    },
+    {
+     "claim": "Le film Drive My Car a remporté le Prix du Meilleur Scénario à Cannes.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "et du Prix du Meilleur Scénario à Cannes",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "won three awards, including Best Screenplay",
+     "source": "https://en.wikipedia.org/wiki/Drive_My_Car_(film)",
+     "explanation": "Le film a remporté le prix du meilleur scénario (Best Screenplay) au Festival de Cannes."
+    },
+    {
+     "claim": "La Saab 900 rouge utilisée dans le film Drive My Car appartient au réalisateur Ryusuke Hamaguchi.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "la célèbre Saab 900 rouge du film n'est pas un simple accessoire ? Elle appartient en réalité au réalisateur Ryusuke Hamaguchi lui-même",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent que le personnage principal conduit une Saab 900 rouge, mais n'indiquent pas à qui appartient réellement le véhicule utilisé pour le tournage."
+    },
+    {
+     "claim": "Ryusuke Hamaguchi a réalisé les films Asako I & II et Contes du hasard et autres fantaisies avant Drive My Car.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Après des œuvres remarquées comme 'Asako I & II' et 'Contes du hasard et autres fantaisies', 'Drive My Car' a consacré son génie narratif",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent les films 'Asako I & II' et 'Wheel of Fortune and Fantasy' (dont le titre français n'est pas précisé dans les textes fournis) mais ne permettent pas de confirmer le titre français exact de ce dernier."
+    },
+    {
+     "claim": "La pièce de théâtre Oncle Vania est intégrée au sein du film Drive My Car.",
+     "type": "other",
+     "field": "what_to_look_for",
+     "quote": "la pièce 'Oncle Vania' et comment ses thèmes et ses répliques entrent en résonance avec les vies et les dilemmes des personnages du film",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "directs a multilingual production of Uncle Vanya",
+     "source": "https://en.wikipedia.org/wiki/Drive_My_Car_(film)",
+     "explanation": "Le protagoniste dirige et met en scène une production multilingue de la pièce Oncle Vania d'Anton Tchekhov au sein du film."
+    },
+    {
+     "claim": "Le film Drive My Car est sorti en 2021.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "Sorti en 2021",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Drive My Car is a 2021 Japanese drama film",
+     "source": null,
+     "explanation": "Le film est bien sorti en 2021."
+    },
+    {
+     "claim": "Le film Drive My Car est adapté d'une nouvelle de Haruki Murakami.",
+     "type": "other",
+     "field": "historical_context",
+     "quote": "tirant son essence d'une nouvelle de l'illustre Haruki Murakami",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Based on the 2014 short story by Haruki Murakami",
+     "source": "https://en.wikipedia.org/wiki/Drive_My_Car_(film)",
+     "explanation": "Le film est adapté de la nouvelle éponyme de Haruki Murakami parue en 2014."
+    }
+   ]
+  },
+  {
+   "id": "eeae75dd-7e41-4793-98f4-5a9bafc96998",
+   "title": "Whiplash",
+   "year": 2014,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Whiplash_(2014_film)",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Whiplash",
+    "https://fr.wikipedia.org/wiki/Whiplash",
+    "https://en.wikipedia.org/wiki/Damien_Chazelle"
+   ],
+   "claims": [
+    {
+     "claim": "J.K. Simmons a remporté un Oscar du Meilleur Acteur dans un Second Rôle pour le film Whiplash.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "a valu à J.K. Simmons un Oscar du Meilleur Acteur dans un Second Rôle",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Simmons won the Academy, Golden Globe, BAFTA, Critics' Choice, and Screen Actors Guild awards for Best Supporting Actor.",
+     "source": "https://en.wikipedia.org/wiki/Whiplash_(2014_film)",
+     "explanation": "J.K. Simmons a bien remporté l'Oscar du meilleur acteur dans un second rôle pour sa performance dans Whiplash."
+    },
+    {
+     "claim": "Le film Whiplash a obtenu des récompenses pour le montage et le mixage sonore.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "récompenses prestigieuses pour le montage et le mixage sonore",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Its accolades include Academy Awards for Best Film Editing and Best Sound Mixing",
+     "source": "https://en.wikipedia.org/wiki/Whiplash_(2014_film)",
+     "explanation": "Le film a remporté les Oscars du meilleur montage (Best Film Editing) et du meilleur mixage de son (Best Sound Mixing)."
+    },
+    {
+     "claim": "Miles Teller a réellement joué de la batterie pendant de longues heures, au point de se faire saigner les mains à plusieurs reprises pour le film Whiplash.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Miles Teller a réellement joué de la batterie pendant de longues heures, au point de se faire saigner les mains à plusieurs reprises",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La performance du jeune comédien lui a provoqué des saignements et de nombreuses cloques.",
+     "source": "https://fr.wikipedia.org/wiki/Whiplash",
+     "explanation": "Miles Teller a effectivement joué de la batterie au point de souffrir de saignements et de cloques."
+    },
+    {
+     "claim": "Whiplash est le deuxième long-métrage de Damien Chazelle.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "\"Whiplash\" est le deuxième long-métrage de Damien Chazelle",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Il s'agit du second long-métrage réalisé par Chazelle après Guy and Madeline on a Park Bench",
+     "source": "https://fr.wikipedia.org/wiki/Whiplash",
+     "explanation": "Le texte confirme que Whiplash est le deuxième long-métrage de Damien Chazelle."
+    },
+    {
+     "claim": "Damien Chazelle a réalisé le film La La Land après Whiplash.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "succès futurs comme \"La La Land\"",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He directed the psychological drama Whiplash (2014), the musical romance La La Land (2016)",
+     "source": "https://en.wikipedia.org/wiki/Damien_Chazelle",
+     "explanation": "Damien Chazelle a réalisé Whiplash en 2014, puis La La Land en 2016."
+    },
+    {
+     "claim": "Le film Whiplash est sorti en 2014.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "sa sortie en 2014",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Whiplash is a 2014 American psychological drama film",
+     "source": "https://en.wikipedia.org/wiki/Whiplash_(2014_film)",
+     "explanation": "Le film Whiplash est bien sorti en 2014."
+    }
+   ]
+  },
+  {
+   "id": "04f8d5b1-3a4c-4239-b187-b81bf1d64442",
+   "title": "The Social Network",
+   "year": 2010,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Social_Network",
+    "https://fr.wikipedia.org/wiki/The_Social_Network",
+    "https://en.wikipedia.org/wiki/David_Fincher"
+   ],
+   "claims": [
+    {
+     "claim": "Le film The Social Network a été récompensé par trois Oscars, dont celui du Meilleur scénario adapté pour Aaron Sorkin.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Récompensé par trois Oscars (dont Meilleur scénario adapté pour Aaron Sorkin)",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "At the 83rd Academy Awards, it received eight nominations, including for Best Picture, Best Director, and Best Actor for Eisenberg, and won for Best Adapted Screenplay",
+     "source": "https://en.wikipedia.org/wiki/The_Social_Network",
+     "explanation": "Le film a remporté trois Oscars, dont celui du meilleur scénario adapté écrit par Aaron Sorkin."
+    },
+    {
+     "claim": "Le film The Social Network a été récompensé par quatre Golden Globes, dont celui du Meilleur film dramatique.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "quatre Golden Globes (dont Meilleur film dramatique)",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film also received awards for Best Motion Picture – Drama, Best Director, Best Screenplay, and Best Original Score at the 68th Golden Globe Awards.",
+     "source": "https://en.wikipedia.org/wiki/The_Social_Network",
+     "explanation": "Le film a bien remporté quatre Golden Globes, dont celui du meilleur film dramatique."
+    },
+    {
+     "claim": "Dans le film The Social Network, les deux frères Winklevoss sont interprétés par Armie Hammer, avec l'aide d'un double et d'effets spéciaux.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "les frères Winklevoss (tous deux interprétés par Armie Hammer, avec l'aide d'un double et d'effets spéciaux)",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Armie Hammer, who portrayed the Winklevoss twins, acted alongside body double Josh Pence while his scenes were filmed. His face was later digitally grafted onto Pence's face",
+     "source": "https://en.wikipedia.org/wiki/The_Social_Network",
+     "explanation": "Les jumeaux Winklevoss sont joués par Armie Hammer avec l'aide de la doublure physique Josh Pence et d'effets spéciaux de greffe numérique de visage."
+    },
+    {
+     "claim": "La musique du film The Social Network a été composée par Trent Reznor et Atticus Ross.",
+     "type": "person",
+     "field": "viewing_tips",
+     "quote": "la musique de Trent Reznor et Atticus Ross",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Trent Reznor and Atticus Ross of Nine Inch Nails composed the film's award-winning score",
+     "source": "https://en.wikipedia.org/wiki/The_Social_Network",
+     "explanation": "La bande originale du film a été composée par Trent Reznor et Atticus Ross."
+    },
+    {
+     "claim": "Jesse Eisenberg incarne le rôle de Mark Zuckerberg dans le film The Social Network.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Jesse Eisenberg dans le rôle de Mark Zuckerberg",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It stars Jesse Eisenberg as Facebook CEO Mark Zuckerberg",
+     "source": "https://en.wikipedia.org/wiki/The_Social_Network",
+     "explanation": "Jesse Eisenberg interprète le rôle principal de Mark Zuckerberg."
+    }
+   ]
+  },
+  {
+   "id": "df73adeb-c065-43b0-af81-a6f8ed24aa37",
+   "title": "Blade Runner 2049",
+   "year": 2017,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Blade_Runner_2049",
+    "https://fr.wikipedia.org/wiki/Blade_Runner_2049",
+    "https://en.wikipedia.org/wiki/Denis_Villeneuve"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Blade Runner 2049 a remporté deux Oscars, dont celui de la cinématographie pour Roger Deakins.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "récompensées par deux Oscars, dont celui de Roger Deakins",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "At the 90th Academy Awards, it was nominated for five awards, winning Best Cinematography for Deakins, and Best Visual Effects",
+     "source": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+     "explanation": "Le film a bien remporté deux Oscars, dont celui de la meilleure cinématographie pour Roger Deakins."
+    },
+    {
+     "claim": "Lors du tournage d'une scène de combat de Blade Runner 2049, Harrison Ford a accidentellement frappé Ryan Gosling au visage.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Lors du tournage d'une scène de combat, Harrison Ford, un peu trop emporté par son rôle, a accidentellement frappé Ryan Gosling au visage",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles ne mentionnent pas qu'Harrison Ford a accidentellement frappé Ryan Gosling au visage lors du tournage."
+    },
+    {
+     "claim": "Le film original Blade Runner (1982) a été réalisé par Ridley Scott.",
+     "type": "filmography",
+     "field": "viewing_tips",
+     "quote": "le « Blade Runner » original (1982) de Ridley Scott",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "A sequel to Blade Runner (1982)",
+     "source": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+     "explanation": "Le film original Blade Runner (1982) est mentionné comme le prédécesseur réalisé par Ridley Scott."
+    },
+    {
+     "claim": "Denis Villeneuve a réalisé les films Premier Contact et Sicario avant Blade Runner 2049.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après des succès comme « Premier Contact » et « Sicario »",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Denis Villeneuve and he have already worked together on Prisoners (2013) and Sicario (2015).",
+     "source": null,
+     "explanation": "Denis Villeneuve a bien réalisé Sicario (2015) et Premier Contact (Arrival, 2016) avant Blade Runner 2049 (2017)."
+    },
+    {
+     "claim": "La cinématographie de Blade Runner 2049 a été dirigée par Roger Deakins.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La cinématographie de Roger Deakins",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "cinematography = Roger A. Deakins",
+     "source": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+     "explanation": "La cinématographie de Blade Runner 2049 a bien été dirigée par Roger Deakins."
+    },
+    {
+     "claim": "La musique de Blade Runner 2049 est signée par Jóhann Jóhannsson, Hans Zimmer et Benjamin Wallfisch.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "la musique (signée Jóhann Jóhannsson, Hans Zimmer et Benjamin Wallfisch)",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "Jóhann Jóhannsson quitte le projet pour des raisons inconnues, qu'il n'a contractuellement pas le droit de divulguer.",
+     "source": "https://fr.wikipedia.org/wiki/Blade_Runner_2049",
+     "explanation": "Jóhann Jóhannsson a quitté le projet et sa musique n'a pas été retenue ; la bande originale finale est signée par Hans Zimmer et Benjamin Wallfisch."
+    },
+    {
+     "claim": "Ryan Gosling joue dans le film Blade Runner 2049.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La performance de Ryan Gosling",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "the film stars Ryan Gosling and Harrison Ford",
+     "source": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+     "explanation": "Ryan Gosling est l'un des acteurs principaux de Blade Runner 2049."
+    },
+    {
+     "claim": "En 2017, l'année de sortie de Blade Runner 2049, le monde connaissait des discussions sur l'avenir de l'intelligence artificielle, les menaces écologiques et l'influence des mégacorporations.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "En 2017, le monde était déjà plongé dans des discussions intenses sur l'avenir de l'intelligence artificielle, les menaces écologiques et l'influence grandissante des mégacorporations.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles ne contiennent pas d'informations générales sur l'état des discussions mondiales en 2017 concernant l'intelligence artificielle ou les mégacorporations."
+    }
+   ]
+  },
+  {
+   "id": "c86a6800-1e63-41b3-95b4-6d1141ec87c1",
+   "title": "Bicycle Thieves",
+   "year": 1948,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bicycle_Thieves",
+    "https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+    "https://en.wikipedia.org/wiki/Vittorio_De_Sica"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"Le Voleur de bicyclette\" a remporté un Oscar d'honneur en 1950.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Il a remporté un Oscar d'honneur en 1950",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le Voleur de bicyclette est récompensé d'un Oscar d'honneur (du film en langue étrangère le plus remarquable) en 1950",
+     "source": "https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+     "explanation": "Le texte confirme que le film a reçu un Oscar d'honneur en 1950."
+    },
+    {
+     "claim": "Le rôle principal d'Antonio dans le film \"Le Voleur de bicyclette\" a été confié à Lamberto Maggiorani.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le rôle principal d'Antonio fut confié à Lamberto Maggiorani",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Adaptation pour le cinéma par Cesare Zavattini du roman de Luigi Bartolini avec Lamberto Maggiorani dans le rôle du père désespéré",
+     "source": "https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+     "explanation": "Le rôle d'Antonio, le père désespéré, a bien été attribué à Lamberto Maggiorani."
+    },
+    {
+     "claim": "Lamberto Maggiorani était un ouvrier d'usine sans aucune expérience d'acteur avant d'obtenir le rôle.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Lamberto Maggiorani, un ouvrier d'usine sans aucune expérience d'acteur",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "tourne seulement en décors extérieurs naturels dans les rues de Rome (aucune scène en studio) et avec des acteurs non professionnels (Lamberto Maggiorani, par exemple, est un ouvrier d'usine).",
+     "source": "https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+     "explanation": "Le texte indique que Lamberto Maggiorani était un ouvrier d'usine et un acteur non professionnel."
+    },
+    {
+     "claim": "Vittorio De Sica a réalisé le film \"Sciuscià\" avant \"Le Voleur de bicyclette\".",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après des succès comme \"Sciuscià\"",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "De Sica had just made Shoeshine (1946), but was unable to get financial backing from any major studio for the film",
+     "source": "https://en.wikipedia.org/wiki/Bicycle_Thieves",
+     "explanation": "Le texte en anglais confirme que De Sica venait de réaliser 'Shoeshine' (Sciuscià) avant de faire 'Bicycle Thieves'."
+    },
+    {
+     "claim": "Les rôles d'Antonio et de son fils Bruno dans le film \"Le Voleur de bicyclette\" sont interprétés par des acteurs non professionnels.",
+     "type": "production",
+     "field": "what_to_look_for",
+     "quote": "L'utilisation d'acteurs non professionnels, notamment pour les rôles d'Antonio et de son fils Bruno",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The roles are played by non-actors, Lamberto Maggiorani as the father and Enzo Staiola as the solemn boy",
+     "source": "https://en.wikipedia.org/wiki/Bicycle_Thieves",
+     "explanation": "Le texte confirme que les rôles du père et du fils sont joués par des non-acteurs."
+    },
+    {
+     "claim": "Le film \"Le Voleur de bicyclette\" a été tourné dans les rues de Rome.",
+     "type": "production",
+     "field": "what_to_look_for",
+     "quote": "Vittorio De Sica filme les rues de Rome",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "De Sica tourne seulement en décors extérieurs naturels dans les rues de Rome",
+     "source": "https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+     "explanation": "Le film a bien été tourné uniquement en décors extérieurs dans les rues de Rome."
+    },
+    {
+     "claim": "L'Italie de l'après-guerre était marquée par la pauvreté et le chômage.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "L'Italie de l'après-guerre était dévastée, marquée par la pauvreté, le chômage",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Son projet est de montrer le chômage et la pauvreté de l'Italie de l'après-guerre.",
+     "source": "https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+     "explanation": "Le texte confirme que l'Italie de l'après-guerre était caractérisée par la pauvreté et le chômage."
+    }
+   ]
+  },
+  {
+   "id": "2f31712a-2b52-426a-8037-df5ed1ec7979",
+   "title": "Everything Everywhere All at Once",
+   "year": 2022,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Everything_Everywhere_All_at_Once",
+    "https://fr.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+    "https://en.wikipedia.org/wiki/Daniels_(directors)",
+    "https://en.wikipedia.org/wiki/Daniels_(directors)"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Everything Everywhere All at Once a été couronné de multiples Oscars, dont celui du Meilleur Film.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Couronné de multiples Oscars, dont celui du Meilleur Film",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Il remporte les Oscars du meilleur réalisateur, du meilleur scénario original et du meilleur montage. Michelle Yeoh est sacrée meilleure actrice, tandis que Ke Huy Quan et Jamie Lee Curtis sont récompensés par les Oscars des meilleurs seconds rôles, masculin et féminin. Enfin, le film obtient la récompense suprême en remportant l'Oscar du meilleur film.",
+     "source": "https://fr.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+     "explanation": "Le texte confirme que le film a remporté sept Oscars, dont celui du meilleur film."
+    },
+    {
+     "claim": "La majeure partie des effets spéciaux de Everything Everywhere All at Once a été réalisée par une équipe d'une dizaine de personnes travaillant depuis leurs maisons.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "la majeure partie des effets spéciaux du film a été réalisée par une équipe d'une dizaine de personnes, dont beaucoup étaient des amis des réalisateurs, travaillant depuis leurs maisons",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Instead, the filmmakers assembled a small team of eight artists headed by Zak Stoltz, who produced visual effects using Adobe After Effects and Adobe Premiere Pro, and used Resilio Sync to share the large amounts of data once the pandemic hit.",
+     "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
+     "explanation": "Les effets spéciaux ont été réalisés en interne par une petite équipe de huit artistes (ce qui correspond à une dizaine de personnes) partageant leurs données à distance en raison de la pandémie."
+    },
+    {
+     "claim": "Le premier long-métrage des réalisateurs Daniel Kwan et Daniel Scheinert (les Daniels) est Swiss Army Man.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "les Daniels (Daniel Kwan et Daniel Scheinert) après leur premier long-métrage déjanté, 'Swiss Army Man'",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "In 2016, the duo expanded to feature films, writing and directing their feature directorial debut Swiss Army Man",
+     "source": "https://en.wikipedia.org/wiki/Daniels_(directors)",
+     "explanation": "Le texte confirme que Swiss Army Man est le premier long-métrage écrit et réalisé par le duo."
+    }
+   ]
+  },
+  {
+   "id": "bd0574da-9c5b-4bf0-869a-2953dcbf28c1",
+   "title": "Ugetsu",
+   "year": 1953,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ugetsu",
+    "https://fr.wikipedia.org/wiki/Les_Contes_de_la_lune_vague_apr%C3%A8s_la_pluie",
+    "https://en.wikipedia.org/wiki/Kenji_Mizoguchi"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Ugetsu a remporté le Lion d'Argent à la Mostra de Venise en 1953.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "ayant remporté le Lion d'Argent à la Mostra de Venise en 1953",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film won the Silver Lion Award at the 1953 Venice Film Festival",
+     "source": "https://en.wikipedia.org/wiki/Ugetsu",
+     "explanation": "Le film a bien remporté le Lion d'argent à la Mostra de Venise en 1953."
+    },
+    {
+     "claim": "Le film Ugetsu a été tourné en seulement 30 jours.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "le film a été tourné en un temps record de seulement 30 jours",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles ne mentionnent pas la durée du tournage du film."
+    },
+    {
+     "claim": "Le Japon des années 1950 sortait tout juste de l'occupation américaine au moment de la création du film Ugetsu.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Le Japon des années 1950, au moment de la création du film, sortait tout juste de l'occupation américaine",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent l'occupation alliée mais ne précisent pas si le Japon sortait tout juste de l'occupation américaine au moment de la création du film."
+    },
+    {
+     "claim": "Le récit du film Ugetsu est ancré dans le Japon féodal du XVIe siècle, durant la période Sengoku.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "ce récit ancré dans le Japon féodal du XVIe siècle (période Sengoku)",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "the film is set in Japan's civil war–torn Azuchi–Momoyama period (1568–1600). In a small rural community, a potter leaves his wife and young son behind",
+     "source": "https://en.wikipedia.org/wiki/Ugetsu",
+     "explanation": "Le film se déroule au XVIe siècle (période Azuchi-Momoyama / Sengoku) dans un Japon déchiré par la guerre civile."
+    }
+   ]
+  },
+  {
+   "id": "7d62f045-52a2-422a-abd4-08b924e078c3",
+   "title": "Grave of the Fireflies",
+   "year": 1988,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies",
+    "https://fr.wikipedia.org/wiki/Le_Tombeau_des_lucioles",
+    "https://en.wikipedia.org/wiki/Isao_Takahata"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Le Tombeau des lucioles a été initialement distribué au Japon en double programme avec Mon voisin Totoro de Hayao Miyazaki.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Ce film a été initialement distribué au Japon en double programme avec Mon voisin Totoro de Hayao Miyazaki",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The initial Japanese theatrical release was accompanied by Hayao Miyazaki's light-hearted My Neighbor Totoro as a double feature.",
+     "source": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies",
+     "explanation": "Le film a bien été distribué initialement au Japon en double programme avec Mon voisin Totoro."
+    },
+    {
+     "claim": "Le film Le Tombeau des lucioles a été produit par Shinchosha et animé par le personnel de Ghibli.",
+     "type": "production",
+     "field": "movement_context",
+     "quote": "bien que produit par Shinchosha et animé par le personnel de Ghibli",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "since it was not produced by Ghibli for parent company Tokuma Shoten but for Shinchosha, the publisher of the original short story",
+     "source": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies",
+     "explanation": "Le film a été produit pour Shinchosha et animé par le Studio Ghibli."
+    },
+    {
+     "claim": "Le film Le Tombeau des lucioles est sorti en 1988.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "Le film, sorti en 1988",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film was theatrically released in Japan by Toho on April 16, 1988",
+     "source": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies",
+     "explanation": "Le film est sorti en salles au Japon le 16 avril 1988."
+    },
+    {
+     "claim": "Le film Le Tombeau des lucioles se base sur un roman semi-autobiographique écrit en 1967.",
+     "type": "production",
+     "field": "historical_context",
+     "quote": "le récit se base sur un roman semi-autobiographique écrit en 1967",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Based on Akiyuki Nosaka's 1967 semi-autobiographical short story of the same name",
+     "source": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies",
+     "explanation": "Le film est basé sur une nouvelle (ou court roman) semi-autobiographique d'Akiyuki Nosaka publiée en 1967."
+    }
+   ]
+  },
+  {
+   "id": "7c01bb9b-d429-4e11-9297-ae14110f10a0",
+   "title": "Sansho the Bailiff",
+   "year": 1954,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sansho_the_Bailiff",
+    "https://fr.wikipedia.org/wiki/L'Intendant_Sansho",
+    "https://en.wikipedia.org/wiki/Kenji_Mizoguchi"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Sansho the Bailiff » a remporté le Lion d'Argent à la Mostra de Venise.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "lui ont valu le Lion d'Argent à la Mostra de Venise",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Sansho won the Silver Lion for best direction in the 15th Venice International Film Festival",
+     "source": "https://en.wikipedia.org/wiki/Sansho_the_Bailiff",
+     "explanation": "Le film a bien remporté le Lion d'argent à la Mostra de Venise."
+    },
+    {
+     "claim": "Le scénario de « Sansho the Bailiff » est basé sur une légende japonaise du 11ème siècle.",
+     "type": "adaptation",
+     "field": "fun_fact",
+     "quote": "Le scénario est basé sur une légende japonaise du 11ème siècle",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "based on a 1915 short story of the same name by Mori Ōgai",
+     "source": "https://en.wikipedia.org/wiki/Sansho_the_Bailiff",
+     "explanation": "Le scénario est basé sur une nouvelle de 1915 écrite par Mori Ōgai, elle-même inspirée d'un récit oral du 17ème siècle, et non sur une légende du 11ème siècle (bien que l'histoire se déroule à cette époque)."
+    },
+    {
+     "claim": "L'actrice Kinuyo Tanaka joue dans le film « Sansho the Bailiff ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La performance subtile et déchirante des acteurs, en particulier Kinuyo Tanaka",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Kinuyo Tanaka\n|Tamaki",
+     "source": "https://en.wikipedia.org/wiki/Sansho_the_Bailiff",
+     "explanation": "L'actrice Kinuyo Tanaka joue le rôle de Tamaki dans le film."
+    }
+   ]
+  },
+  {
+   "id": "74330f1b-c25c-4ad7-98e8-ba7371b7389a",
+   "title": "Eyes Without a Face",
+   "year": 1960,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Eyes_Without_a_Face_(film)",
+    "https://fr.wikipedia.org/wiki/Les_Yeux_sans_visage",
+    "https://en.wikipedia.org/wiki/Georges_Franju",
+    "https://en.wikipedia.org/wiki/Claude_Sautet"
+   ],
+   "claims": [
+    {
+     "claim": "Maurice Jarre a composé la musique du film « Les Yeux sans visage ».",
+     "type": "person",
+     "field": "viewing_tips",
+     "quote": "la musique de Maurice Jarre",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Musique composée et dirigée par : Maurice Jarre",
+     "source": "https://fr.wikipedia.org/wiki/Les_Yeux_sans_visage",
+     "explanation": "La fiche technique du film confirme que Maurice Jarre a composé la musique."
+    },
+    {
+     "claim": "Georges Franju a réalisé le documentaire « Le Sang des bêtes » avant de réaliser « Les Yeux sans visage ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Georges Franju, connu auparavant pour ses documentaires percutants et souvent dérangeants, comme « Le Sang des bêtes ».",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "His first documentary, The Blood of Beasts (French: Le Sang des Bêtes) was a graphic film of a day inside a Paris slaughterhouse.",
+     "source": "https://en.wikipedia.org/wiki/Georges_Franju",
+     "explanation": "Georges Franju a réalisé son premier documentaire, 'Le Sang des bêtes', en 1948, bien avant de réaliser 'Les Yeux sans visage' en 1960."
+    },
+    {
+     "claim": "Eugen Schüfftan a signé la photographie en noir et blanc du film « Les Yeux sans visage ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "la photographie en noir et blanc, signée Eugen Schüfftan",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Directeur de la photographie : Eugen Schüfftan",
+     "source": "https://fr.wikipedia.org/wiki/Les_Yeux_sans_visage",
+     "explanation": "La fiche technique confirme qu'Eugen Schüfftan est le directeur de la photographie du film, qui est précisé comme étant en noir et blanc."
+    },
+    {
+     "claim": "Édith Scob interprète le rôle de Christiane dans le film « Les Yeux sans visage ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "la performance tout en retenue d'Édith Scob dans le rôle de Christiane",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Édith Scob : Christiane Génessier",
+     "source": "https://fr.wikipedia.org/wiki/Les_Yeux_sans_visage",
+     "explanation": "La distribution du film confirme qu'Édith Scob joue le rôle de Christiane Génessier."
+    },
+    {
+     "claim": "Le film « Les Yeux sans visage » a été projeté au Festival de Cannes.",
+     "type": "history",
+     "field": "fun_fact",
+     "quote": "lors de sa projection au Festival de Cannes",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent une projection au Festival du film d'Édimbourg, mais il n'y a aucune mention d'une projection au Festival de Cannes pour ce film."
+    }
+   ]
+  },
+  {
+   "id": "5f315c0f-94d3-4ae8-b21f-7db4b2254000",
+   "title": "Princess Mononoke",
+   "year": 1997,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Princess_Mononoke",
+    "https://fr.wikipedia.org/wiki/Princesse_Mononok%C3%A9",
+    "https://en.wikipedia.org/wiki/Hayao_Miyazaki"
+   ],
+   "claims": [
+    {
+     "claim": "Lors de sa sortie, Princesse Mononoké a brisé les records du box-office japonais, surpassant même Titanic pour un temps.",
+     "type": "history",
+     "field": "cultural_note",
+     "quote": "Lors de sa sortie, il a non seulement brisé les records du box-office japonais, surpassant même « Titanic » pour un temps",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "The film was overtaken as the highest-grossing film in Japan shortly afterward by Titanic",
+     "source": "https://en.wikipedia.org/wiki/Princess_Mononoke",
+     "explanation": "Le film n'a pas surpassé Titanic, c'est au contraire Titanic qui l'a dépassé peu de temps après pour devenir le film le plus rentable au Japon."
+    },
+    {
+     "claim": "Hayao Miyazaki a personnellement corrigé, à la main, environ 80 000 des 144 000 celluloïds du film Princesse Mononoké.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Hayao Miyazaki a personnellement corrigé, à la main, environ 80 000 des 144 000 celluloïds du film",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Miyazaki is estimated to have drawn or retouched nearly 80,000 cels himself.",
+     "source": "https://en.wikipedia.org/wiki/Princess_Mononoke",
+     "explanation": "Les articles confirment que Miyazaki a personnellement dessiné ou retouché près de 80 000 celluloïds sur les 144 000 du film."
+    },
+    {
+     "claim": "Hayao Miyazaki avait envisagé Princesse Mononoké comme son ultime film avant une retraite anticipée.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "C'était un projet passionné qu'il avait envisagé comme son ultime film avant une retraite anticipée",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He had intended it to be his final directorial work at Studio Ghibli, citing his poorer eyesight and physical pains.",
+     "source": "https://en.wikipedia.org/wiki/Hayao_Miyazaki",
+     "explanation": "Miyazaki avait effectivement l'intention de faire de Princesse Mononoké son dernier film en tant que réalisateur en raison de ses problèmes physiques."
+    },
+    {
+     "claim": "Joe Hisaishi a composé la partition symphonique du film Princesse Mononoké.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La partition symphonique de Joe Hisaishi",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "As with most of Miyazaki's previous films, Princess Mononoke's score was composed by Joe Hisaishi.",
+     "source": "https://en.wikipedia.org/wiki/Princess_Mononoke",
+     "explanation": "La bande originale et la partition musicale du film ont bien été composées par Joe Hisaishi."
+    },
+    {
+     "claim": "Le film Princesse Mononoké émerge d'un Japon de la fin des années 90, en pleine période de « décennie perdue » économique.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Le film émerge d'un Japon de la fin des années 90, en pleine période de « décennie perdue » économique",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Bien que les articles mentionnent l'éclatement de la bulle économique japonaise en 1992, l'expression exacte 'décennie perdue' n'est pas mentionnée pour contextualiser la sortie du film."
+    }
+   ]
+  },
+  {
+   "id": "bfd61adc-98b8-499d-9c79-9a35bf5ddb7d",
+   "title": "All About My Mother",
+   "year": 1999,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/All_About_My_Mother",
+    "https://fr.wikipedia.org/wiki/Tout_sur_ma_m%C3%A8re",
+    "https://en.wikipedia.org/wiki/Pedro_Almod%C3%B3var"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Tout sur ma mère » a été récompensé par l'Oscar du Meilleur film étranger.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Récompensé par l'Oscar du Meilleur film étranger",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le film a été très bien reçu par la critique et le public, et a gagné l'Oscar du meilleur film international.",
+     "source": "https://fr.wikipedia.org/wiki/Tout_sur_ma_m%C3%A8re",
+     "explanation": "Le texte en français confirme que le film a remporté l'Oscar du meilleur film international (anciennement appelé Oscar du meilleur film étranger)."
+    },
+    {
+     "claim": "Le film « Tout sur ma mère » a été récompensé par le Prix de la mise en scène au Festival de Cannes.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "le Prix de la mise en scène à Cannes",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Festival de Cannes 1999 : Prix de la mise en scène pour Pedro Almodóvar",
+     "source": "https://fr.wikipedia.org/wiki/Tout_sur_ma_m%C3%A8re",
+     "explanation": "Le palmarès des distinctions du film mentionne l'obtention du Prix de la mise en scène au Festival de Cannes 1999."
+    },
+    {
+     "claim": "Pedro Almodóvar a dédié le film « Tout sur ma mère » « À toutes les actrices qui ont joué des actrices. À toutes les femmes qui jouent. Aux hommes qui jouent et deviennent des femmes. À toutes les personnes qui veulent être mères. À ma mère. ».",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le film est dédié par Almodóvar « À toutes les actrices qui ont joué des actrices. À toutes les femmes qui jouent. Aux hommes qui jouent et deviennent des femmes. À toutes les personnes qui veulent être mères. À ma mère. »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Almodóvar dedicated his film \"To all actresses who have played actresses. To all women who act. To men who act and become women. To all the people who want to be mothers. To my mother\".",
+     "source": "https://en.wikipedia.org/wiki/All_About_My_Mother",
+     "explanation": "La section Production de l'article en anglais contient exactement cette dédicace d'Almodóvar."
+    },
+    {
+     "claim": "Le film « Tout sur ma mère » est sorti à la fin des années 90.",
+     "type": "date",
+     "field": "historical_context",
+     "quote": "Le film est sorti à la fin des années 90",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "sorti en 1999.",
+     "source": "https://fr.wikipedia.org/wiki/Tout_sur_ma_m%C3%A8re",
+     "explanation": "Le film est sorti en 1999, ce qui correspond bien à la fin des années 90."
+    },
+    {
+     "claim": "L'Espagne post-franquiste avait déjà entamé sa transition démocratique et sociale à la fin des années 90.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "l'Espagne post-franquiste avait déjà bien entamé sa transition démocratique et sociale",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne contiennent pas d'informations historiques ou politiques permettant d'évaluer l'état de la transition démocratique et sociale de l'Espagne à la fin des années 90."
+    }
+   ]
+  },
+  {
+   "id": "99f93aca-94a3-4900-9277-a1b4205a2cdf",
+   "title": "The Revenant",
+   "year": 2015,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+    "https://fr.wikipedia.org/wiki/The_Revenant",
+    "https://en.wikipedia.org/wiki/Alejandro_Gonz%C3%A1lez_I%C3%B1%C3%A1rritu"
+   ],
+   "claims": [
+    {
+     "claim": "Le film The Revenant a remporté l'Oscar du Meilleur Réalisateur pour Alejandro González Iñárritu.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Lauréat de trois Oscars majeurs – Meilleur Réalisateur pour Iñárritu",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It won the Academy Awards for Best Director (Iñárritu, his second consecutive in that category)",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Le film a bien remporté l'Oscar du meilleur réalisateur pour Alejandro González Iñárritu."
+    },
+    {
+     "claim": "Le film The Revenant a remporté l'Oscar du Meilleur Acteur pour Leonardo DiCaprio.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Meilleur Acteur pour un Leonardo DiCaprio",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Best Actor (DiCaprio, his first after 5 previous nominations)",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Le film a bien remporté l'Oscar du meilleur acteur pour Leonardo DiCaprio."
+    },
+    {
+     "claim": "Le film The Revenant a remporté l'Oscar de la Meilleure Photographie pour Emmanuel Lubezki.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Meilleure Photographie pour l'immense Lubezki",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Best Cinematography (Emmanuel Lubezki, his third consecutive in that category)",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Le film a bien remporté l'Oscar de la meilleure photographie pour Emmanuel Lubezki."
+    },
+    {
+     "claim": "Le tournage de The Revenant s'est déroulé dans des conditions météorologiques extrêmes et des lieux reculés.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Le tournage a été notoirement difficile, se déroulant dans des conditions météorologiques extrêmes et des lieux reculés",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "the crew is \"shooting in such remote far-away locations that, by the time we arrive and have to return, we have already spent 40% of the day\"",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Le tournage s'est déroulé dans des conditions météorologiques difficiles et des lieux reculés."
+    },
+    {
+     "claim": "Le tournage de The Revenant s'est fait en n'utilisant que la lumière naturelle.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "n'utilisant que la lumière naturelle",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Iñárritu, who shot the film using natural lighting",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Le film a bien été tourné en utilisant uniquement la lumière naturelle."
+    },
+    {
+     "claim": "Leonardo DiCaprio a mangé un foie de bison cru pour une scène du film The Revenant.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Leonardo DiCaprio a même mangé un foie de bison cru pour une scène",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent que DiCaprio a mangé de la viande de bison crue, mais ne précisent pas qu'il s'agissait spécifiquement d'un foie de bison."
+    },
+    {
+     "claim": "Le réalisateur Alejandro González Iñárritu a réalisé le film Birdman avant The Revenant.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Après le succès critique et commercial de 'Birdman', 'The Revenant' a marqué un virage audacieux dans la carrière d'Iñárritu.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The Revenant was scheduled to begin production right after Birdman wrapped.",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Le réalisateur a bien réalisé Birdman juste avant de commencer la production de The Revenant."
+    },
+    {
+     "claim": "Emmanuel Lubezki a assuré la direction de la photographie du film The Revenant.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La photographie époustouflante d'Emmanuel Lubezki",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "cinematography = Emmanuel Lubezki",
+     "source": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)",
+     "explanation": "Emmanuel Lubezki a bien assuré la direction de la photographie du film."
+    }
+   ]
+  },
+  {
+   "id": "14009498-5a0a-481d-a5fa-e7bfb6798d96",
+   "title": "Dog Day Afternoon",
+   "year": 1975,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dog_Day_Afternoon",
+    "https://fr.wikipedia.org/wiki/Un_apr%C3%A8s-midi_de_chien",
+    "https://en.wikipedia.org/wiki/Sidney_Lumet"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"Un après-midi de chien\" a remporté l'Oscar du Meilleur Scénario Original.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Il a remporté l'Oscar du Meilleur Scénario Original",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "winning Best Original Screenplay",
+     "source": "https://en.wikipedia.org/wiki/Dog_Day_Afternoon",
+     "explanation": "Le film a remporté l'Oscar du meilleur scénario original écrit par Frank Pierson."
+    },
+    {
+     "claim": "Le véritable braqueur de banque s'appelle John Wojtowicz et a été payé pour les droits de son histoire.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le véritable braqueur de banque, John Wojtowicz, a été payé pour les droits de son histoire",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "Wojtowicz received $7,500 (equivalent to $29,000 in 1973) for the rights to the story.",
+     "source": null,
+     "explanation": "John Wojtowicz a bien reçu la somme de 7 500 dollars pour les droits de son histoire."
+    },
+    {
+     "claim": "John Wojtowicz a utilisé l'argent des droits pour financer l'opération de réassignation sexuelle de sa partenaire.",
+     "type": "other",
+     "field": "fun_fact",
+     "quote": "il a utilisé cet argent pour financer l'opération de réassignation sexuelle de sa partenaire",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "From the money, he earmarked $2,500 to Eden's reassignment surgery.",
+     "source": "https://en.wikipedia.org/wiki/Dog_Day_Afternoon",
+     "explanation": "John Wojtowicz a réservé 2 500 dollars de cet argent pour l'opération de réassignation sexuelle d'Elizabeth Eden."
+    },
+    {
+     "claim": "Sidney Lumet a réalisé le film \"Serpico\" avant \"Un après-midi de chien\".",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Après des succès comme \"Serpico\"",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Serpico (1973)",
+     "source": "https://en.wikipedia.org/wiki/Dog_Day_Afternoon",
+     "explanation": "Le film Serpico est sorti en 1973, soit avant Un après-midi de chien qui est sorti en 1975."
+    },
+    {
+     "claim": "Al Pacino incarne le personnage de Sonny dans le film.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Al Pacino, qui incarne Sonny",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Al Pacino as Sonny Wortzik",
+     "source": "https://en.wikipedia.org/wiki/Dog_Day_Afternoon",
+     "explanation": "Al Pacino joue bien le rôle de Sonny Wortzik dans le film."
+    },
+    {
+     "claim": "John Cazale joue dans le film aux côtés d'Al Pacino.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "le duo Al Pacino et John Cazale",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film stars Al Pacino, John Cazale",
+     "source": "https://en.wikipedia.org/wiki/Dog_Day_Afternoon",
+     "explanation": "John Cazale et Al Pacino partagent bien l'affiche de ce film."
+    }
+   ]
+  },
+  {
+   "id": "8cb6ead3-74cc-4870-b5a1-0cceef9821f3",
+   "title": "Reservoir Dogs",
+   "year": 1992,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Reservoir_Dogs",
+    "https://fr.wikipedia.org/wiki/Reservoir_Dogs",
+    "https://en.wikipedia.org/wiki/Quentin_Tarantino"
+   ],
+   "claims": [
+    {
+     "claim": "Reservoir Dogs n'a pas reçu de prix majeurs à l'époque de sa sortie.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "n'ayant pas reçu de prix majeurs à l'époque",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "Il a remporté plusieurs récompenses.",
+     "source": "https://fr.wikipedia.org/wiki/Reservoir_Dogs",
+     "explanation": "Le film a remporté plusieurs récompenses lors de festivals de cinéma à l'époque de sa sortie, comme le Cheval de Bronze à Stockholm ou le prix du meilleur réalisateur à Sitges."
+    },
+    {
+     "claim": "Le budget de Reservoir Dogs était si serré que la plupart des acteurs ont accepté des salaires symboliques.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Le budget du film était si serré que la plupart des acteurs ont accepté des salaires symboliques.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent que le budget était très serré et que certains acteurs ont utilisé leurs propres accessoires, mais ils ne précisent pas s'ils ont accepté des salaires symboliques."
+    },
+    {
+     "claim": "Reservoir Dogs est le tout premier long-métrage de Quentin Tarantino.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "« Reservoir Dogs » est le tout premier long-métrage de Quentin Tarantino",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Premier long-métrage du réalisateur, ce film indépendant compte, notamment, Harvey Keitel, Tim Roth, Michael Madsen et Steve Buscemi dans sa distribution.",
+     "source": "https://fr.wikipedia.org/wiki/Reservoir_Dogs",
+     "explanation": "Le texte confirme explicitement que Reservoir Dogs est le premier long-métrage de Quentin Tarantino."
+    }
+   ]
+  },
+  {
+   "id": "b159b5a5-7d98-4ecb-b417-cc7ccf349d28",
+   "title": "Life Is Beautiful",
+   "year": 1997,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Life_Is_Beautiful",
+    "https://fr.wikipedia.org/wiki/La_vie_est_belle_(film%2C_1997)",
+    "https://en.wikipedia.org/wiki/Roberto_Benigni"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"La vita è bella\" a remporté le Grand Prix du Jury à Cannes.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Le film a remporté le Grand Prix du Jury à Cannes",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le film a connu un succès critique et commercial retentissant. Il a été largement acclamé, les critiques louant son histoire, ses performances et sa réalisation, ainsi que l'alliance du drame et de la comédie, malgré certaines critiques concernant l'utilisation du sujet à des fins comiques. Il a remporté le Grand prix du Festival de Cannes 1998",
+     "source": "https://fr.wikipedia.org/wiki/La_vie_est_belle_(film%2C_1997)",
+     "explanation": "Le texte confirme que le film a remporté le Grand prix du Festival de Cannes 1998."
+    },
+    {
+     "claim": "Le film \"La vita è bella\" a remporté trois Oscars, dont celui du Meilleur Film Étranger et du Meilleur Acteur pour Roberto Benigni.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "trois Oscars, dont celui du Meilleur Film Étranger et du Meilleur Acteur pour Roberto Benigni",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "trois Oscars, dont celui du meilleur film en langue étrangère et celui du meilleur acteur pour Benigni",
+     "source": "https://fr.wikipedia.org/wiki/La_vie_est_belle_(film%2C_1997)",
+     "explanation": "Le film a bien remporté trois Oscars, dont celui du meilleur film en langue étrangère (ou international) et celui du meilleur acteur pour Roberto Benigni."
+    },
+    {
+     "claim": "Roberto Benigni a co-écrit le scénario du film avec Vincenzo Cerami.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Roberto Benigni a co-écrit le scénario avec Vincenzo Cerami",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "La vie est belle (La vita è bella la ˈviːta ɛ ˈbɛlla) est une comédie dramatique italienne écrite et réalisée par Roberto Benigni sortie en 1997 en Italie.",
+     "source": null,
+     "explanation": "Le film a été écrit et réalisé par Roberto Benigni, et la fiche technique précise que le scénario a été écrit par Roberto Benigni et Vincenzo Cerami."
+    },
+    {
+     "claim": "Le scénario du film s'inspire en partie de l'histoire de Rubino Romeo Salmonì, un survivant de l'Holocauste qui a écrit le livre 'J'ai vaincu Hitler'.",
+     "type": "other",
+     "field": "fun_fact",
+     "quote": "s'inspirant en partie de l'histoire vraie de Rubino Romeo Salmonì, un survivant de l'Holocauste qui a raconté ses expériences dans le livre 'J'ai vaincu Hitler'",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent que le film s'inspire du livre de Rubino Romeo Salmonì, mais le titre cité est 'In the End, I Beat Hitler' (ou non traduit en français), et non 'J'ai vaincu Hitler'."
+    },
+    {
+     "claim": "Le film a été réalisé près de 50 ans après la fin de la Seconde Guerre mondiale.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Le film a été réalisé près de 50 ans après la fin de la Seconde Guerre mondiale",
+     "verdict": "not_found",
+     "model_verdict": "supported",
+     "evidence": "La vie est belle (La vita è bella la ˈviːta ɛ ˈbɛlla) est une comédie dramatique italienne écrite et réalisée par Roberto Benigni sortie en 1997 en Italie.",
+     "source": null,
+     "explanation": "Le film est sorti en 1997, soit 52 ans après la fin de la Seconde Guerre mondiale (1945), ce qui correspond bien à près de 50 ans après."
+    }
+   ]
+  },
+  {
+   "id": "1fec613f-5fff-443a-86ca-5c7136bad707",
+   "title": "Peppermint Candy",
+   "year": 1999,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Peppermint_Candy",
+    "https://fr.wikipedia.org/wiki/Peppermint_Candy",
+    "https://en.wikipedia.org/wiki/Lee_Chang-dong"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Peppermint Candy » a été présenté à la Quinzaine des Réalisateurs de Cannes.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "saluée à la Quinzaine des Réalisateurs de Cannes",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Festival de Cannes 2000 : Sélectionné à la Quinzaine des Réalisateurs",
+     "source": "https://fr.wikipedia.org/wiki/Peppermint_Candy",
+     "explanation": "Le film a bien été sélectionné à la Quinzaine des Réalisateurs lors du Festival de Cannes 2000."
+    },
+    {
+     "claim": "L'acteur Sul Kyung-gu a perdu et repris du poids à plusieurs reprises pour incarner son personnage dans « Peppermint Candy ».",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "l'acteur Sul Kyung-gu a dû suivre un régime alimentaire drastique, perdant et reprenant du poids à plusieurs reprises",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne mentionnent pas de perte ou de prise de poids de l'acteur Sul Kyung-gu pour ce rôle."
+    },
+    {
+     "claim": "« Peppermint Candy » est le deuxième long-métrage de Lee Chang-dong, après « Green Fish ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "« Peppermint Candy » est le deuxième long-métrage de Lee Chang-dong, après « Green Fish »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Spurred by the success of Lee Chang-dong's directorial debut, Green Fish, Peppermint Candy was chosen as the opening film",
+     "source": "https://en.wikipedia.org/wiki/Peppermint_Candy",
+     "explanation": "Le texte confirme que Green Fish était le premier film de Lee Chang-dong, faisant de Peppermint Candy son deuxième long-métrage."
+    },
+    {
+     "claim": "Le film « Peppermint Candy » évoque le soulèvement historique de Gwangju.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "notamment les séquelles du soulèvement de Gwangju",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Important historical events that inform the plot of the film include Coup d'état of May Seventeenth and the subsequent Gwangju Uprising (1980)",
+     "source": "https://en.wikipedia.org/wiki/Peppermint_Candy",
+     "explanation": "Le film intègre parmi ses événements historiques le soulèvement de Gwangju de 1980."
+    }
+   ]
+  },
+  {
+   "id": "93254f94-e2c9-42e1-b883-e823948827ec",
+   "title": "The Intouchables",
+   "year": 2011,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Intouchables",
+    "https://fr.wikipedia.org/wiki/Intouchables_(film)"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"Les Intouchables\" est devenu le film français le plus vu à l'étranger de tous les temps.",
+     "type": "other",
+     "field": "cultural_note",
+     "quote": "Il est devenu le film français le plus vu à l'étranger de tous les temps",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "Il garde ce record jusqu'en 2014 où Lucy le fait passer en deuxième position.",
+     "source": "https://fr.wikipedia.org/wiki/Intouchables_(film)",
+     "explanation": "Le film a été dépassé par \"Lucy\" en 2014, il n'est donc plus le film français le plus vu à l'étranger de tous les temps."
+    },
+    {
+     "claim": "Omar Sy a remporté le César du Meilleur Acteur pour son rôle dans le film \"Les Intouchables\".",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "le César du Meilleur Acteur pour Omar Sy",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Pour son rôle dans ce long-métrage, Omar Sy décroche le César du meilleur acteur en 2012.",
+     "source": "https://fr.wikipedia.org/wiki/Intouchables_(film)",
+     "explanation": "Le texte confirme explicitement qu'Omar Sy a remporté le César du meilleur acteur en 2012 pour ce rôle."
+    },
+    {
+     "claim": "Le film \"Les Intouchables\" est adapté de l'histoire de Philippe Pozzo di Borgo et Abdel Sellou.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "les véritables Philippe Pozzo di Borgo et Abdel Sellou, dont l'histoire est adaptée",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "L'histoire est inspirée de la vie de Philippe Pozzo di Borgo (auteur du livre Le Second Souffle en 2001), tétraplégique depuis 1993, et de sa relation avec Abdel Yasmin Sellou",
+     "source": "https://fr.wikipedia.org/wiki/Intouchables_(film)",
+     "explanation": "Le film est bien inspiré de l'histoire de Philippe Pozzo di Borgo et de sa relation avec Abdel Yasmin Sellou."
+    },
+    {
+     "claim": "Olivier Nakache et Éric Toledano ont réalisé les films « Je préfère qu'on reste amis... » et « Tellement proches » avant « Les Intouchables ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Avant cela, ils avaient déjà connu des succès critiques et publics en France avec des films comme « Je préfère qu'on reste amis... » et « Tellement proches »",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent le film \"Tellement proches\", mais pas \"Je préfère qu'on reste amis...\", ce qui empêche de confirmer l'affirmation."
+    },
+    {
+     "claim": "François Cluzet et Omar Sy jouent dans le film \"Les Intouchables\".",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "François Cluzet et Omar Sy",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "dont les rôles sont tenus respectivement par les acteurs François Cluzet et Omar Sy.",
+     "source": "https://fr.wikipedia.org/wiki/Intouchables_(film)",
+     "explanation": "François Cluzet et Omar Sy incarnent les rôles principaux du film."
+    },
+    {
+     "claim": "Ludovico Einaudi a composé la musique du film \"Les Intouchables\".",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "la musique envoûtante de Ludovico Einaudi",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La bande originale du film est signée par Ludovico Einaudi.",
+     "source": "https://fr.wikipedia.org/wiki/Intouchables_(film)",
+     "explanation": "Le texte confirme que la musique (bande originale) du film est signée par Ludovico Einaudi."
+    },
+    {
+     "claim": "Au début des années 2010, la France faisait face à des défis économiques et sociaux.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Au début des années 2010, la France, comme de nombreux pays occidentaux, faisait face à des défis économiques et sociaux.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles ne contiennent aucune information sur la situation économique et sociale générale de la France au début des années 2010."
+    }
+   ]
+  },
+  {
+   "id": "57aaacd7-a078-45db-aaaf-cea341a3a1b5",
+   "title": "Suspiria",
+   "year": 1977,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Suspiria",
+    "https://fr.wikipedia.org/wiki/Suspiria",
+    "https://en.wikipedia.org/wiki/Dario_Argento"
+   ],
+   "claims": [
+    {
+     "claim": "Pour le film Suspiria, le réalisateur Dario Argento a importé des pellicules Technicolor.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "en important des pellicules Technicolor qui étaient rares à l'époque",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent l'utilisation du procédé Technicolor et d'une machine de développement à Rome, mais ils ne précisent pas si Dario Argento a importé des pellicules Technicolor."
+    },
+    {
+     "claim": "L'esthétique visuelle de Suspiria par Dario Argento a été inspirée par Blanche-Neige.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "inspiré par Blanche-Neige",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le réalisateur a déclaré que c'est la vision de Blanche-Neige et les Sept Nains de Walt Disney qui l'a inspiré sur le plan chromatique",
+     "source": "https://fr.wikipedia.org/wiki/Suspiria",
+     "explanation": "Le texte français confirme que l'esthétique chromatique et visuelle de Suspiria a été inspirée par le film d'animation Blanche-Neige et les Sept Nains de Walt Disney."
+    },
+    {
+     "claim": "Suspiria est le premier film de la trilogie des \"Trois Mères\" de Dario Argento.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "C'est le premier film de sa trilogie des 'Trois Mères'",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Suspiria est le premier d'une trilogie de films d'Argento, appelée Trilogie des trois mères",
+     "source": "https://fr.wikipedia.org/wiki/Suspiria",
+     "explanation": "Le texte confirme explicitement que Suspiria est le premier volet de la Trilogie des trois mères de Dario Argento."
+    },
+    {
+     "claim": "Le groupe Goblin a composé la bande-son du film Suspiria.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La bande-son emblématique et omniprésente du groupe Goblin",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Le groupe italien de rock progressif Goblin (Claudio Simonetti, Agostino Marangolo, Massimo Morante et Fabio Pignatelli) a composé la majeure partie de la musique du film",
+     "source": "https://fr.wikipedia.org/wiki/Suspiria",
+     "explanation": "Le texte indique clairement que le groupe italien Goblin a composé la majeure partie de la musique du film."
+    },
+    {
+     "claim": "Dans les années 1970, l'Italie connaissait une période de création cinématographique dans les genres de l'horreur et du Giallo.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Dans les années 1970, l'Italie connaissait une période de forte créativité cinématographique, notamment dans les genres de l'horreur et du Giallo",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "His influential work in the horror and giallo genres during the 1970s and 1980s has led him to being referred to as the \"Master of the Thrill\"",
+     "source": "https://en.wikipedia.org/wiki/Dario_Argento",
+     "explanation": "L'article sur le réalisateur confirme son travail influent dans les genres de l'horreur et du giallo en Italie durant les années 1970 et 1980."
+    }
+   ]
+  },
+  {
+   "id": "79de7580-6e6a-49fd-9dda-195be140dfd8",
+   "title": "Aftersun",
+   "year": 2022,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aftersun",
+    "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Aftersun",
+    "https://fr.wikipedia.org/wiki/Aftersun",
+    "https://en.wikipedia.org/wiki/Charlotte_Wells"
+   ],
+   "claims": [
+    {
+     "claim": "Paul Mescal a été nommé à l'Oscar du Meilleur Acteur pour sa performance dans le film Aftersun.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "la performance bouleversante de Paul Mescal, qui a valu une nomination à l'Oscar du Meilleur Acteur",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Mescal was nominated as Best Actor at the 95th Academy Awards",
+     "source": "https://en.wikipedia.org/wiki/Aftersun",
+     "explanation": "Paul Mescal a bien été nommé à l'Oscar du Meilleur Acteur pour son rôle dans Aftersun."
+    },
+    {
+     "claim": "Le film Aftersun a remporté le BAFTA du Meilleur premier film britannique.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Il a également remporté le BAFTA du Meilleur premier film britannique",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Wells won for Outstanding Debut by a British Writer, Director or Producer",
+     "source": "https://en.wikipedia.org/wiki/Aftersun",
+     "explanation": "Charlotte Wells a remporté le BAFTA du meilleur premier film (Outstanding Debut by a British Writer, Director or Producer)."
+    },
+    {
+     "claim": "Charlotte Wells a déclaré que le film Aftersun est semi-autobiographique et s'inspire de ses propres souvenirs d'enfance avec son père.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Charlotte Wells a révélé que le film est semi-autobiographique, s'inspirant de ses propres souvenirs d'enfance avec son père",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "the film is loosely based on Wells' childhood and follows an 11-year-old Scottish girl on holiday with her father",
+     "source": "https://en.wikipedia.org/wiki/Aftersun",
+     "explanation": "Le film est décrit comme semi-autobiographique et s'inspire de l'enfance de Charlotte Wells avec son père."
+    },
+    {
+     "claim": "Charlotte Wells a utilisé des photos et des vidéos personnelles de son enfance pour concevoir l'histoire et les décors du film Aftersun.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Elle a même utilisé des photos et des vidéos personnelles de son enfance pour nourrir l'authenticité de l'histoire et des décors",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "L’idée d’un film prenant place en vacances lui viendra plus tard, lorsqu’elle consultera un ancien album photo. À l’intérieur de celui-ci, les clichés avec son père pendant un séjour en Espagne l’inspirent.",
+     "source": "https://fr.wikipedia.org/wiki/Aftersun",
+     "explanation": "Charlotte Wells s'est inspirée d'un ancien album photo contenant des clichés de vacances avec son père pour concevoir l'idée du film."
+    },
+    {
+     "claim": "Aftersun est le premier long-métrage de Charlotte Wells.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "\"Aftersun\" est le premier long-métrage de Charlotte Wells",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Aftersun is a 2022 independent semi-autobiographical coming-of-age drama film written and directed by Charlotte Wells in her feature directorial debut.",
+     "source": "https://en.wikipedia.org/wiki/Aftersun",
+     "explanation": "Aftersun est bien le premier long-métrage de Charlotte Wells."
+    },
+    {
+     "claim": "Charlotte Wells a réalisé une série de courts-métrages avant de réaliser Aftersun.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après une série de courts-métrages acclamés",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "While enrolled at NYU, where she originally intended to be a producer, Wells wrote and directed three short films.",
+     "source": "https://en.wikipedia.org/wiki/Charlotte_Wells",
+     "explanation": "Charlotte Wells a écrit et réalisé trois courts-métrages (Tuesday, Laps, Blue Christmas) avant Aftersun."
+    },
+    {
+     "claim": "Paul Mescal et Frankie Corio jouent dans le film Aftersun.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "les interprétations de Paul Mescal et Frankie Corio",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Starring Paul Mescal, Frankie Corio, and Celia Rowlson-Hall",
+     "source": "https://en.wikipedia.org/wiki/Aftersun",
+     "explanation": "Paul Mescal et Frankie Corio font partie de la distribution principale du film."
+    },
+    {
+     "claim": "L'action du film Aftersun se déroule à la fin des années 90.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Le film nous plonge dans la fin des années 90",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "In 1999, Scottish 11-year-old Sophie Patterson travels to a Turkish holiday resort",
+     "source": "https://en.wikipedia.org/wiki/Aftersun",
+     "explanation": "L'action se déroule en 1999, soit à la fin des années 90."
+    }
+   ]
+  },
+  {
+   "id": "13e349da-d119-48bd-a931-3d139d28e338",
+   "title": "Investigation of a Citizen Above Suspicion",
+   "year": 1970,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Investigation_of_a_Citizen_Above_Suspicion",
+    "https://fr.wikipedia.org/wiki/Enqu%C3%AAte_sur_un_citoyen_au-dessus_de_tout_soup%C3%A7on",
+    "https://en.wikipedia.org/wiki/Elio_Petri"
+   ],
+   "claims": [
+    {
+     "claim": "Le film « Investigation d'un citoyen au-dessus de tout soupçon » a été récompensé par l'Oscar du Meilleur Film Étranger en 1971.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "récompensé par l'Oscar du Meilleur Film Étranger en 1971",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Oscars 1971 : meilleur film en langue étrangère",
+     "source": "https://fr.wikipedia.org/wiki/Enqu%C3%AAte_sur_un_citoyen_au-dessus_de_tout_soup%C3%A7on",
+     "explanation": "Le film a bien remporté l'Oscar du meilleur film en langue étrangère en 1971."
+    },
+    {
+     "claim": "Ennio Morricone a composé le thème musical principal du film « Investigation d'un citoyen au-dessus de tout soupçon » en une seule nuit.",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Le célèbre thème musical principal d'Ennio Morricone, immédiatement reconnaissable, a été composé en une seule nuit",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent qu'Ennio Morricone a composé la musique du film, mais ne précisent pas s'il l'a fait en une seule nuit."
+    },
+    {
+     "claim": "Le réalisateur Elio Petri a réalisé le film « A ciascuno il suo » avant « Investigation d'un citoyen au-dessus de tout soupçon ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "après des films comme « A ciascuno il suo »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "We Still Kill the Old Way (1967), a crime drama following a murder investigation hindered by local power structures in rural Sicily, was adapted from the novel To Each His Own by Leonardo Sciascia",
+     "source": "https://en.wikipedia.org/wiki/Elio_Petri",
+     "explanation": "Le film 'We Still Kill the Old Way' (dont le titre original ou l'adaptation est lié à 'A ciascuno il suo' / 'To Each His Own') est sorti en 1967, soit avant 'Investigation of a Citizen Above Suspicion' sorti en 1970."
+    },
+    {
+     "claim": "Le réalisateur Elio Petri a réalisé le film « La classe ouvrière va au paradis » après « Investigation d'un citoyen au-dessus de tout soupçon ».",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "et avant « La classe ouvrière va au paradis »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Enquête sur un citoyen au-dessus de tout soupçon est le premier film de la « trilogie des névroses » (poursuivie avec La classe ouvrière va au paradis en 1971",
+     "source": "https://fr.wikipedia.org/wiki/Enqu%C3%AAte_sur_un_citoyen_au-dessus_de_tout_soup%C3%A7on",
+     "explanation": "Le film 'La classe ouvrière va au paradis' est sorti en 1971, après 'Enquête sur un citoyen au-dessus de tout soupçon' sorti en 1970."
+    },
+    {
+     "claim": "Gian Maria Volonté joue dans le film « Investigation d'un citoyen au-dessus de tout soupçon ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "L'interprétation magistrale et ambiguë de Gian Maria Volonté",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "starring Gian Maria Volonté and Florinda Bolkan",
+     "source": "https://en.wikipedia.org/wiki/Investigation_of_a_Citizen_Above_Suspicion",
+     "explanation": "Gian Maria Volonté est bien l'un des acteurs principaux du film."
+    },
+    {
+     "claim": "Ennio Morricone a composé la partition musicale du film « Investigation d'un citoyen au-dessus de tout soupçon ».",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "La partition inoubliable d'Ennio Morricone",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "music          = Ennio Morricone",
+     "source": "https://en.wikipedia.org/wiki/Investigation_of_a_Citizen_Above_Suspicion",
+     "explanation": "Ennio Morricone est bien le compositeur de la musique du film."
+    },
+    {
+     "claim": "L'Italie de la fin des années 60 et du début des années 70 est une période souvent désignée comme les « Années de Plomb ».",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "L'Italie de la fin des années 60 et du début des années 70 était une période de grande agitation sociale et politique, souvent désignée comme les « Années de Plomb »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "L'exploitation du film a eu lieu dans une période politiquement très incandescente en Italie et surtout à Milan, deux mois seulement après l'attentat de la piazza Fontana (qui a donné naissance aux années de plomb",
+     "source": "https://fr.wikipedia.org/wiki/Enqu%C3%AAte_sur_un_citoyen_au-dessus_de_tout_soup%C3%A7on",
+     "explanation": "Le texte confirme que cette période politique incandescente en Italie a donné naissance aux 'années de plomb'."
+    }
+   ]
+  },
+  {
+   "id": "72db1efd-98c0-4182-94f7-308d89dab505",
+   "title": "Sunset Boulevard",
+   "year": 1950,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+    "https://fr.wikipedia.org/wiki/Boulevard_du_cr%C3%A9puscule",
+    "https://en.wikipedia.org/wiki/Billy_Wilder"
+   ],
+   "claims": [
+    {
+     "claim": "Le film \"Sunset Boulevard\" a remporté trois Oscars.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Il a raflé trois Oscars",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Sunset Boulevard was nominated for 11 Academy Awards, including nominations in all four acting categories, and won three.",
+     "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+     "explanation": "Le texte confirme que le film a été nommé pour 11 Oscars et en a remporté trois."
+    },
+    {
+     "claim": "Le film \"Sunset Boulevard\" a été nommé pour huit autres Oscars.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "fut nominé pour huit autres",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Sunset Boulevard was nominated for 11 Academy Awards, including nominations in all four acting categories, and won three.",
+     "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+     "explanation": "Le film ayant reçu 11 nominations au total et remporté 3 Oscars, il a bien été nommé pour 8 autres Oscars (11 - 3 = 8)."
+    },
+    {
+     "claim": "L'acteur Buster Keaton apparaît dans le film \"Sunset Boulevard\".",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "Buster Keaton ... apparaissent dans le film",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "and the film includes cameo appearances by silent film stars Buster Keaton, H. B. Warner, and Anna Q. Nilsson.",
+     "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+     "explanation": "Le texte mentionne explicitement l'apparition de Buster Keaton dans le film."
+    },
+    {
+     "claim": "L'acteur H.B. Warner apparaît dans le film \"Sunset Boulevard\".",
+     "type": "person",
+     "field": "fun_fact",
+     "quote": "H.B. Warner, apparaissent dans le film",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "and the film includes cameo appearances by silent film stars Buster Keaton, H. B. Warner, and Anna Q. Nilsson.",
+     "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+     "explanation": "Le texte confirme que l'acteur de l'ère du muet H. B. Warner fait une apparition dans le film."
+    },
+    {
+     "claim": "Franz Waxman a composé la musique du film \"Sunset Boulevard\".",
+     "type": "person",
+     "field": "viewing_tips",
+     "quote": "la musique de Franz Waxman",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Franz Waxman's musical score was the final element added to Sunset Boulevard.",
+     "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+     "explanation": "Le texte indique que la partition musicale de Franz Waxman a été le dernier élément ajouté au film."
+    },
+    {
+     "claim": "Billy Wilder a réalisé le film \"Double Indemnity\" avant \"Sunset Boulevard\".",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Après des succès comme \"Double Indemnity\", il a prouvé avec \"Sunset Boulevard\"",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "He established a reputation as a director and received his first nomination for the Academy Award for Best Director with Double Indemnity (1944), a film noir he cowrote with Raymond Chandler.",
+     "source": "https://en.wikipedia.org/wiki/Billy_Wilder",
+     "explanation": "Billy Wilder a réalisé 'Double Indemnity' en 1944, soit avant 'Sunset Boulevard' qui est sorti en 1950."
+    },
+    {
+     "claim": "Gloria Swanson incarne le personnage de Norma Desmond dans le film \"Sunset Boulevard\".",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Gloria Swanson, une véritable icône du muet qui incarne à la perfection la démesure et la tragédie de son personnage, Norma Desmond",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "The film stars William Holden as Joe Gillis, a struggling screenwriter, and Gloria Swanson as Norma Desmond",
+     "source": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)",
+     "explanation": "Le texte confirme que Gloria Swanson joue le rôle de Norma Desmond."
+    }
+   ]
+  },
+  {
+   "id": "834ce5fc-99de-4329-9925-42d37c290f4f",
+   "title": "The Skin I Live In",
+   "year": 2011,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Skin_I_Live_In",
+    "https://fr.wikipedia.org/wiki/La_piel_que_habito",
+    "https://en.wikipedia.org/wiki/Pedro_Almod%C3%B3var"
+   ],
+   "claims": [
+    {
+     "claim": "Elena Anaya a reçu le Goya de la Meilleure Actrice pour son rôle dans le film « La piel que habito ».",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "recevant notamment le Goya de la Meilleure Actrice pour Elena Anaya",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Anaya received the Goya Award for Best Actress.",
+     "source": "https://en.wikipedia.org/wiki/The_Skin_I_Live_In",
+     "explanation": "L'article confirme qu'Elena Anaya a reçu le prix Goya de la meilleure actrice pour son rôle dans le film."
+    },
+    {
+     "claim": "Le film « La piel que habito » est librement inspiré du roman français « Mygale » de Thierry Jonquet.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "Le film est librement inspiré du roman français « Mygale » (publié en anglais sous le titre « Tarantula ») de Thierry Jonquet.",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Il s’agit de l’adaptation du roman Mygale de l'écrivain français Thierry Jonquet.",
+     "source": "https://fr.wikipedia.org/wiki/La_piel_que_habito",
+     "explanation": "L'article en français confirme que le film est une adaptation du roman Mygale de l'écrivain français Thierry Jonquet."
+    },
+    {
+     "claim": "Le roman « Mygale » de Thierry Jonquet a été publié en anglais sous le titre « Tarantula ».",
+     "type": "other",
+     "field": "fun_fact",
+     "quote": "publié en anglais sous le titre « Tarantula »",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "It is based on Thierry Jonquet's 1984 novel Mygale, first published in French and then in English under the title Tarantula.",
+     "source": "https://en.wikipedia.org/wiki/The_Skin_I_Live_In",
+     "explanation": "L'article en anglais confirme que le roman Mygale a été publié en anglais sous le titre Tarantula."
+    },
+    {
+     "claim": "Au début des années 2010, l'Espagne traversait une période de questionnements socio-économiques.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "Au début des années 2010, l'Espagne, comme de nombreux pays européens, traversait une période de questionnements socio-économiques intenses.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles fournis ne mentionnent pas de questionnements socio-économiques en Espagne au début des années 2010."
+    }
+   ]
+  },
+  {
+   "id": "ece51258-ae90-4a81-a6f9-a6ceecdaa49f",
+   "title": "Star Wars",
+   "year": 1977,
+   "judged": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+    "https://fr.wikipedia.org/wiki/Star_Wars%2C_%C3%A9pisode_IV_%3A_Un_nouvel_espoir",
+    "https://en.wikipedia.org/wiki/George_Lucas"
+   ],
+   "claims": [
+    {
+     "claim": "Le film Star Wars a remporté sept Oscars.",
+     "type": "award",
+     "field": "cultural_note",
+     "quote": "Le film a remporté sept Oscars",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Un nouvel espoir remporte sept Oscars sur onze nominations.",
+     "source": "https://fr.wikipedia.org/wiki/Star_Wars%2C_%C3%A9pisode_IV_%3A_Un_nouvel_espoir",
+     "explanation": "L'article en français confirme que le film a remporté sept Oscars."
+    },
+    {
+     "claim": "La 20th Century Fox a accepté de produire le film Star Wars.",
+     "type": "production",
+     "field": "fun_fact",
+     "quote": "C'est finalement la 20th Century Fox qui a accepté de le produire",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "La Fox annonce à Lucas qu'elle finance le film juste après Noël 1973.",
+     "source": "https://fr.wikipedia.org/wiki/Star_Wars%2C_%C3%A9pisode_IV_%3A_Un_nouvel_espoir",
+     "explanation": "L'article en français confirme que la Fox a accepté de financer et de produire le film."
+    },
+    {
+     "claim": "Le premier film expérimental de George Lucas s'intitule 'THX 1138'.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "son premier film expérimental, 'THX 1138'",
+     "verdict": "contradicted",
+     "model_verdict": "contradicted",
+     "evidence": "He wrote and directed THX 1138 (1971), based on his student short Electronic Labyrinth: THX 1138 4EB",
+     "source": "https://en.wikipedia.org/wiki/George_Lucas",
+     "explanation": "THX 1138 est son premier long métrage, mais il est basé sur un court métrage étudiant précédent, et Lucas avait déjà réalisé d'autres films visuels et expérimentaux auparavant."
+    },
+    {
+     "claim": "George Lucas a réalisé le film 'American Graffiti' avant 'Star Wars'.",
+     "type": "filmography",
+     "field": "director_context",
+     "quote": "Après l'échec commercial de son premier film expérimental, 'THX 1138', et le succès critique et public de 'American Graffiti', 'Star Wars' représente pour Lucas un retour",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "began working on a treatment after completing American Graffiti (1973).",
+     "source": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+     "explanation": "L'article en anglais confirme que George Lucas a commencé à travailler sur Star Wars après avoir terminé American Graffiti."
+    },
+    {
+     "claim": "Ben Burtt a créé le design sonore du film Star Wars.",
+     "type": "person",
+     "field": "what_to_look_for",
+     "quote": "Le design sonore iconique de Ben Burtt",
+     "verdict": "supported",
+     "model_verdict": "supported",
+     "evidence": "Sound designer Ben Burtt created a library of sounds",
+     "source": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+     "explanation": "L'article en anglais confirme que le concepteur sonore Ben Burtt a créé la bibliothèque de sons pour le film."
+    },
+    {
+     "claim": "La guerre du Vietnam et le scandale du Watergate ont précédé la sortie de Star Wars à la fin des années 70.",
+     "type": "history",
+     "field": "historical_context",
+     "quote": "À la fin des années 70, l'Amérique cherchait une échappatoire après des périodes difficiles comme la guerre du Vietnam et le scandale du Watergate.",
+     "verdict": "not_found",
+     "model_verdict": "not_found",
+     "evidence": "",
+     "source": null,
+     "explanation": "Les articles mentionnent le Vietnam et le Watergate uniquement dans des contextes biographiques ou des titres de livres cités, mais ne décrivent pas ces événements historiques comme ayant précédé la sortie du film."
+    }
+   ]
+  }
+ ]
+}

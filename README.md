@@ -12,6 +12,8 @@ Plateforme ludique pour devenir cinéphile : 341 chefs-d'œuvre du cinéma mondi
 |---|---|---|
 | ![30 cartes de la collection de démonstration, avec leur rareté](docs/screenshots/collection.webp) | ![Fiche de Past Lives : synopsis, « Why this film matters », contexte avant de regarder](docs/screenshots/fiche-film.webp) | ![Score cinéphile, statistiques et série de 18 semaines](docs/screenshots/progression.webp) |
 
+<sub>La capture « Progression » précède la correction du pourcentage de collection : la page affiche maintenant 9 % (30 cartes sur 341 films).</sub>
+
 > **Stack** : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Recharts · Supabase (PostgreSQL, Auth, RLS) · TMDB · Gemini 3.5 Flash-Lite sur Vertex AI · Vitest · GitHub Actions · Vercel (+ Cron)
 
 ---
@@ -27,7 +29,7 @@ Letterboxd sert à noter ses films, MUBI à en choisir, mais aucun des deux n'ap
 | 🎲 Suggestion | « Suggest a film » choisit un film non vu en favorisant les genres, pays, réalisateurs et décennies encore inexplorés, et en pénalisant ce qui ressemble aux derniers films vus (`src/lib/suggestion/`). Filtres optionnels : genre, pays, décennie, durée. |
 | 🃏 Cartes à collectionner | Après un visionnage, une carte est générée : 5 raretés (commune 50 %, peu commune 25 %, rare 15 %, épique 8 %, légendaire 2 %), 6 emplacements de traits (fond, bordure, holo, texture, accent, typographie) parmi 51 options, et une palette de 4 couleurs. Export en PNG. |
 | 📚 Catalogue | 341 films de 1920 à aujourd'hui, avec recherche et filtres (genre, pays, décennie, tri). |
-| 🎓 Contenu éducatif | 22 mouvements, fiches réalisateurs, liens entre films, contexte avant visionnage, glossaire des techniques, « Aujourd'hui dans le cinéma », parcours guidés, défis et frise chronologique. Le contenu a été généré une fois par Gemini 2.5 Flash (`scripts/enrich-education.ts`) puis stocké dans Supabase. |
+| 🎓 Contenu éducatif | 22 mouvements, fiches réalisateurs, liens entre films, contexte avant visionnage, glossaire des techniques, « Aujourd'hui dans le cinéma », parcours guidés, défis et frise chronologique. Le contenu a été généré une fois par Gemini 2.5 Flash (`scripts/enrich-education.ts`) puis stocké dans Supabase ; les fiches film, mouvements et réalisateurs le signalent au lecteur. |
 | 📈 Progression | Score cinéphile sur 100 en 6 composantes (films vus, mouvements, pays, époques, réalisateurs, parcours) et 8 niveaux, de *Spectateur* à *Légende* ; séries hebdomadaires et mensuelles ; 50 badges ; graphiques Recharts ; récap annuel. |
 | 💬 CineBot | `/api/chat` cherche dans le catalogue (mots-clés, critères et embeddings, voir plus bas), écarte les films déjà vus pour une recommandation, injecte les films trouvés et l'historique dans le prompt, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Replis : Claude Haiku 4.5, GPT-4o-mini, puis une réponse sans LLM si aucune clé n'est configurée. Les anecdotes des fiches film (`/api/movies/enrich`) passent par le même client Vertex et sont mises en cache en base. |
 | 👀 Mode visiteur | Un bouton sur la page de connexion ouvre un compte de démonstration en lecture seule (voir plus bas). |
@@ -56,6 +58,15 @@ Le modèle ne connaît du catalogue que les cinq films qu'on lui donne : la rech
 | Intrigue décrite sans le titre (15) | 0,33 | 0,87 | 1,00 | 1,00 |
 
 Limites : les questions et leurs annotations ont été écrites par un agent IA, pas par des utilisateurs, et l'écart entre lexical et fusion (4 questions sur 50) n'est pas statistiquement significatif. Méthode, détail par question et commandes : [docs/evaluation-recherche.md](docs/evaluation-recherche.md).
+
+## Les textes générés par IA sont-ils exacts ?
+
+Les fiches enseignent le cinéma avec des textes écrits par un modèle : leur exactitude a donc été mesurée. Sur 39 films tirés au sort, 196 affirmations ont pu être confrontées à Wikipédia :
+
+- **2,6 % d'erreurs confirmées** (5 sur 196, intervalle à 95 % : 0,5 % à 4,8 %), et 5,1 % en comptant les formulations discutables ;
+- 30 autres affirmations restent introuvables, surtout des anecdotes de tournage, qui concentrent aussi 3 des 5 erreurs.
+
+Limites : le premier verdict vient de Gemini et la relecture d'un autre agent IA, sans relecture humaine ; seules les fiches film sont couvertes. Les corrections sont prêtes dans `supabase/corrections-textes-ia.sql` mais pas encore appliquées. Méthode et détail : [docs/evaluation-textes-ia.md](docs/evaluation-textes-ia.md).
 
 ## Le moteur de cartes
 
@@ -104,7 +115,7 @@ src/
 │   ├── demo.ts         # compte visiteur
 │   └── rate-limit.ts   # limite par IP du chat
 └── proxy.ts        # session Supabase et routes protégées
-supabase/           # schema.sql, migration-education.sql, migration-visitor.sql
+supabase/           # schema.sql, migration-education.sql, migration-visitor.sql, corrections-textes-ia.sql
 scripts/            # remplissage de la base (TMDB, Gemini, compte visiteur), eval/
 ```
 
