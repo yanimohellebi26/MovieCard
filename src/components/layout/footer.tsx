@@ -1,77 +1,39 @@
-"use client"
-
+import { LEARN_LINKS, COLLECTION_LINKS, type SectionLink } from "./sections"
 import Link from "next/link"
-import { useEffect, useState } from "react"
 
-const FALLBACK_TITLES = [
-  "Seven Samurai", "Parasite", "Spirited Away", "Cinema Paradiso",
-  "In the Mood for Love", "Stalker", "Rashomon", "Akira",
-  "The 400 Blows", "Metropolis", "Pan's Labyrinth", "Bicycle Thieves",
-]
+function FooterList({ title, links }: { readonly title: string; readonly links: readonly SectionLink[] }) {
+  return (
+    <div>
+      <h2 className="text-sm font-semibold">{title}</h2>
+      <ul className="mt-2 flex flex-wrap gap-x-5 text-sm text-muted">
+        {links.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href} className="inline-block py-1.5 hover:text-foreground hover:underline underline-offset-4">
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export function Footer() {
-  const [titles, setTitles] = useState<readonly string[]>(FALLBACK_TITLES)
-
-  useEffect(() => {
-    fetch("/api/movies/posters")
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.posters?.length > 0) {
-          const movieTitles = data.posters.map(
-            (p: { title: string; year: number }) => `${p.title} (${p.year})`
-          )
-          setTitles(movieTitles)
-        }
-      })
-      .catch(() => {})
-  }, [])
-
   return (
-    <footer className="border-t border-[var(--card-border)] mt-auto">
-      {/* Now Playing ticker */}
-      <div className="overflow-hidden border-b border-[var(--card-border)]/50 py-2 h-8 flex items-center">
-        <div className="footer-ticker">
-          {[...titles, ...titles].map((title, i) => (
-            <span key={`${title}-${i}`} className="inline-flex items-center gap-2 text-xs text-[var(--muted)]/60 shrink-0">
-              <span className="w-1 h-1 rounded-full bg-[var(--accent)]/40 shrink-0" />
-              <span className="italic whitespace-nowrap">{title}</span>
-            </span>
-          ))}
+    <footer className="border-t border-rule bg-card-bg">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.4fr_1fr]">
+        <div>
+          <p className="poster-type text-2xl">MovieCard</p>
+          <p className="mt-2 text-sm text-muted">341 films du cinéma mondial, de 1920 à aujourd&apos;hui</p>
         </div>
-      </div>
-
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          {/* Brand */}
-          <div className="flex flex-col gap-1">
-            <span className="text-sm font-bold tracking-tight text-[var(--foreground)]">
-              Movie<span className="text-[var(--accent)]">Card</span>
-            </span>
-            <p className="text-xs text-[var(--muted)]">
-              341 films du cinéma mondial, de 1920 à aujourd&apos;hui
-            </p>
-          </div>
-
-          {/* Nav links */}
-          <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
-            <Link href="/" className="hover:text-[var(--foreground)] transition-colors">
-              Accueil
-            </Link>
-            <span className="text-[var(--card-border)]">·</span>
-            <Link href="/collection" className="hover:text-[var(--foreground)] transition-colors">
-              Collection
-            </Link>
-            <span className="text-[var(--card-border)]">·</span>
-            <Link href="/progress" className="hover:text-[var(--foreground)] transition-colors">
-              Progression
-            </Link>
-          </div>
-
-          {/* Copyright */}
-          <p className="text-xs text-[var(--muted)]/50">
-            &copy; {new Date().getFullYear()} MovieCard
-          </p>
-        </div>
+        <FooterList title="Apprendre" links={LEARN_LINKS} />
+        <FooterList title="Ma collection" links={COLLECTION_LINKS} />
+        <p className="text-xs leading-relaxed text-muted md:col-span-3">
+          Affiches et photos : TMDB. Ce site utilise l&apos;API de TMDB sans être approuvé ni certifié par TMDB.{" "}
+          <a className="text-link" href="https://github.com/yanimohellebi26/MovieCard">
+            Code source
+          </a>
+        </p>
       </div>
     </footer>
   )

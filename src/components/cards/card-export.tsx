@@ -2,68 +2,63 @@
 
 import { useRef, useState } from "react"
 import { toPng } from "html-to-image"
-import type { Movie, Card } from "@/types"
-import type { CardPalette } from "@/lib/card-engine/palettes"
-import { CardRenderer } from "./card-renderer"
 import { Button } from "@/components/ui/button"
+import type { CatalogueFilm } from "@/lib/catalogue"
+import type { Card } from "@/types"
+import { LobbyCard } from "./lobby-card"
 
 interface CardExportProps {
   readonly card: Card
-  readonly movie: Movie
-  readonly palette: CardPalette
+  readonly film: CatalogueFilm
+  readonly total: number
 }
 
-export function CardExport({ card, movie, palette }: CardExportProps) {
-  const exportRef = useRef<HTMLDivElement>(null)
-  const [exporting, setExporting] = useState(false)
+/** Saves the card as a 2100 × 1650 image, the 14 × 11 format of a lobby card. */
+export function CardExport({ card, film, total }: CardExportProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [state, setState] = useState<"idle" | "working" | "failed">("idle")
 
   async function handleExport() {
-    if (!exportRef.current) return
-    setExporting(true)
-
+    if (!ref.current) return
+    setState("working")
     try {
-      const dataUrl = await toPng(exportRef.current, {
-        width: 700,
-        height: 980,
-        pixelRatio: 2,
-      })
-
+      // TMDB only allows other origins on requests that carry one. The copy cached by the <img>
+      // of the page was fetched without, so the pictures are asked for again.
+      const dataUrl = await toPng(ref.current, { width: 1050, height: 825, pixelRatio: 2, cacheBust: true })
       const link = document.createElement("a")
-      link.download = `moviecard-${movie.title.replace(/\s+/g, "-").toLowerCase()}-${card.serial_number}.png`
+      const name = film.title.normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase()
+      link.download = `moviecard-${film.number}-${name}.png`
       link.href = dataUrl
       link.click()
+      setState("idle")
     } catch {
-      // Export failed silently
-    } finally {
-      setExporting(false)
+      setState("failed")
     }
   }
 
   return (
-    <div>
-      {/* Hidden render target for export */}
-      <div className="fixed -left-[9999px] -top-[9999px]">
-        <div ref={exportRef}>
-          <CardRenderer
-            movie={movie}
+    <>
+      <div className="fixed left-[-9999px] top-0" aria-hidden="true">
+        <div ref={ref} style={{ width: 1050, height: 825 }}>
+          <LobbyCard
+            film={film}
+            seed={card.seed}
             rarity={card.rarity}
-            palette={palette}
-            serialNumber={card.serial_number}
-            userRating={0}
-            traits={card.traits}
-            mode="export"
+            number={film.number}
+            total={total}
+            serial={card.serial_number}
+            large
           />
         </div>
       </div>
-
-      <Button
-        variant="secondary"
-        onClick={handleExport}
-        loading={exporting}
-        size="sm"
-      >
-        Télécharger PNG
+      <Button onClick={handleExport} loading={state === "working"}>
+        {state === "working" ? "Préparation…" : "Télécharger l'image"}
       </Button>
-    </div>
+      {state === "failed" && (
+        <p role="alert" className="w-full text-sm text-error">
+          L&apos;image n&apos;a pas pu être préparée. Vérifiez la connexion et réessayez.
+        </p>
+      )}
+    </>
   )
 }

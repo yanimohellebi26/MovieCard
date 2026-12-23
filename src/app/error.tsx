@@ -2,42 +2,28 @@
 
 import { useEffect } from "react"
 import Link from "next/link"
+import { Page, PageTitle } from "@/components/layout/page"
+import { Button, buttonClass } from "@/components/ui/button"
 
 interface ErrorProps {
   readonly error: Error & { digest?: string }
   readonly reset: () => void
 }
 
-export default function GlobalError({ error, reset }: ErrorProps) {
+export default function PageError({ error, reset }: ErrorProps) {
   useEffect(() => {
     console.error("App error:", error)
   }, [error])
 
   return (
-    <div className="min-h-[50vh] flex flex-col items-center justify-center gap-6 px-4">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
-          Une erreur est survenue
-        </h2>
-        <p className="text-[var(--muted)] max-w-md">
-          La page n&apos;a pas pu s&apos;afficher. Réessayez, ou revenez à l&apos;accueil.
-        </p>
+    <Page>
+      <PageTitle title="La séance s'est interrompue">
+        <p>La page n&apos;a pas pu s&apos;afficher. Réessayez, ou revenez à l&apos;accueil.</p>
+      </PageTitle>
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={reset}>Réessayer</Button>
+        <Link href="/" className={buttonClass("secondary")}>Retour à l&apos;accueil</Link>
       </div>
-      <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={reset}
-          className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-black font-semibold hover:opacity-90 transition-opacity"
-        >
-          Réessayer
-        </button>
-        <Link
-          href="/"
-          className="px-5 py-2.5 rounded-xl border border-[var(--card-border)] text-[var(--foreground)] hover:bg-[var(--card-bg)] transition-colors"
-        >
-          Accueil
-        </Link>
-      </div>
-    </div>
+    </Page>
   )
 }

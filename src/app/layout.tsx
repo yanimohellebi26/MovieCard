@@ -1,28 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { League_Gothic, Libre_Franklin } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
 import { Navbar } from "@/components/layout/navbar";
 import { VisitorBanner } from "@/components/layout/visitor-banner";
 import { Footer } from "@/components/layout/footer";
-import { PageTransition } from "@/components/layout/page-transition";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+const leagueGothic = League_Gothic({ variable: "--font-league", subsets: ["latin", "latin-ext"] });
+const libreFranklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: "MovieCard, le film de ce soir et sa carte",
@@ -41,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d4a853",
+  themeColor: "#4b1622",
 };
 
 export default function RootLayout({
@@ -50,15 +35,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased film-grain min-h-screen flex flex-col`}
-      >
+    <html lang="fr" className={`${leagueGothic.variable} ${libreFranklin.variable}`}>
+      <body className="antialiased min-h-dvh flex flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0">
+        <a
+          href="#contenu"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+        >
+          Aller au contenu
+        </a>
         <Providers>
           <Navbar />
           <VisitorBanner />
-          <main className="flex-1">
-            <PageTransition>{children}</PageTransition>
+          <main id="contenu" className="flex-1">
+            {children}
           </main>
           <Footer />
         </Providers>

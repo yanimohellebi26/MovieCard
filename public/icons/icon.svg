@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0a0a0f"/>
-  <rect x="96" y="96" width="320" height="320" rx="32" fill="none" stroke="#d4a853" stroke-width="16"/>
-  <rect x="136" y="136" width="240" height="180" rx="16" fill="#1a1a2e"/>
-  <polygon points="236,196 236,276 296,236" fill="#d4a853"/>
-  <rect x="136" y="336" width="240" height="16" rx="8" fill="#d4a853" opacity="0.6"/>
-  <rect x="176" y="364" width="160" height="12" rx="6" fill="#d4a853" opacity="0.3"/>
+  <rect width="512" height="512" fill="#4b1622"/>
+  <rect x="86" y="122" width="340" height="268" fill="#f7f6f3"/>
+  <rect x="104" y="140" width="304" height="186" fill="#1a1416"/>
+  <rect x="104" y="140" width="124" height="186" fill="#a98b4f"/>
+  <rect x="104" y="346" width="180" height="22" fill="#1a1416"/>
+  <rect x="348" y="346" width="60" height="22" fill="#1a1416"/>
 </svg>

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client"
+import { Page, PageTitle } from "@/components/layout/page"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
@@ -67,20 +68,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-10rem)] flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-[var(--foreground)]">Créer un compte</h1>
-          <p className="mt-2 text-[var(--muted)]">
-            Commencez votre collection de cartes
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <Page className="max-w-lg">
+        <PageTitle title="Créer un compte">
+          <p>Pour garder vos cartes et votre progression d&apos;un appareil à l&apos;autre.</p>
+        </PageTitle>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <Input
             label="Nom affiché"
             type="text"
-            placeholder="Votre nom ou pseudo"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             required
@@ -90,7 +85,6 @@ export default function RegisterPage() {
           <Input
             label="Adresse e-mail"
             type="email"
-            placeholder="vous@exemple.fr"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -100,7 +94,6 @@ export default function RegisterPage() {
           <Input
             label="Mot de passe"
             type="password"
-            placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -110,7 +103,6 @@ export default function RegisterPage() {
           <Input
             label="Confirmer le mot de passe"
             type="password"
-            placeholder="••••••••"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
@@ -118,23 +110,20 @@ export default function RegisterPage() {
           />
 
           {error && (
-            <p className="text-sm text-red-400 bg-red-950/30 px-3 py-2 rounded-lg">
-              {error}
-            </p>
+            <p role="alert" className="text-sm text-error">{error}</p>
           )}
 
           <Button type="submit" loading={loading} className="mt-2">
-            Créer mon compte
+            {loading ? "Création…" : "Créer mon compte"}
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-[var(--muted)]">
+        <p className="mt-6 text-[0.9375rem] text-muted">
           Déjà un compte ?{" "}
-          <Link href="/login" className="text-[var(--accent)] hover:underline">
+          <Link href="/login" className="text-link">
             Se connecter
           </Link>
         </p>
-      </div>
-    </div>
+    </Page>
   )
 }

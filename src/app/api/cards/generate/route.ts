@@ -51,16 +51,8 @@ export async function POST(request: NextRequest) {
     seed: generated.seed,
     serial_number: serialNumber,
     rarity: generated.rarity,
-    traits: {
-      ...generated.traits,
-      palette: [
-        generated.palette.primary,
-        generated.palette.secondary,
-        generated.palette.tertiary,
-        generated.palette.accent,
-      ],
-    },
+    traits: { ...generated.traits },
   })
 
-  return NextResponse.json({ card, palette: generated.palette })
+  return NextResponse.json({ card, created: true })
 }

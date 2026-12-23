@@ -1,129 +1,103 @@
+import type { Metadata } from "next"
+import Link from "next/link"
 import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
-import { getUserMovies } from "@/lib/supabase/queries/user-movies"
+import { Notice, Page, PageTitle } from "@/components/layout/page"
+import { SectionNav } from "@/components/layout/section-nav"
+import { FilmPrint } from "@/components/movie/film-print"
+import { buttonClass } from "@/components/ui/button"
 import { getMoviesByIds } from "@/lib/supabase/queries/movies"
-import { countCardsByRarity } from "@/lib/supabase/queries/cards"
-import { calculateCinephileScore } from "@/lib/score/calculator"
-import { RecapClient } from "./recap-client"
+import { getUserMovies } from "@/lib/supabase/queries/user-movies"
+import { createClient } from "@/lib/supabase/server"
 
-export const metadata = {
-  title: "Mon année cinéma — MovieCard",
-  description: "Vos films de l'année en chiffres.",
+export const metadata: Metadata = {
+  title: "Mon année, MovieCard",
+  description: "Vos films de l'année, mois par mois.",
 }
+
+const MONTHS = [
+  "janvier", "février", "mars", "avril", "mai", "juin",
+  "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+]
+
+/** The usual French abbreviations: a plain cut would give "avri" and "déce". */
+const SHORT_MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 export default async function RecapPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-
   if (!user) redirect("/login?redirect=/recap")
 
-  const currentYear = new Date().getFullYear()
+  const year = new Date().getFullYear()
+  const seen = (await getUserMovies(supabase, user.id, "watched")).filter(
+    (um) => um.watched_at && new Date(um.watched_at).getFullYear() === year
+  )
 
-  // Fetch all watched movies for this year
-  const watchedAll = await getUserMovies(supabase, user.id, "watched")
-  const watchedThisYear = watchedAll.filter((um) => {
-    if (!um.watched_at) return false
-    return new Date(um.watched_at).getFullYear() === currentYear
-  })
+  if (seen.length === 0) {
+    return (
+      <>
+        <SectionNav of="collection" />
+        <Page>
+          <PageTitle title={`Mon année ${year}`} />
+          <Notice title="Aucun film vu cette année">
+            <p>Le premier film que vous marquerez comme vu ouvrira cette page.</p>
+            <Link href="/" className={buttonClass("primary", "mt-6")}>Voir le film de ce soir</Link>
+          </Notice>
+        </Page>
+      </>
+    )
+  }
 
-  const movieIds = watchedThisYear.map((um) => um.movie_id)
-  const movies = movieIds.length > 0 ? await getMoviesByIds(supabase, movieIds) : []
+  const movies = await getMoviesByIds(supabase, seen.map((um) => um.movie_id))
+  const hours = Math.round(movies.reduce((sum, m) => sum + (m.runtime ?? 0), 0) / 60)
+  const countries = new Set(movies.flatMap((m) => m.country ?? []))
 
-  // Compute stats
-  const countries = new Set<string>()
-  const genres = new Set<string>()
   const directors = new Map<string, number>()
-  const movements = new Set<string>()
-  const decades = new Set<number>()
-  let totalRuntime = 0
-  const ratings = watchedThisYear.filter((um) => um.rating).map((um) => um.rating!)
+  for (const { director } of movies) directors.set(director, (directors.get(director) ?? 0) + 1)
+  const [favourite, favouriteCount] = [...directors].sort((a, b) => b[1] - a[1])[0] ?? ["", 0]
 
-  for (const m of movies) {
-    for (const c of m.country ?? []) countries.add(c)
-    for (const g of m.genre ?? []) genres.add(g)
-    if (m.movement) movements.add(m.movement)
-    if (m.year) decades.add(Math.floor(m.year / 10) * 10)
-    if (m.runtime) totalRuntime += m.runtime
-    if (m.director) {
-      directors.set(m.director, (directors.get(m.director) ?? 0) + 1)
-    }
-  }
+  const best = seen.reduce((a, b) => ((b.rating ?? 0) > (a.rating ?? 0) ? b : a))
+  const bestFilm = best.rating ? movies.find((m) => m.id === best.movie_id) : undefined
 
-  // Find favorite director (most watched)
-  let favoriteDirector = ""
-  let maxCount = 0
-  for (const [dir, count] of directors) {
-    if (count > maxCount) {
-      favoriteDirector = dir
-      maxCount = count
-    }
-  }
-
-  // Highest-rated film
-  let bestFilm = ""
-  let bestRating = 0
-  for (const um of watchedThisYear) {
-    if (um.rating && um.rating > bestRating) {
-      bestRating = um.rating
-      const movie = movies.find((m) => m.id === um.movie_id)
-      if (movie) bestFilm = movie.title
-    }
-  }
-
-  // Card stats
-  const rarityCounts = await countCardsByRarity(supabase, user.id)
-
-  // Cinephile score
-  const score = await calculateCinephileScore(supabase, user.id)
-
-  // Find month with most watched films
-  const monthCounts = new Map<number, number>()
-  for (const um of watchedThisYear) {
-    if (um.watched_at) {
-      const month = new Date(um.watched_at).getMonth()
-      monthCounts.set(month, (monthCounts.get(month) ?? 0) + 1)
-    }
-  }
-  let busiestMonth = 0
-  let busiestCount = 0
-  for (const [month, count] of monthCounts) {
-    if (count > busiestCount) {
-      busiestMonth = month
-      busiestCount = count
-    }
-  }
-
-  const MONTH_NAMES = [
-    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
-    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre",
-  ]
+  const byMonth = MONTHS.map((_, i) => seen.filter((um) => new Date(um.watched_at!).getMonth() === i).length)
+  const most = Math.max(...byMonth)
 
   return (
-    <RecapClient
-      year={currentYear}
-      stats={{
-        filmsWatched: watchedThisYear.length,
-        totalHours: Math.round(totalRuntime / 60),
-        uniqueCountries: countries.size,
-        uniqueGenres: genres.size,
-        uniqueMovements: movements.size,
-        uniqueDecades: decades.size,
-        favoriteDirector,
-        favoriteDirectorCount: maxCount,
-        bestFilm,
-        bestRating,
-        avgRating: ratings.length > 0 ? ratings.reduce((a, b) => a + b, 0) / ratings.length : 0,
-        totalCards: Object.values(rarityCounts).reduce((a, b) => a + b, 0),
-        legendaryCards: rarityCounts.legendary,
-        cinephileScore: score.total,
-        cinephileTitle: score.titleFr,
-        busiestMonth: MONTH_NAMES[busiestMonth],
-        busiestMonthCount: busiestCount,
-        monthCounts: MONTH_NAMES.map((name, i) => ({
-          name,
-          count: monthCounts.get(i) ?? 0,
-        })),
-      }}
-    />
+    <>
+      <SectionNav of="collection" />
+      <Page>
+        <PageTitle title={`Mon année ${year}`}>
+          <p>
+            {seen.length} {seen.length > 1 ? "films" : "film"}, {hours} heures de cinéma, {countries.size} pays.
+            {favouriteCount > 1 && ` Cinéaste le plus vu : ${favourite}, ${favouriteCount} films.`}
+          </p>
+        </PageTitle>
+        <div className="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[1fr_15rem]">
+          <section className="sheet p-6 sm:p-10">
+            <h2 className="poster-type text-3xl">Films vus par mois</h2>
+            <ol className="mt-6 flex h-64 items-end gap-1 sm:gap-3">
+              {MONTHS.map((month, i) => (
+                <li key={month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
+                  <span className="text-sm">{byMonth[i] || ""}</span>
+                  <span className="mt-1 block w-full bg-foreground" style={{ height: `${(byMonth[i] / most) * 76}%` }} />
+                  <span className="w-full border-t border-foreground pt-2 text-center text-sm text-muted">
+                    <span className="sr-only">{month}, {byMonth[i]} films</span>
+                    <span aria-hidden="true" className="sm:hidden">{month.charAt(0).toUpperCase()}</span>
+                    <span aria-hidden="true" className="hidden sm:inline">{SHORT_MONTHS[i]}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+          {bestFilm && (
+            <section>
+              <h2 className="poster-type mb-4 text-3xl">Le mieux noté</h2>
+              <div className="max-w-60">
+                <FilmPrint film={bestFilm} note={`Votre note : ${best.rating} sur 10`} />
+              </div>
+            </section>
+          )}
+        </div>
+      </Page>
+    </>
   )
 }

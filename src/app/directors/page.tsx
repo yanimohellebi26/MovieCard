@@ -1,129 +1,66 @@
-import { createClient } from "@/lib/supabase/server"
-import { getDirectors } from "@/lib/supabase/queries/directors"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, MapPin, Film, Quote } from "lucide-react"
+import { Notice, Page, PageTitle } from "@/components/layout/page"
+import { SectionNav } from "@/components/layout/section-nav"
+import { getCatalogue } from "@/lib/catalogue"
+import { countryLabel, joinLabels } from "@/lib/labels"
+import { getDirectors } from "@/lib/supabase/queries/directors"
+import { createClient } from "@/lib/supabase/server"
 import type { Director } from "@/types"
 
-export const metadata = {
-  title: "Réalisateurs | MovieCard",
+export const metadata: Metadata = {
+  title: "Réalisateurs, MovieCard",
   description: "Les cinéastes du catalogue : style, thèmes et films",
 }
 
+const initial = (name: string) => name.normalize("NFD").charAt(0).toUpperCase()
+
 export default async function DirectorsPage() {
   const supabase = await createClient()
-  let directors: Director[] = []
+  const [directors, films] = await Promise.all([getDirectors(supabase).catch(() => [] as Director[]), getCatalogue()])
 
-  try {
-    directors = await getDirectors(supabase)
-  } catch {
-    // Table may not exist yet if migration hasn't been run
-  }
+  const sorted = directors.toSorted((a, b) => a.name.localeCompare(b.name, "fr"))
+  const letters = [...new Set(sorted.map((d) => initial(d.name)))]
+  const filmCount = (name: string) => films.filter((f) => f.director === name).length
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold text-[var(--foreground)]">
-          Réalisateurs
-        </h1>
-        <p className="text-[var(--muted)] mt-2 max-w-2xl">
-          Les cinéastes du catalogue : leur style, leurs thèmes et les films à voir.
-        </p>
-      </div>
-
-      {directors.length === 0 ? (
-        <EmptyState />
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {directors.map((director, i) => (
-            <DirectorCard key={director.id} director={director} />
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function DirectorCard({ director }: { readonly director: Director }) {
-  const lifeSpan = director.birth_year
-    ? `${director.birth_year}${director.death_year ? ` - ${director.death_year}` : ""}`
-    : null
-
-  return (
-    <Link
-      href={`/directors/${director.slug}`}
-      className="group block rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-5 hover:border-[var(--accent)]/30 transition-all duration-300 hover:shadow-lg hover:shadow-[var(--accent)]/5"
-    >
-      <div className="flex items-start gap-4">
-        {/* Avatar */}
-        <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] font-bold text-lg">
-          {director.name.split(" ").pop()?.[0] ?? "?"}
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <h2 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
-            {director.name}
-          </h2>
-
-          <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-[var(--muted)]">
-            {lifeSpan && <span>{lifeSpan}</span>}
-            {director.nationality.length > 0 && (
-              <span className="flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
-                {director.nationality.join(", ")}
-              </span>
-            )}
+    <>
+      <SectionNav of="learn" />
+      <Page>
+        <PageTitle title="Réalisateurs">
+          {directors.length > 0 && (
+            <p>Les {directors.length} cinéastes du catalogue, dans l&apos;ordre des prénoms, avec leur nombre de films.</p>
+          )}
+        </PageTitle>
+        {directors.length === 0 ? (
+          <Notice title="Réalisateurs indisponibles">
+            <p>La base ne répond pas pour l&apos;instant. Rechargez la page dans quelques minutes.</p>
+          </Notice>
+        ) : (
+          <div className="gap-x-12 sm:columns-2 lg:columns-3">
+            {letters.map((letter) => (
+              <section key={letter} className="mb-8">
+                <h2 className="poster-type mb-1 break-after-avoid text-4xl text-muted">{letter}</h2>
+                <ul>
+                  {sorted
+                    .filter((d) => initial(d.name) === letter)
+                    .map((d) => (
+                      <li key={d.id} className="break-inside-avoid border-t border-rule">
+                        <Link href={`/directors/${d.slug}`} className="group flex justify-between gap-4 py-2.5">
+                          <span>
+                            <span data-titre className="block font-semibold group-hover:underline underline-offset-4">{d.name}</span>
+                            <span className="block text-sm text-muted">{joinLabels(d.nationality, countryLabel)}</span>
+                          </span>
+                          {filmCount(d.name) > 0 && <span className="poster-type text-xl text-muted">{filmCount(d.name)}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            ))}
           </div>
-        </div>
-      </div>
-
-      {director.visual_style && (
-        <p className="text-sm text-[var(--muted)] mt-3 line-clamp-2 leading-relaxed">
-          {director.visual_style}
-        </p>
-      )}
-
-      {director.quote && (
-        <div className="mt-3 flex items-start gap-2">
-          <Quote className="w-3 h-3 text-[var(--accent)] mt-0.5 flex-shrink-0" />
-          <p className="text-xs text-[var(--muted)] italic line-clamp-2">
-            {director.quote}
-          </p>
-        </div>
-      )}
-
-      {director.recurring_themes.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-3">
-          {director.recurring_themes.slice(0, 3).map((theme) => (
-            <span
-              key={theme}
-              className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted)]"
-            >
-              {theme}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="flex items-center gap-1 mt-4 text-xs text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity">
-        Voir
-        <ArrowRight className="w-3 h-3" />
-      </div>
-    </Link>
-  )
-}
-
-function EmptyState() {
-  return (
-    <div className="text-center py-20">
-      <div className="w-16 h-16 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center mx-auto mb-4">
-        <Film className="w-8 h-8 text-[var(--accent)]" />
-      </div>
-      <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">
-        Réalisateurs indisponibles
-      </h2>
-      <p className="text-[var(--muted)] max-w-md mx-auto">
-        La base ne répond pas pour l&apos;instant. Réessayez dans une minute.
-      </p>
-    </div>
+        )}
+      </Page>
+    </>
   )
 }

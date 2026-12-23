@@ -148,39 +148,3 @@ export async function searchMovies(
   if (error) throw error
   return (data ?? []) as Movie[]
 }
-
-export async function getAllGenres(
-  supabase: SupabaseClient
-): Promise<string[]> {
-  const { data, error } = await supabase
-    .from("movies")
-    .select("genre")
-
-  if (error) throw error
-
-  const genreSet = new Set<string>()
-  for (const row of data ?? []) {
-    for (const g of row.genre ?? []) {
-      genreSet.add(g)
-    }
-  }
-  return [...genreSet].sort()
-}
-
-export async function getAllCountries(
-  supabase: SupabaseClient
-): Promise<string[]> {
-  const { data, error } = await supabase
-    .from("movies")
-    .select("country")
-
-  if (error) throw error
-
-  const countrySet = new Set<string>()
-  for (const row of data ?? []) {
-    for (const c of row.country ?? []) {
-      countrySet.add(c)
-    }
-  }
-  return [...countrySet].sort()
-}

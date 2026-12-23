@@ -1,90 +1,57 @@
-import type { Achievement } from "@/types"
 import { BADGES, type BadgeDefinition } from "@/lib/achievements/definitions"
+import type { Achievement } from "@/types"
 
-interface BadgeGalleryProps {
-  readonly achievements: readonly Achievement[]
-}
-
-const CATEGORY_LABELS: Record<BadgeDefinition["category"], string> = {
-  milestone: "Jalons",
-  exploration: "Exploration",
-  movement: "Mouvements",
-  director: "Réalisateurs",
-  era: "Époques",
-  engagement: "Engagement",
-  collection: "Collection",
-  challenge: "Défis",
-}
-
-const CATEGORY_ORDER: readonly BadgeDefinition["category"][] = [
-  "milestone", "exploration", "movement", "director", "era", "engagement", "collection", "challenge",
+const CATEGORIES: readonly { readonly key: BadgeDefinition["category"]; readonly label: string }[] = [
+  { key: "milestone", label: "Films vus" },
+  { key: "exploration", label: "Exploration" },
+  { key: "movement", label: "Mouvements" },
+  { key: "director", label: "Réalisateurs" },
+  { key: "era", label: "Époques" },
+  { key: "engagement", label: "Régularité" },
+  { key: "collection", label: "Collection" },
+  { key: "challenge", label: "Défis" },
 ]
 
-export function BadgeGallery({ achievements }: BadgeGalleryProps) {
-  const unlockedKeys = new Set(achievements.map((a) => a.badge_key))
-
-  // Group badges by category
-  const grouped = new Map<BadgeDefinition["category"], BadgeDefinition[]>()
-  for (const badge of BADGES) {
-    const list = grouped.get(badge.category) ?? []
-    list.push(badge)
-    grouped.set(badge.category, list)
-  }
+/** Badges won, in full; the others are folded away. */
+export function BadgeGallery({ achievements }: { readonly achievements: readonly Achievement[] }) {
+  const won = new Set(achievements.map((a) => a.badge_key))
+  const wonBadges = BADGES.filter((b) => won.has(b.key))
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-semibold text-[var(--foreground)]">
-          Mes badges
-        </h2>
-        <span className="text-sm text-[var(--muted)]">
-          {achievements.length}/{BADGES.length}
-        </span>
-      </div>
-
-      <div className="space-y-6">
-        {CATEGORY_ORDER.map((category) => {
-          const badges = grouped.get(category)
-          if (!badges || badges.length === 0) return null
-
-          const unlockedInCategory = badges.filter((b) => unlockedKeys.has(b.key)).length
-
-          return (
-            <div key={category}>
-              <div className="flex items-center gap-2 mb-2">
-                <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                  {CATEGORY_LABELS[category]}
-                </h3>
-                <span className="text-xs text-[var(--muted)]">
-                  {unlockedInCategory}/{badges.length}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                {badges.map((badge) => {
-                  const unlocked = unlockedKeys.has(badge.key)
-                  return (
-                    <div
-                      key={badge.key}
-                      className={`flex flex-col items-center gap-1 p-3 rounded-xl border transition-colors ${
-                        unlocked
-                          ? "bg-[var(--card-bg)] border-[var(--accent)]/30"
-                          : "bg-[var(--card-bg)]/50 border-[var(--card-border)] opacity-40"
-                      }`}
-                      title={`${badge.name}: ${badge.description}`}
-                    >
-                      <badge.icon className="w-6 h-6 text-[var(--accent)]" />
-                      <span className="text-[10px] text-center text-[var(--muted)] leading-tight">
-                        {badge.name}
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
+    <section>
+      <h2 className="poster-type text-3xl">
+        Badges <span className="text-muted">{wonBadges.length} / {BADGES.length}</span>
+      </h2>
+      {wonBadges.length > 0 ? (
+        <dl className="mt-4 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {wonBadges.map((b) => (
+            <div key={b.key} className="border-t border-rule py-3">
+              <dt className="font-semibold">{b.name}</dt>
+              <dd className="text-sm text-muted">{b.description}</dd>
             </div>
-          )
-        })}
-      </div>
-    </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-3 text-muted">Le premier arrive avec votre premier avis.</p>
+      )}
+
+      <details className="mt-4 border-t border-rule">
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Ceux qu&apos;il reste à gagner</summary>
+        <div className="gap-x-10 pb-2 pt-3 sm:columns-2 lg:columns-3">
+          {CATEGORIES.map(({ key, label }) => {
+            const left = BADGES.filter((b) => b.category === key && !won.has(b.key))
+            if (left.length === 0) return null
+            return (
+              <div key={key} className="mb-6 break-inside-avoid">
+                <h3 className="mb-1.5 font-semibold">{label}</h3>
+                <ul className="space-y-1 text-sm text-muted">
+                  {left.map((b) => <li key={b.key}>{b.name} : {b.description.charAt(0).toLowerCase() + b.description.slice(1)}</li>)}
+                </ul>
+              </div>
+            )
+          })}
+        </div>
+      </details>
+    </section>
   )
 }
