@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
 
   if (!movie) {
     return NextResponse.json(
-      { error: "No film found matching these criteria" },
+      { error: "Aucun film ne correspond à ces filtres. Retirez-en un." },
       { status: 404 }
     )
   }

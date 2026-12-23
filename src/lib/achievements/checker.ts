@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Achievement } from "@/types"
+import { movementSlug } from "@/lib/movements"
 import { BADGES, type UserStats } from "./definitions"
 import { getAchievements, unlockAchievement } from "@/lib/supabase/queries/achievements"
 import { countCardsByRarity } from "@/lib/supabase/queries/cards"
@@ -48,8 +49,9 @@ export async function computeUserStats(
     if (m.director) {
       directorCounts.set(m.director, (directorCounts.get(m.director) ?? 0) + 1)
     }
-    if (m.movement) {
-      movementCounts.set(m.movement, (movementCounts.get(m.movement) ?? 0) + 1)
+    const movement = movementSlug(m.movement)
+    if (movement) {
+      movementCounts.set(movement, (movementCounts.get(movement) ?? 0) + 1)
     }
     if (m.year) {
       const decade = Math.floor(m.year / 10) * 10

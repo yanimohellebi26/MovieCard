@@ -9,11 +9,11 @@ const CATEGORY_LABELS: Record<BadgeDefinition["category"], string> = {
   milestone: "Jalons",
   exploration: "Exploration",
   movement: "Mouvements",
-  director: "Realisateurs",
-  era: "Epoques",
+  director: "Réalisateurs",
+  era: "Époques",
   engagement: "Engagement",
   collection: "Collection",
-  challenge: "Defis",
+  challenge: "Défis",
 }
 
 const CATEGORY_ORDER: readonly BadgeDefinition["category"][] = [

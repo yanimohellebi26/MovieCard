@@ -2,17 +2,19 @@ import Link from "next/link"
 import { Clapperboard, Star, Eye, Lightbulb, BookOpen, ArrowRight, Link2, User } from "lucide-react"
 import type { Movie, UserMovie, PreWatchContext, FilmConnection } from "@/types"
 import { formatRuntime } from "@/lib/utils/format"
+import { countryLabel, genreLabel, joinLabels } from "@/lib/labels"
+import { movementLabel, movementSlug } from "@/lib/movements"
 import { Accordion } from "@/components/ui/accordion"
 import { AiNotice } from "@/components/ui/ai-notice"
 
 const CONNECTION_LABELS: Record<string, string> = {
-  inspired_by: "Inspire par",
+  inspired_by: "Inspiré par",
   remake_of: "Remake de",
-  same_movement: "Meme mouvement",
+  same_movement: "Même mouvement",
   spiritual_sequel: "Suite spirituelle de",
-  response_to: "Reponse a",
-  technique_pioneer: "Technique pionniere",
-  thematic_link: "Lien thematique avec",
+  response_to: "Réponse à",
+  technique_pioneer: "Technique pionnière",
+  thematic_link: "Lien thématique avec",
 }
 
 interface MovieDetailsProps {
@@ -26,6 +28,7 @@ interface MovieDetailsProps {
 
 export function MovieDetails({ movie, userMovie, preWatchContext, connections, directorSlug, journeyInfo }: MovieDetailsProps) {
   const hasWatched = userMovie?.status === "watched"
+  const movementHref = movementSlug(movie.movement)
 
   return (
     <div className="space-y-8">
@@ -61,7 +64,7 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
           <div className="flex flex-wrap gap-2 text-sm text-[var(--muted)]">
             <span>{movie.year}</span>
             <span className="text-[var(--card-border)]">·</span>
-            <span>{movie.country.join(", ")}</span>
+            <span>{joinLabels(movie.country, countryLabel)}</span>
             {movie.runtime && (
               <>
                 <span className="text-[var(--card-border)]">·</span>
@@ -76,13 +79,13 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
                 key={g}
                 className="px-2 py-1 text-xs rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20"
               >
-                {g}
+                {genreLabel(g)}
               </span>
             ))}
           </div>
 
           <p className="text-sm text-[var(--muted)]">
-            Realise par{" "}
+            Réalisé par{" "}
             {directorSlug ? (
               <Link href={`/directors/${directorSlug}`} className="text-[var(--accent)] font-medium hover:underline">
                 {movie.director}
@@ -94,7 +97,7 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
 
           {movie.main_cast && movie.main_cast.length > 0 && (
             <p className="text-sm text-[var(--muted)]">
-              Starring{" "}
+              Avec{" "}
               <span className="text-[var(--foreground)]">
                 {movie.main_cast.slice(0, 4).join(", ")}
               </span>
@@ -105,19 +108,19 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
             <div className="flex items-center gap-1">
               <Star className="w-6 h-6 text-yellow-400 fill-yellow-400" />
               <span className="text-lg font-semibold text-[var(--foreground)]">
-                {movie.imdb_rating}
+                {String(movie.imdb_rating).replace(".", ",")}
               </span>
               <span className="text-sm text-[var(--muted)]">/10 IMDb</span>
             </div>
           )}
 
-          {movie.movement && (
+          {movie.movement && movementHref && (
             <Link
-              href={`/movements/${movie.movement}`}
+              href={`/movements/${movementHref}`}
               className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 hover:bg-[var(--accent)]/20 transition-colors"
             >
               <BookOpen className="w-3 h-3" />
-              {movie.movement.replace(/-/g, " ")}
+              {movementLabel(movie.movement)}
             </Link>
           )}
 
@@ -125,7 +128,7 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
             <div className="flex items-center gap-1 mt-2">
               <Star className="w-4 h-4 text-[var(--accent)] fill-[var(--accent)]" />
               <span className="text-sm font-medium text-[var(--foreground)]">
-                Your rating: {userMovie.rating}/10
+                Votre note : {userMovie.rating}/10
               </span>
             </div>
           )}
@@ -138,7 +141,8 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
           <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3">
             Synopsis
           </h2>
-          <p className="text-[var(--muted)] leading-relaxed">{movie.synopsis}</p>
+          <p lang="en" className="text-[var(--muted)] leading-relaxed">{movie.synopsis}</p>
+          <p className="mt-2 text-xs text-[var(--muted)]">Résumé de TMDB, en anglais.</p>
         </section>
       )}
 
@@ -148,7 +152,7 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
       {movie.cultural_note && (
         <section>
           <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3">
-            Why this film matters
+            Pourquoi ce film compte
           </h2>
           <p className="text-[var(--muted)] leading-relaxed whitespace-pre-line">
             {movie.cultural_note}
@@ -195,7 +199,7 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
             <div className="mb-4">
               <h3 className="text-sm font-bold text-[var(--foreground)] mb-2 flex items-center gap-1">
                 <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
-                A observer
+                À observer
               </h3>
               <ul className="space-y-1.5">
                 {preWatchContext.what_to_look_for.map((item, i) => (
@@ -256,7 +260,7 @@ export function MovieDetails({ movie, userMovie, preWatchContext, connections, d
         <section>
           <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3 flex items-center gap-2">
             <Link2 className="w-5 h-5 text-[var(--accent)]" />
-            Films lies
+            Films liés
           </h2>
           <div className="space-y-2">
             {connections.map(({ connection, linkedMovie }) => (

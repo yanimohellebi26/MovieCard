@@ -23,8 +23,8 @@ const CHALLENGES: readonly ChallengeData[] = [
   // Current week
   {
     title: "Cold War Cinema",
-    title_fr: "Cinema de la Guerre Froide",
-    description: "Explorez les tensions du XXe siecle a travers le prisme du cinema.",
+    title_fr: "Cinéma de la Guerre Froide",
+    description: "Explorez les tensions du XXe siècle à travers le prisme du cinéma.",
     movieTitles: ["The Lives of Others", "Dr. Strangelove", "Cold War"],
     badge_key: "challenge_cold_war",
     weekOffset: 0,
@@ -32,8 +32,8 @@ const CHALLENGES: readonly ChallengeData[] = [
   // Next week
   {
     title: "Women Directors",
-    title_fr: "Realisatrices",
-    description: "Celebrez le cinema au feminin avec ces chefs-d'oeuvre signes par des realisatrices.",
+    title_fr: "Réalisatrices",
+    description: "Célébrez le cinéma au féminin avec ces chefs-d'œuvre signés par des réalisatrices.",
     movieTitles: ["Portrait of a Lady on Fire", "The Piano", "Lost in Translation"],
     badge_key: "challenge_women_directors",
     weekOffset: 1,
@@ -42,7 +42,7 @@ const CHALLENGES: readonly ChallengeData[] = [
   {
     title: "Asian Horror",
     title_fr: "Horreur asiatique",
-    description: "Plongez dans l'univers terrifiant du cinema d'horreur asiatique.",
+    description: "Plongez dans l'univers terrifiant du cinéma d'horreur asiatique.",
     movieTitles: ["Audition", "Oldboy", "The Handmaiden"],
     badge_key: "challenge_asian_horror",
     weekOffset: 2,
@@ -51,7 +51,7 @@ const CHALLENGES: readonly ChallengeData[] = [
   {
     title: "Debut Films",
     title_fr: "Premiers films",
-    description: "Des debuts fulgurants qui ont change l'histoire du cinema.",
+    description: "Des débuts fulgurants qui ont changé l'histoire du cinéma.",
     movieTitles: ["Breathless", "Reservoir Dogs", "Citizen Kane", "The 400 Blows"],
     badge_key: "challenge_debut_films",
     weekOffset: -1,
@@ -59,23 +59,23 @@ const CHALLENGES: readonly ChallengeData[] = [
   {
     title: "City Symphonies",
     title_fr: "Symphonies urbaines",
-    description: "Quand la ville devient un personnage a part entiere.",
+    description: "Quand la ville devient un personnage à part entière.",
     movieTitles: ["Metropolis", "Taxi Driver", "Tokyo Story", "In the Mood for Love"],
     badge_key: "challenge_city_symphonies",
     weekOffset: -2,
   },
   {
     title: "Mind-Bending Cinema",
-    title_fr: "Cinema vertigineux",
-    description: "Des films qui repoussent les limites de la perception et de la realite.",
+    title_fr: "Cinéma vertigineux",
+    description: "Des films qui repoussent les limites de la perception et de la réalité.",
     movieTitles: ["Mulholland Drive", "Inception", "Stalker"],
     badge_key: "challenge_mind_bending",
     weekOffset: -3,
   },
   {
     title: "War on Screen",
-    title_fr: "La guerre a l'ecran",
-    description: "Les conflits du XXe siecle vus par les plus grands cineastes.",
+    title_fr: "La guerre à l'écran",
+    description: "Les conflits du XXe siècle vus par les plus grands cinéastes.",
     movieTitles: ["Apocalypse Now", "Come and See", "The Thin Red Line"],
     badge_key: null,
     weekOffset: -4,
@@ -83,7 +83,7 @@ const CHALLENGES: readonly ChallengeData[] = [
   {
     title: "Love Stories",
     title_fr: "Histoires d'amour",
-    description: "L'amour sous toutes ses formes dans le cinema mondial.",
+    description: "L'amour sous toutes ses formes dans le cinéma mondial.",
     movieTitles: ["In the Mood for Love", "Amelie", "Eternal Sunshine of the Spotless Mind"],
     badge_key: null,
     weekOffset: -5,

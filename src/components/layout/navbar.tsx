@@ -9,19 +9,19 @@ import { cn } from "@/lib/utils/cn"
 import { useAuth } from "@/lib/hooks/use-auth"
 
 const publicLinks = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Accueil" },
   { href: "/catalog", label: "Catalogue" },
   { href: "/journeys", label: "Parcours" },
   { href: "/glossary", label: "Glossaire" },
-  { href: "/challenges", label: "Defis" },
+  { href: "/challenges", label: "Défis" },
   { href: "/timeline", label: "Frise" },
   { href: "/today", label: "Aujourd'hui" },
 ]
 
 const authLinks = [
   { href: "/collection", label: "Collection" },
-  { href: "/progress", label: "Progress" },
-  { href: "/chat", label: "Chat" },
+  { href: "/progress", label: "Progression" },
+  { href: "/chat", label: "CinéBot" },
 ]
 
 export function Navbar() {
@@ -108,6 +108,7 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <Link
                 href="/profile"
+                aria-label="Mon profil"
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-white/5 transition-colors"
               >
                 <div className={cn(
@@ -121,7 +122,7 @@ export function Navbar() {
                 onClick={signOut}
                 className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
               >
-                Log out
+                Se déconnecter
               </button>
             </div>
           ) : (
@@ -129,7 +130,7 @@ export function Navbar() {
               href="/login"
               className="px-4 py-1.5 rounded-lg text-sm font-medium border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 transition-colors"
             >
-              Sign in
+              Se connecter
             </Link>
           )}
         </div>
@@ -189,7 +190,7 @@ export function Navbar() {
                     onClick={() => { signOut(); setMobileOpen(false) }}
                     className="w-full text-left px-3 py-2.5 rounded-lg text-sm text-[var(--muted)] hover:text-[var(--foreground)]"
                   >
-                    Log out
+                    Se déconnecter
                   </button>
                 ) : (
                   <Link
@@ -197,7 +198,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--accent)]"
                   >
-                    Sign in
+                    Se connecter
                   </Link>
                 )}
               </div>

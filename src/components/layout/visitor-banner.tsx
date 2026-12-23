@@ -11,13 +11,13 @@ export function VisitorBanner() {
 
   return (
     <div className="border-b border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-2 text-center text-sm text-[var(--foreground)]">
-      Visitor mode: you are browsing a demo collection. Nothing you do here is saved.{" "}
+      Mode visiteur : vous parcourez une collection de démonstration. Rien n&apos;est enregistré.{" "}
       <Link
         href="/register"
         onClick={() => void signOut()}
         className="font-medium text-[var(--accent)] underline-offset-4 hover:underline"
       >
-        Create my account
+        Créer mon compte
       </Link>
     </div>
   )

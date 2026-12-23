@@ -28,7 +28,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
           <LockOpen className="w-4 h-4 text-[var(--accent)]" />
         </div>
         <h2 className="text-xl font-semibold text-[var(--foreground)]">
-          Unlocked Content
+          Après la séance
         </h2>
       </div>
 
@@ -38,7 +38,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
       {movie.analysis && (
         <section>
           <h3 className="text-lg font-medium text-[var(--foreground)] mb-2">
-            Post-viewing Analysis
+            Analyse
           </h3>
           <p className="text-[var(--muted)] leading-relaxed whitespace-pre-line">
             {movie.analysis}
@@ -50,7 +50,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
       {movie.anecdotes_post && movie.anecdotes_post.length > 0 && (
         <section>
           <h3 className="text-lg font-medium text-[var(--foreground)] mb-2">
-            Trivia <span className="text-xs text-[var(--muted)]">(contains spoilers)</span>
+            Anecdotes <span className="text-xs text-[var(--muted)]">(dévoile l&apos;intrigue)</span>
           </h3>
           <Accordion
             items={movie.anecdotes_post.map((anecdote, i) => ({
@@ -70,7 +70,7 @@ export function MovieUnlockedContent({ movie }: MovieUnlockedContentProps) {
       {movie.influences && movie.influences.length > 0 && (
         <section>
           <h3 className="text-lg font-medium text-[var(--foreground)] mb-2">
-            Influences & Legacy
+            Influences
           </h3>
           <div className="flex flex-wrap gap-2">
             {movie.influences.map((inf) => (

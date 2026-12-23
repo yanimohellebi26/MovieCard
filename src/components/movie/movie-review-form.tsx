@@ -37,7 +37,7 @@ export function MovieReviewForm({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (rating === 0) {
-      setError("Please rate the film")
+      setError("Donnez une note au film")
       return
     }
 
@@ -57,7 +57,7 @@ export function MovieReviewForm({
 
       if (!res.ok) {
         const data = await res.json()
-        setError(data.error ?? "Error saving review")
+        setError(data.error ?? "L'avis n'a pas pu être enregistré")
         return
       }
 
@@ -99,7 +99,7 @@ export function MovieReviewForm({
         router.refresh()
       }
     } catch {
-      setError("Connection error")
+      setError("La connexion a échoué. Réessayez.")
     } finally {
       setLoading(false)
     }
@@ -109,7 +109,7 @@ export function MovieReviewForm({
     return (
       <div className="space-y-6">
         <p className="text-sm text-green-400 bg-green-950/30 px-3 py-2 rounded-lg text-center">
-          Review saved! Here&apos;s your new card:
+          Avis enregistré. Voici votre nouvelle carte :
         </p>
         <CardReveal
           card={generatedCard.card}
@@ -121,7 +121,7 @@ export function MovieReviewForm({
           href="/collection"
           className="flex items-center justify-center gap-2 text-sm text-[var(--accent)] hover:underline"
         >
-          See my collection
+          Voir ma collection
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
@@ -132,7 +132,7 @@ export function MovieReviewForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
         <label className="block text-sm font-medium text-[var(--foreground)] mb-3">
-          Your rating
+          Votre note
         </label>
         <RatingStars value={rating} onChange={setRating} size="lg" />
       </div>
@@ -142,8 +142,8 @@ export function MovieReviewForm({
           htmlFor="comment"
           className="block text-sm font-medium text-[var(--foreground)] mb-2"
         >
-          Your review{" "}
-          <span className="text-[var(--muted)] font-normal">(optional)</span>
+          Votre avis{" "}
+          <span className="text-[var(--muted)] font-normal">(facultatif)</span>
         </label>
         <textarea
           id="comment"
@@ -151,7 +151,7 @@ export function MovieReviewForm({
           onChange={(e) => setComment(e.target.value)}
           maxLength={500}
           rows={4}
-          placeholder="What did you think of this film?"
+          placeholder="Ce que vous avez pensé du film"
           className="w-full px-4 py-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl text-[var(--foreground)] placeholder:text-[var(--muted)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
         />
         <p className="text-xs text-[var(--muted)] mt-1 text-right">
@@ -167,12 +167,12 @@ export function MovieReviewForm({
 
       {success && !generatedCard && (
         <p className="text-sm text-green-400 bg-green-950/30 px-3 py-2 rounded-lg">
-          Review saved!
+          Avis enregistré.
         </p>
       )}
 
       <Button type="submit" loading={loading} className="w-full">
-        {initialRating ? "Update my review" : "Save my review"}
+        {initialRating ? "Mettre à jour mon avis" : "Enregistrer mon avis"}
       </Button>
     </form>
   )

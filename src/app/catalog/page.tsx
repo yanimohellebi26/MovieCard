@@ -4,7 +4,7 @@ import { CatalogClient } from "./catalog-client"
 
 export const metadata = {
   title: "Catalogue | MovieCard",
-  description: "Explorez notre catalogue de films essentiels du cinema mondial",
+  description: "Les 341 films de MovieCard, par genre, pays et époque",
 }
 
 export default async function CatalogPage() {
@@ -22,7 +22,7 @@ export default async function CatalogPage() {
           Catalogue
         </h1>
         <p className="text-[var(--muted)] mt-1">
-          Explorez les films essentiels du cinema mondial
+          Des films de 44 pays, de 1920 à aujourd&apos;hui
         </p>
       </div>
 

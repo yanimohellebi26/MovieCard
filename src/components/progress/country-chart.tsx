@@ -9,6 +9,8 @@ import {
   Tooltip,
 } from "recharts"
 
+import { countryLabel } from "@/lib/labels"
+
 interface CountryChartProps {
   readonly data: Record<string, number>
 }
@@ -17,12 +19,12 @@ export function CountryChart({ data }: CountryChartProps) {
   const chartData = Object.entries(data)
     .sort(([, a], [, b]) => b - a)
     .slice(0, 10)
-    .map(([country, count]) => ({ country, count }))
+    .map(([country, count]) => ({ country: countryLabel(country), count }))
 
   if (chartData.length === 0) {
     return (
       <div className="h-64 flex items-center justify-center text-[var(--muted)] text-sm">
-        No data
+        Pas encore de données
       </div>
     )
   }

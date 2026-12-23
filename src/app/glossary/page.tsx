@@ -4,8 +4,8 @@ import { GlossaryClient } from "./glossary-client"
 import type { GlossaryTerm } from "@/types"
 
 export const metadata = {
-  title: "Glossaire cinematographique | MovieCard",
-  description: "100+ termes de vocabulaire du cinema expliques simplement avec des exemples concrets.",
+  title: "Glossaire du cinéma | MovieCard",
+  description: "Le vocabulaire du cinéma expliqué avec des exemples.",
 }
 
 export default async function GlossaryPage() {
@@ -22,11 +22,10 @@ export default async function GlossaryPage() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-[var(--foreground)]">
-          Glossaire du cinema
+          Glossaire du cinéma
         </h1>
         <p className="text-[var(--muted)] mt-2 max-w-2xl">
-          Tous les termes essentiels du vocabulaire cinematographique,
-          expliques simplement avec des exemples tires de notre catalogue.
+          {terms.length} termes de cadrage, de montage, de son et de récit, chacun avec un exemple.
         </p>
       </div>
 

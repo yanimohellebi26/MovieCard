@@ -4,6 +4,7 @@ import { getMoviesByIds } from "@/lib/supabase/queries/movies"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Clock, BookOpen, Check, Play, Lock } from "lucide-react"
+import { formatRuntime } from "@/lib/utils/format"
 import { cn } from "@/lib/utils/cn"
 import type { Difficulty } from "@/types"
 
@@ -12,9 +13,9 @@ interface Props {
 }
 
 const DIFFICULTY_CONFIG: Record<Difficulty, { label: string; color: string }> = {
-  beginner: { label: "Debutant", color: "#22c55e" },
-  intermediate: { label: "Intermediaire", color: "#f59e0b" },
-  advanced: { label: "Avance", color: "#ef4444" },
+  beginner: { label: "Débutant", color: "#22c55e" },
+  intermediate: { label: "Intermédiaire", color: "#f59e0b" },
+  advanced: { label: "Avancé", color: "#ef4444" },
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -100,7 +101,7 @@ export default async function JourneyDetailPage({ params }: Props) {
           {journey.estimated_hours && (
             <span className="text-xs text-[var(--muted)] flex items-center gap-1">
               <Clock className="w-3 h-3" />
-              ~{journey.estimated_hours}h
+              environ {journey.estimated_hours} h
             </span>
           )}
           <span className="text-xs text-[var(--muted)]">
@@ -120,7 +121,7 @@ export default async function JourneyDetailPage({ params }: Props) {
           <div className="mt-4">
             <div className="flex items-center justify-between text-xs text-[var(--muted)] mb-1">
               <span>{completedSteps}/{steps.length} films vus</span>
-              <span>{progressPct}%</span>
+              <span>{progressPct} %</span>
             </div>
             <div className="h-2 bg-[var(--card-bg)] rounded-full overflow-hidden">
               <div
@@ -190,7 +191,7 @@ export default async function JourneyDetailPage({ params }: Props) {
                       </h3>
                       <p className="text-xs text-[var(--muted)]">
                         {movie.director}, {movie.year}
-                        {movie.runtime && ` / ${movie.runtime}min`}
+                        {movie.runtime && `, ${formatRuntime(movie.runtime)}`}
                       </p>
                     </div>
 

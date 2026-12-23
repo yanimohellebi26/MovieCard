@@ -12,14 +12,14 @@ export function StatsGrid({
   collectionPercent,
 }: StatsGridProps) {
   const stats = [
-    { label: "Films watched", value: totalWatched, suffix: "" },
+    { label: "Films vus", value: totalWatched, suffix: "" },
     {
-      label: "Time",
-      value: totalHours >= 100 ? `${(totalHours / 1000).toFixed(1)}k` : totalHours,
-      suffix: "h",
+      label: "Temps de visionnage",
+      value: totalHours,
+      suffix: " h",
     },
-    { label: "Avg. rating", value: avgRating.toFixed(1), suffix: "/10" },
-    { label: "Collection", value: collectionPercent, suffix: "%" },
+    { label: "Note moyenne", value: avgRating.toFixed(1).replace(".", ","), suffix: "/10" },
+    { label: "Collection", value: collectionPercent, suffix: " %" },
   ]
 
   return (

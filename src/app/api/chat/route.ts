@@ -1,6 +1,7 @@
 import { type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
-import { buildChatContext, buildSystemPrompt } from "@/lib/rag/chat"
+import { buildChatContext, buildSystemPrompt, type ChatContext } from "@/lib/rag/chat"
+import { fallbackAnswer } from "@/lib/rag/fallback"
 import { embedQuery, getVertexConfig, streamVertexChat } from "@/lib/ai/vertex"
 import { anthropicDeltaText, openAiDeltaText, transformSseStream } from "@/lib/ai/sse"
 import { clientIp, createRateLimiter } from "@/lib/rate-limit"
@@ -9,6 +10,8 @@ export const runtime = "nodejs"
 
 // The public demo shares one visitor account: cap LLM calls per client IP.
 const chatLimiter = createRateLimiter(15, 10 * 60 * 1000)
+// Daily ceiling shared by everyone, per server instance: beyond it, answers come without a model.
+const dailyLimiter = createRateLimiter(400, 24 * 60 * 60 * 1000)
 const CHAT_MAX_TOKENS = 600
 
 interface ChatRequestBody {
@@ -24,7 +27,7 @@ export async function POST(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   if (!user) {
-    return new Response(JSON.stringify({ error: "Not authenticated" }), {
+    return new Response(JSON.stringify({ error: "Connectez-vous pour parler au CinéBot." }), {
       status: 401,
       headers: { "Content-Type": "application/json" },
     })
@@ -35,14 +38,14 @@ export async function POST(request: NextRequest) {
 
   if (!message || typeof message !== "string") {
     return new Response(
-      JSON.stringify({ error: "Message required" }),
+      JSON.stringify({ error: "Le message est vide." }),
       { status: 400, headers: { "Content-Type": "application/json" } }
     )
   }
 
   if (message.length > 2000) {
     return new Response(
-      JSON.stringify({ error: "Message too long" }),
+      JSON.stringify({ error: "Le message dépasse 2 000 caractères." }),
       { status: 413, headers: { "Content-Type": "application/json" } }
     )
   }
@@ -51,7 +54,7 @@ export async function POST(request: NextRequest) {
   if (!limit.allowed) {
     return new Response(
       JSON.stringify({
-        error: `Too many messages. Try again in ${Math.ceil(limit.retryAfterSeconds / 60)} min.`,
+        error: `Trop de messages à la suite. Réessayez dans ${Math.ceil(limit.retryAfterSeconds / 60)} min.`,
       }),
       {
         status: 429,
@@ -64,18 +67,23 @@ export async function POST(request: NextRequest) {
   }
 
   // Build RAG context, after the limits: embedding the question is a paid call too
-  const vertex = getVertexConfig()
+  const withinDailyQuota = dailyLimiter.check("all").allowed
+  const vertex = withinDailyQuota ? getVertexConfig() : null
   const context = await buildChatContext(
     supabase,
     user.id,
     message,
     vertex ? (text, dimensions) => embedQuery(vertex, text, dimensions) : undefined
   )
+  if (!withinDailyQuota) return fallbackResponse(context, message)
   const systemPrompt = buildSystemPrompt(context)
 
   // Gemini through Vertex AI first, then Anthropic, OpenAI, or the built-in response
   if (vertex) {
-    return streamFromVertex(vertex, systemPrompt, message, history ?? [])
+    return (
+      (await streamFromVertex(vertex, systemPrompt, message, history ?? [])) ??
+      fallbackResponse(context, message)
+    )
   }
 
   const anthropicKey = process.env.ANTHROPIC_API_KEY
@@ -89,12 +97,11 @@ export async function POST(request: NextRequest) {
     return streamFromOpenAI(openaiKey, systemPrompt, message, history)
   }
 
-  // Fallback: generate a context-aware response without an LLM
-  return streamFallbackResponse(context, message)
+  return fallbackResponse(context, message)
 }
 
 /**
- * Stream response from Gemini on Vertex AI (OpenAI-compatible SSE)
+ * Stream response from Gemini on Vertex AI (OpenAI-compatible SSE), or null if it does not answer
  */
 async function streamFromVertex(
   config: NonNullable<ReturnType<typeof getVertexConfig>>,
@@ -116,18 +123,12 @@ async function streamFromVertex(
     response = await streamVertexChat(config, messages, CHAT_MAX_TOKENS)
   } catch (error) {
     console.error("Vertex AI call failed:", error)
-    return new Response(
-      JSON.stringify({ error: "The assistant took too long to answer" }),
-      { status: 504, headers: { "Content-Type": "application/json" } }
-    )
+    return null
   }
 
   if (!response.ok || !response.body) {
     console.error("Vertex AI error:", response.status, await response.text())
-    return new Response(
-      JSON.stringify({ error: "Gemini API error" }),
-      { status: 502, headers: { "Content-Type": "application/json" } }
-    )
+    return null
   }
 
   return new Response(transformSseStream(response.body, openAiDeltaText), {
@@ -174,7 +175,7 @@ async function streamFromAnthropic(
 
   if (!response.ok || !response.body) {
     return new Response(
-      JSON.stringify({ error: "Anthropic API error" }),
+      JSON.stringify({ error: "Le modèle ne répond pas." }),
       { status: 502, headers: { "Content-Type": "application/json" } }
     )
   }
@@ -222,7 +223,7 @@ async function streamFromOpenAI(
 
   if (!response.ok || !response.body) {
     return new Response(
-      JSON.stringify({ error: "OpenAI API error" }),
+      JSON.stringify({ error: "Le modèle ne répond pas." }),
       { status: 502, headers: { "Content-Type": "application/json" } }
     )
   }
@@ -236,64 +237,11 @@ async function streamFromOpenAI(
   })
 }
 
-/**
- * Fallback: generate a contextual response without an LLM.
- * Streams a pre-built response based on the user's message and movie context.
- */
-function streamFallbackResponse(
-  context: Awaited<ReturnType<typeof buildChatContext>>,
-  message: string
-): Response {
-  const lowerMsg = message.toLowerCase()
-  let responseText: string
-
-  if (lowerMsg.includes("recommend") || lowerMsg.includes("suggest") || lowerMsg.includes("propose")) {
-    const unwatched = context.relevantMovies.filter(
-      (m) => !context.watchedMovieTitles.some((t) => t.includes(m.title))
-    )
-    if (unwatched.length > 0) {
-      const pick = unwatched[Math.floor(Math.random() * unwatched.length)]
-      responseText = `I'd recommend "${pick.title}" (${pick.year}) by ${pick.director}. It's a ${pick.genre.join(", ")} film from ${pick.country.join("/")}.\n\n${pick.synopsis ? pick.synopsis.slice(0, 300) + "..." : "A must-watch!"}\n\n${pick.cultural_note ? `Why this film matters: ${pick.cultural_note.slice(0, 200)}...` : ""}`
-    } else {
-      responseText = "I couldn't find a matching film in the database. Try giving me more details about what you're looking for!"
-    }
-  } else if (lowerMsg.includes("how many") || lowerMsg.includes("stats") || lowerMsg.includes("progress")) {
-    responseText = `You've watched ${context.totalWatched} film${context.totalWatched > 1 ? "s" : ""} so far. ${context.favoriteMovies.length > 0 ? `Your favorites include ${context.favoriteMovies.slice(0, 3).join(", ")}.` : ""}\n\nKeep it up! Every film watched brings you closer to a legendary collection.`
-  } else if (lowerMsg.includes("tell me") || lowerMsg.includes("what is") || lowerMsg.includes("about")) {
-    const match = context.relevantMovies[0]
-    if (match) {
-      responseText = `"${match.title}" (${match.year}) is a film by ${match.director}, from ${match.country.join("/")}.\n\nGenre: ${match.genre.join(", ")}\n${match.synopsis ? `\nSynopsis: ${match.synopsis}` : ""}\n${match.cultural_note ? `\nWhy this film matters: ${match.cultural_note}` : ""}`
-    } else {
-      responseText = "I couldn't find a matching film. Can you specify the title?"
-    }
-  } else {
-    responseText = `Great question! With ${context.totalWatched} films watched, you already have a solid collection. ${context.relevantMovies.length > 0 ? `I know films like "${context.relevantMovies[0].title}" that might interest you.` : ""}\n\nFeel free to ask me for recommendations, info about a film, or to discuss your favorites!`
-  }
-
-  // Stream the response word by word
+/** Streams an answer that needs no model (see fallbackAnswer). */
+function fallbackResponse(context: ChatContext, message: string): Response {
   const encoder = new TextEncoder()
-  const words = responseText.split(" ")
-
-  const stream = new ReadableStream({
-    async start(controller) {
-      for (let i = 0; i < words.length; i++) {
-        const word = (i > 0 ? " " : "") + words[i]
-        controller.enqueue(
-          encoder.encode(`data: ${JSON.stringify({ content: word })}\n\n`)
-        )
-        // Small delay for streaming effect
-        await new Promise((r) => setTimeout(r, 30))
-      }
-      controller.enqueue(encoder.encode("data: [DONE]\n\n"))
-      controller.close()
-    },
-  })
-
-  return new Response(stream, {
-    headers: {
-      "Content-Type": "text/event-stream",
-      "Cache-Control": "no-cache",
-      Connection: "keep-alive",
-    },
+  const body = `data: ${JSON.stringify({ content: fallbackAnswer(context, message) })}\n\ndata: [DONE]\n\n`
+  return new Response(encoder.encode(body), {
+    headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" },
   })
 }

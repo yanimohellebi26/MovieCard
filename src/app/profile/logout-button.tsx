@@ -16,7 +16,7 @@ export function LogoutButton() {
 
   return (
     <Button variant="danger" onClick={handleLogout} className="w-full">
-      Sign out
+      Se déconnecter
     </Button>
   )
 }

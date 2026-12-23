@@ -53,7 +53,7 @@ export function CardDetailModal({
           </div>
 
           <div className="flex justify-between text-[var(--muted)]">
-            <span>Seed</span>
+            <span>Graine du tirage</span>
             <span className="text-[var(--foreground)] font-mono text-xs">
               {card.seed}
             </span>

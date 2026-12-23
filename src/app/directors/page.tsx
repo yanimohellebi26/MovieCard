@@ -5,8 +5,8 @@ import { ArrowRight, MapPin, Film, Quote } from "lucide-react"
 import type { Director } from "@/types"
 
 export const metadata = {
-  title: "Realisateurs | MovieCard",
-  description: "Decouvrez les grands realisateurs qui ont marque l'histoire du cinema",
+  title: "Réalisateurs | MovieCard",
+  description: "Les cinéastes du catalogue : style, thèmes et films",
 }
 
 export default async function DirectorsPage() {
@@ -23,11 +23,10 @@ export default async function DirectorsPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-[var(--foreground)]">
-          Realisateurs
+          Réalisateurs
         </h1>
         <p className="text-[var(--muted)] mt-2 max-w-2xl">
-          Les cineastes qui ont defini le cinema. Explorez leur style,
-          leurs themes recurrents et leur influence sur le septieme art.
+          Les cinéastes du catalogue : leur style, leurs thèmes et les films à voir.
         </p>
       </div>
 
@@ -106,7 +105,7 @@ function DirectorCard({ director }: { readonly director: Director }) {
       )}
 
       <div className="flex items-center gap-1 mt-4 text-xs text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity">
-        Decouvrir
+        Voir
         <ArrowRight className="w-3 h-3" />
       </div>
     </Link>
@@ -120,11 +119,10 @@ function EmptyState() {
         <Film className="w-8 h-8 text-[var(--accent)]" />
       </div>
       <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">
-        Bientot disponible
+        Réalisateurs indisponibles
       </h2>
       <p className="text-[var(--muted)] max-w-md mx-auto">
-        Les profils de realisateurs sont en cours de preparation.
-        Revenez bientot pour decouvrir les grands cineastes.
+        La base ne répond pas pour l&apos;instant. Réessayez dans une minute.
       </p>
     </div>
   )

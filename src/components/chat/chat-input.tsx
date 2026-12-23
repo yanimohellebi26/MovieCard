@@ -47,8 +47,9 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         onInput={handleInput}
-        placeholder="Écris ton message..."
+        placeholder="Votre question sur un film"
         disabled={disabled}
+        aria-label="Votre question"
         rows={1}
         className="flex-1 resize-none rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors disabled:opacity-50"
       />

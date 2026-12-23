@@ -25,9 +25,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "MovieCard — Collect Cinema",
+  title: "MovieCard, le film de ce soir et sa carte",
   description:
-    "Discover masterpieces of world cinema and collect unique cards for every film you watch.",
+    "Un film tiré au sort parmi 341 classiques du cinéma mondial, et une carte à collectionner pour chaque film vu.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -50,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased film-grain min-h-screen flex flex-col`}
       >

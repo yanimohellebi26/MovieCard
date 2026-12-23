@@ -18,9 +18,9 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false)
 
   function validate(): string | null {
-    if (displayName.trim().length < 2) return "Name must be at least 2 characters"
-    if (password.length < 8) return "Password must be at least 8 characters"
-    if (password !== confirmPassword) return "Passwords do not match"
+    if (displayName.trim().length < 2) return "Le nom doit compter au moins 2 caractères"
+    if (password.length < 8) return "Le mot de passe doit compter au moins 8 caractères"
+    if (password !== confirmPassword) return "Les deux mots de passe sont différents"
     return null
   }
 
@@ -35,7 +35,7 @@ export default function RegisterPage() {
     }
 
     if (!isSupabaseConfigured()) {
-      setError("Supabase is not configured yet. Add the environment variables in .env.local")
+      setError("Supabase n'est pas configuré : ajoutez les variables d'environnement dans .env.local")
       return
     }
 
@@ -53,7 +53,11 @@ export default function RegisterPage() {
     })
 
     if (authError) {
-      setError(authError.message)
+      setError(
+        authError.code === "user_already_exists"
+          ? "Un compte existe déjà avec cette adresse e-mail"
+          : "Le compte n'a pas pu être créé. Vérifiez l'adresse e-mail et réessayez."
+      )
       setLoading(false)
       return
     }
@@ -66,17 +70,17 @@ export default function RegisterPage() {
     <div className="min-h-[calc(100vh-10rem)] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-[var(--foreground)]">Create an account</h1>
+          <h1 className="text-3xl font-bold text-[var(--foreground)]">Créer un compte</h1>
           <p className="mt-2 text-[var(--muted)]">
-            Start your cinema collection
+            Commencez votre collection de cartes
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input
-            label="Display name"
+            label="Nom affiché"
             type="text"
-            placeholder="Your username"
+            placeholder="Votre nom ou pseudo"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             required
@@ -84,9 +88,9 @@ export default function RegisterPage() {
           />
 
           <Input
-            label="Email"
+            label="Adresse e-mail"
             type="email"
-            placeholder="you@email.com"
+            placeholder="vous@exemple.fr"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -94,7 +98,7 @@ export default function RegisterPage() {
           />
 
           <Input
-            label="Password"
+            label="Mot de passe"
             type="password"
             placeholder="••••••••"
             value={password}
@@ -104,7 +108,7 @@ export default function RegisterPage() {
           />
 
           <Input
-            label="Confirm password"
+            label="Confirmer le mot de passe"
             type="password"
             placeholder="••••••••"
             value={confirmPassword}
@@ -120,14 +124,14 @@ export default function RegisterPage() {
           )}
 
           <Button type="submit" loading={loading} className="mt-2">
-            Create my account
+            Créer mon compte
           </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-[var(--muted)]">
-          Already have an account?{" "}
+          Déjà un compte ?{" "}
           <Link href="/login" className="text-[var(--accent)] hover:underline">
-            Sign in
+            Se connecter
           </Link>
         </p>
       </div>

@@ -1,11 +1,11 @@
 "use client"
 
 const SUGGESTIONS = [
-  "Tell me about a film I haven't seen yet",
-  "Compare two films I've watched recently",
-  "Recommend a film for tonight",
-  "What classic film should I watch?",
-  "Why is this film considered a masterpiece?",
+  "Recommande-moi un film pour ce soir",
+  "Compare deux films que j'ai vus récemment",
+  "Un thriller coréen que je n'ai pas vu",
+  "Par quel film de Kurosawa commencer ?",
+  "Pourquoi 8½ compte-t-il autant ?",
 ] as const
 
 interface ChatSuggestionsProps {

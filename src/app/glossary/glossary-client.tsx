@@ -10,18 +10,18 @@ interface Props {
 }
 
 const CATEGORY_CONFIG: Record<GlossaryCategory, { label: string; icon: typeof Camera; color: string }> = {
-  camera: { label: "Camera & Composition", icon: Camera, color: "#3b82f6" },
+  camera: { label: "Caméra et cadre", icon: Camera, color: "#3b82f6" },
   editing: { label: "Montage", icon: Scissors, color: "#a855f7" },
   sound: { label: "Son", icon: Volume2, color: "#22c55e" },
   narrative: { label: "Narration", icon: MessageSquare, color: "#f59e0b" },
-  theory: { label: "Theorie", icon: Lightbulb, color: "#ef4444" },
+  theory: { label: "Théorie", icon: Lightbulb, color: "#ef4444" },
   industry: { label: "Industrie", icon: Wrench, color: "#64748b" },
 }
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  beginner: "Debutant",
-  intermediate: "Intermediaire",
-  advanced: "Avance",
+  beginner: "Débutant",
+  intermediate: "Intermédiaire",
+  advanced: "Avancé",
 }
 
 export function GlossaryClient({ terms }: Props) {
@@ -59,8 +59,8 @@ export function GlossaryClient({ terms }: Props) {
     return (
       <div className="text-center py-20">
         <BookOpen className="w-12 h-12 text-[var(--accent)] mx-auto mb-3" />
-        <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">Bientot disponible</h2>
-        <p className="text-[var(--muted)]">Le glossaire est en cours de preparation.</p>
+        <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">Glossaire indisponible</h2>
+        <p className="text-[var(--muted)]">La base ne répond pas pour l&apos;instant. Réessayez dans une minute.</p>
       </div>
     )
   }
@@ -72,7 +72,7 @@ export function GlossaryClient({ terms }: Props) {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
         <input
           type="text"
-          placeholder="Rechercher un terme..."
+          placeholder="Rechercher un terme"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl pl-10 pr-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50 transition-all"
@@ -156,7 +156,7 @@ export function GlossaryClient({ terms }: Props) {
                       <div>
                         <span className="font-bold text-[var(--foreground)]">{term.term_fr}</span>
                         {term.term !== term.term_fr && (
-                          <span className="text-xs text-[var(--muted)] ml-2">({term.term})</span>
+                          <span lang="en" className="text-xs text-[var(--muted)] ml-2">({term.term})</span>
                         )}
                       </div>
                       <span

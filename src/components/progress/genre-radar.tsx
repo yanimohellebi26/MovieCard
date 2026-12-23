@@ -8,6 +8,8 @@ import {
   ResponsiveContainer,
 } from "recharts"
 
+import { genreLabel } from "@/lib/labels"
+
 interface GenreRadarProps {
   readonly data: Record<string, number>
 }
@@ -16,7 +18,7 @@ export function GenreRadar({ data }: GenreRadarProps) {
   const chartData = Object.entries(data)
     .sort(([, a], [, b]) => b - a)
     .slice(0, 8)
-    .map(([genre, count]) => ({ genre, count }))
+    .map(([genre, count]) => ({ genre: genreLabel(genre), count }))
 
   if (chartData.length < 3) {
     return (

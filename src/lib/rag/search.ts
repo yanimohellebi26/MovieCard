@@ -59,7 +59,9 @@ const STOP_WORDS = new Set(
   someone anything another other else yet recently lately two compare all
   le la les un une des du de et ou au aux en dans sur par pour avec sans ce cet cette ces je tu il elle nous vous
   ils elles mon ma mes ton ta tes son sa ses leur leurs est sont qui que quoi quel quelle quels quelles voir
-  regarder cherche chercher conseille conseiller moi parle propos ne pas plus tres bon bonne d l j c n qu`
+  regarder cherche chercher conseille conseiller moi parle propos ne pas plus tres bon bonne d l j c n qu
+  ai as vu vus vue jamais encore soir deux recemment recent recents dernier derniers recommande recommandez propose
+  proposez commencer pourquoi compte autant raconte explique`
     .split(/\s+/)
 )
 

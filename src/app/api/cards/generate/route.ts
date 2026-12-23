@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   const userMovie = await getUserMovie(supabase, user.id, movieId)
   if (!userMovie || userMovie.status !== "watched") {
     return NextResponse.json(
-      { error: "Tu dois avoir vu ce film pour générer une card" },
+      { error: "Il faut avoir vu ce film pour obtenir sa carte" },
       { status: 403 }
     )
   }

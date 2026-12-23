@@ -7,6 +7,8 @@ import {
   Film, Award, Users, Lightbulb, ArrowRight,
 } from "lucide-react"
 import type { Movie } from "@/types"
+import { genreLabel, joinLabels } from "@/lib/labels"
+import { movementLabel } from "@/lib/movements"
 import { AiNotice } from "@/components/ui/ai-notice"
 
 interface Props {
@@ -19,14 +21,14 @@ export async function generateMetadata({ params }: Props) {
 
   try {
     const director = await getDirectorBySlug(supabase, slug)
-    if (!director) return { title: "Realisateur introuvable | MovieCard" }
+    if (!director) return { title: "Cinéaste introuvable | MovieCard" }
 
     return {
       title: `${director.name} | MovieCard`,
       description: director.biography?.slice(0, 160) ?? `Profil de ${director.name}`,
     }
   } catch {
-    return { title: "Realisateur | MovieCard" }
+    return { title: "Cinéaste | MovieCard" }
   }
 }
 
@@ -69,7 +71,7 @@ export default async function DirectorDetailPage({ params }: Props) {
         className="inline-flex items-center gap-1 text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
-        Tous les realisateurs
+        Tous les réalisateurs
       </Link>
 
       {/* Header */}
@@ -149,7 +151,7 @@ export default async function DirectorDetailPage({ params }: Props) {
             <section>
               <h2 className="text-lg font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-[var(--accent)]" />
-                Techniques signature
+                Techniques
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {director.signature_techniques.map((tech) => (
@@ -168,7 +170,7 @@ export default async function DirectorDetailPage({ params }: Props) {
           {director.recurring_themes.length > 0 && (
             <section>
               <h2 className="text-lg font-bold text-[var(--foreground)] mb-3">
-                Themes recurrents
+                Thèmes récurrents
               </h2>
               <div className="flex flex-wrap gap-2">
                 {director.recurring_themes.map((theme) => (
@@ -188,7 +190,7 @@ export default async function DirectorDetailPage({ params }: Props) {
             <section>
               <h2 className="text-lg font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Film className="w-5 h-5 text-[var(--accent)]" />
-                Filmographie ({directorMovies.length} film{directorMovies.length > 1 ? "s" : ""})
+                Au catalogue ({directorMovies.length} film{directorMovies.length > 1 ? "s" : ""})
               </h2>
               <div className="space-y-2">
                 {directorMovies.map((movie) => (
@@ -203,7 +205,7 @@ export default async function DirectorDetailPage({ params }: Props) {
                       </p>
                       <p className="text-xs text-[var(--muted)] mt-0.5">
                         {movie.year}
-                        {movie.genre.length > 0 && ` / ${movie.genre.slice(0, 2).join(", ")}`}
+                        {movie.genre.length > 0 && ` / ${joinLabels(movie.genre.slice(0, 2), genreLabel)}`}
                       </p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
@@ -221,7 +223,7 @@ export default async function DirectorDetailPage({ params }: Props) {
             <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
               <h3 className="text-sm font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Award className="w-4 h-4 text-[var(--accent)]" />
-                Recompenses
+                Récompenses
               </h3>
               <ul className="space-y-2">
                 {director.awards.map((award) => (
@@ -238,7 +240,7 @@ export default async function DirectorDetailPage({ params }: Props) {
             <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
               <h3 className="text-sm font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Users className="w-4 h-4 text-[var(--accent)]" />
-                Collaborateurs cles
+                Collaborations
               </h3>
               <ul className="space-y-2">
                 {director.key_collaborators.map((collab) => (
@@ -259,7 +261,7 @@ export default async function DirectorDetailPage({ params }: Props) {
 
               {director.influences.length > 0 && (
                 <div className="mb-3">
-                  <p className="text-xs text-[var(--muted)] mb-1">Influence par</p>
+                  <p className="text-xs text-[var(--muted)] mb-1">Influences reçues</p>
                   <div className="flex flex-wrap gap-1.5">
                     {director.influences.map((inf) => (
                       <span
@@ -275,7 +277,7 @@ export default async function DirectorDetailPage({ params }: Props) {
 
               {director.influenced.length > 0 && (
                 <div>
-                  <p className="text-xs text-[var(--muted)] mb-1">A influence</p>
+                  <p className="text-xs text-[var(--muted)] mb-1">A influencé</p>
                   <div className="flex flex-wrap gap-1.5">
                     {director.influenced.map((inf) => (
                       <span
@@ -304,7 +306,7 @@ export default async function DirectorDetailPage({ params }: Props) {
                     href={`/movements/${slug}`}
                     className="text-xs px-2 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20 transition-colors"
                   >
-                    {slug.replace(/-/g, " ")}
+                    {movementLabel(slug)}
                   </Link>
                 ))}
               </div>

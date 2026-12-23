@@ -1,7 +1,7 @@
 {
-  "name": "MovieCard — Collectionne le cinéma",
+  "name": "MovieCard, le film de ce soir et sa carte",
   "short_name": "MovieCard",
-  "description": "Découvre des chefs-d'œuvre du cinéma mondial et collectionne des cards uniques.",
+  "description": "Un film tiré au sort parmi 341 classiques, et une carte à collectionner pour chaque film vu.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0f",

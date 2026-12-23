@@ -94,7 +94,7 @@ export function CardReveal({ card, movie, palette, userRating }: CardRevealProps
             {rarityLabel}
           </p>
           <p className="text-xs text-[var(--muted)]">
-            Card #{String(card.serial_number).padStart(4, "0")}
+            Carte n° {String(card.serial_number).padStart(4, "0")}
           </p>
         </motion.div>
       )}

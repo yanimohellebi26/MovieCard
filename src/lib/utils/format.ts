@@ -1,13 +1,13 @@
 /**
- * Format a runtime in minutes to "Xh XXmin"
+ * Format a runtime in minutes to "X h XX"
  */
 export function formatRuntime(minutes: number): string {
   if (minutes <= 0) return ""
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  if (h === 0) return `${m}min`
-  if (m === 0) return `${h}h`
-  return `${h}h ${m.toString().padStart(2, "0")}min`
+  if (h === 0) return `${m} min`
+  if (m === 0) return `${h} h`
+  return `${h} h ${m.toString().padStart(2, "0")}`
 }
 
 /**

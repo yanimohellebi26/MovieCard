@@ -48,7 +48,7 @@ export function useSuggestion(): UseSuggestionReturn {
           return
         }
         const data = await res.json()
-        setError(data.error ?? "Error getting suggestion")
+        setError(data.error ?? "Le tirage a échoué. Réessayez.")
         setMovie(null)
         return
       }
@@ -56,7 +56,7 @@ export function useSuggestion(): UseSuggestionReturn {
       const { movie: suggested } = await res.json()
       setMovie(suggested)
     } catch {
-      setError("Connection error")
+      setError("La connexion a échoué. Réessayez.")
       setMovie(null)
     } finally {
       setIsLoading(false)

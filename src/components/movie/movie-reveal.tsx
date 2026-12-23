@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Clapperboard, Star, Play } from "lucide-react"
 import type { Movie } from "@/types"
 import { formatRuntime } from "@/lib/utils/format"
+import { countryLabel, genreLabel } from "@/lib/labels"
 import { Button } from "@/components/ui/button"
 
 interface MovieRevealProps {
@@ -76,9 +77,9 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
         >
           <span>{movie.year}</span>
           <span className="text-[var(--card-border)]">·</span>
-          <span>{movie.country[0]}</span>
+          <span>{countryLabel(movie.country[0])}</span>
           <span className="text-[var(--card-border)]">·</span>
-          <span>{movie.genre[0]}</span>
+          <span>{genreLabel(movie.genre[0])}</span>
           {movie.runtime && (
             <>
               <span className="text-[var(--card-border)]">·</span>
@@ -93,7 +94,7 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
           transition={{ delay: 1, duration: 0.4 }}
           className="text-sm text-[var(--muted)] text-center mt-1"
         >
-          by <span className="text-[var(--foreground)]">{movie.director}</span>
+          de <span className="text-[var(--foreground)]">{movie.director}</span>
         </motion.p>
 
         {movie.imdb_rating && (
@@ -121,19 +122,19 @@ export function MovieReveal({ movie, onAccept, onSkip }: MovieRevealProps) {
           <Link href={`/movie/${movie.id}`} onClick={onAccept}>
             <Button className="w-full">
               <Play className="w-4 h-4 mr-1.5 inline-block" />
-              I&apos;m watching this tonight
+              Je le regarde ce soir
             </Button>
           </Link>
 
           <div className="flex gap-3">
             <Link href={`/movie/${movie.id}`} className="flex-1">
               <Button variant="secondary" className="w-full">
-                View details
+                Voir la fiche
               </Button>
             </Link>
 
             <Button variant="ghost" onClick={onSkip} className="flex-1">
-              Skip
+              Un autre
             </Button>
           </div>
         </motion.div>

@@ -4,8 +4,8 @@ import { getMoviesByIds } from "@/lib/supabase/queries/movies"
 import { ChallengesClient } from "./challenges-client"
 
 export const metadata = {
-  title: "Defis — MovieCard",
-  description: "Relevez les defis cinematographiques hebdomadaires.",
+  title: "Défis — MovieCard",
+  description: "Des listes de films à voir en une semaine.",
 }
 
 export default async function ChallengesPage() {
@@ -48,10 +48,10 @@ export default async function ChallengesPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold text-[var(--foreground)] mb-2">
-        Defis cinema
+        Défis
       </h1>
       <p className="text-[var(--muted)] mb-8">
-        Relevez les defis hebdomadaires pour explorer de nouveaux horizons cinematographiques.
+        Des listes de films autour d&apos;un thème. Chaque film vu compte.
       </p>
 
       <ChallengesClient

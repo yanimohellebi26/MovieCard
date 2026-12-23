@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Calendar, Globe, Users, Lightbulb, ArrowRight } from "lucide-react"
 import type { Movie } from "@/types"
+import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
+import { movementNames, withoutOpeningCheer } from "@/lib/movements"
 import { AiNotice } from "@/components/ui/ai-notice"
 
 interface Props {
@@ -19,8 +21,8 @@ export async function generateMetadata({ params }: Props) {
     if (!movement) return { title: "Mouvement introuvable | MovieCard" }
 
     return {
-      title: `${movement.name} | MovieCard`,
-      description: movement.description.slice(0, 160),
+      title: `${movement.name_fr} | MovieCard`,
+      description: withoutOpeningCheer(movement.description).slice(0, 160),
     }
   } catch {
     return { title: "Mouvement | MovieCard" }
@@ -46,13 +48,27 @@ export default async function MovementDetailPage({ params }: Props) {
     const { data } = await supabase
       .from("movies")
       .select("*")
-      .eq("movement", movement.slug)
+      .in("movement", movementNames(movement.slug))
       .order("year", { ascending: true })
 
     movementMovies = (data ?? []) as Movie[]
   } catch {
     // movies table might not have movement column yet
   }
+
+  // No film of the catalogue carries this movement: show the films of its directors instead,
+  // and say so. "Ousmane Sembène (Sénégal)" is the same person as "Ousmane Sembène".
+  const keyDirectors = [...new Set(movement.key_directors.map((d) => d.replace(/\s*\(.*\)$/, "")))]
+  let directorFilms: Movie[] = []
+  if (movementMovies.length === 0 && keyDirectors.length > 0) {
+    const { data } = await supabase
+      .from("movies")
+      .select("*")
+      .in("director", keyDirectors)
+      .order("year", { ascending: true })
+    directorFilms = (data ?? []) as Movie[]
+  }
+  const listedMovies = movementMovies.length > 0 ? movementMovies : directorFilms
 
   // Fetch all movements for "related" sidebar
   let allMovements: Awaited<ReturnType<typeof getMovements>> = []
@@ -84,22 +100,22 @@ export default async function MovementDetailPage({ params }: Props) {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-4xl font-bold text-[var(--foreground)]">
-          {movement.name}
+          {movement.name_fr}
         </h1>
         {movement.name_fr !== movement.name && (
-          <p className="text-lg text-[var(--muted)] font-display mt-1">
-            {movement.name_fr}
+          <p lang="en" className="text-lg text-[var(--muted)] font-display mt-1">
+            {movement.name}
           </p>
         )}
 
         <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-[var(--muted)]">
           <span className="flex items-center gap-1.5">
             <Calendar className="w-4 h-4" />
-            {movement.period}
+            {periodLabel(movement.period)}
           </span>
           <span className="flex items-center gap-1.5">
             <Globe className="w-4 h-4" />
-            {movement.country.join(", ")}
+            {joinLabels(movement.country, countryLabel)}
           </span>
         </div>
       </div>
@@ -112,7 +128,7 @@ export default async function MovementDetailPage({ params }: Props) {
           {/* Description */}
           <section>
             <p className="text-[var(--foreground)] leading-relaxed whitespace-pre-line">
-              {movement.description}
+              {withoutOpeningCheer(movement.description)}
             </p>
           </section>
 
@@ -121,7 +137,7 @@ export default async function MovementDetailPage({ params }: Props) {
             <section>
               <h2 className="text-lg font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-[var(--accent)]" />
-                Caracteristiques cles
+                Caractéristiques
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {movement.key_characteristics.map((char) => (
@@ -161,13 +177,20 @@ export default async function MovementDetailPage({ params }: Props) {
           )}
 
           {/* Movies in this movement */}
-          {movementMovies.length > 0 && (
+          {(
             <section>
               <h2 className="text-lg font-bold text-[var(--foreground)] mb-3">
-                Films du mouvement
+                {movementMovies.length > 0 ? "Films du mouvement au catalogue" : "Aucun film du catalogue n'est rattaché à ce mouvement"}
               </h2>
+              {movementMovies.length === 0 && (
+                <p className="text-sm text-[var(--muted)] mb-3">
+                  {directorFilms.length > 0
+                    ? "Voici les films de ses principaux cinéastes que contient le catalogue. Ils n'appartiennent pas forcément au mouvement."
+                    : "Ses principaux cinéastes n'y sont pas non plus."}
+                </p>
+              )}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {movementMovies.map((movie) => (
+                {listedMovies.map((movie) => (
                   <Link
                     key={movie.id}
                     href={`/movie/${movie.id}`}
@@ -193,7 +216,7 @@ export default async function MovementDetailPage({ params }: Props) {
             <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
               <h3 className="text-sm font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Users className="w-4 h-4 text-[var(--accent)]" />
-                Realisateurs cles
+                Principaux cinéastes
               </h3>
               <ul className="space-y-2">
                 {movement.key_directors.map((director) => (
@@ -214,7 +237,7 @@ export default async function MovementDetailPage({ params }: Props) {
 
               {movement.influenced_by.length > 0 && (
                 <div className="mb-3">
-                  <p className="text-xs text-[var(--muted)] mb-1">Influence par</p>
+                  <p className="text-xs text-[var(--muted)] mb-1">Influencé par</p>
                   <div className="flex flex-wrap gap-1.5">
                     {movement.influenced_by.map((inf) => (
                       <span
@@ -230,7 +253,7 @@ export default async function MovementDetailPage({ params }: Props) {
 
               {movement.influenced.length > 0 && (
                 <div>
-                  <p className="text-xs text-[var(--muted)] mb-1">A influence</p>
+                  <p className="text-xs text-[var(--muted)] mb-1">A influencé</p>
                   <div className="flex flex-wrap gap-1.5">
                     {movement.influenced.map((inf) => (
                       <span
@@ -250,7 +273,7 @@ export default async function MovementDetailPage({ params }: Props) {
           {relatedMovements.length > 0 && (
             <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
               <h3 className="text-sm font-bold text-[var(--foreground)] mb-3">
-                Mouvements lies
+                Mouvements liés
               </h3>
               <ul className="space-y-2">
                 {relatedMovements.map((m) => (
@@ -259,7 +282,7 @@ export default async function MovementDetailPage({ params }: Props) {
                       href={`/movements/${m.slug}`}
                       className="flex items-center justify-between text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
                     >
-                      <span>{m.name}</span>
+                      <span>{m.name_fr}</span>
                       <ArrowRight className="w-3 h-3" />
                     </Link>
                   </li>

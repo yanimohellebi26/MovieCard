@@ -7,8 +7,8 @@ import { calculateCinephileScore } from "@/lib/score/calculator"
 import { RecapClient } from "./recap-client"
 
 export const metadata = {
-  title: "Mon annee cinema — MovieCard",
-  description: "Votre recapitulatif annuel cinema.",
+  title: "Mon année cinéma — MovieCard",
+  description: "Vos films de l'année en chiffres.",
 }
 
 export default async function RecapPage() {
@@ -94,8 +94,8 @@ export default async function RecapPage() {
   }
 
   const MONTH_NAMES = [
-    "Janvier", "Fevrier", "Mars", "Avril", "Mai", "Juin",
-    "Juillet", "Aout", "Septembre", "Octobre", "Novembre", "Decembre",
+    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre",
   ]
 
   return (
