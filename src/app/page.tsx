@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, BookOpen, Users, Clapperboard, Library } from "lucide-react"
+import { genreLabel } from "@/lib/labels"
 import { useAuth } from "@/lib/hooks/use-auth"
 import { useSuggestion } from "@/lib/hooks/use-suggestion"
 import { SuggestionButton } from "@/components/movie/suggestion-button"
@@ -16,26 +17,26 @@ const DEFAULT_GENRES = [
   "Sci-Fi", "Crime", "Romance", "Action",
 ]
 
-const SUBTITLE_TEXT = "340+ chefs-d'oeuvre du cinema mondial. Un tirage qui favorise les genres, pays et decennies que vous n'avez pas encore explores. Des cartes a collectionner."
+const SUBTITLE_TEXT = "341 films du cinéma mondial. Le tirage favorise les genres, les pays et les décennies que vous n'avez pas encore explorés. Chaque film vu donne une carte à collectionner."
 
 const EDUCATION_CARDS = [
   {
     href: "/catalog",
     icon: Library,
     title: "Catalogue",
-    desc: "340+ films essentiels, de 1920 a aujourd'hui",
+    desc: "341 films, de 1920 à aujourd'hui",
   },
   {
     href: "/movements",
     icon: BookOpen,
     title: "Mouvements",
-    desc: "22 courants qui ont forge le cinema mondial",
+    desc: "22 courants, du muet à la vague roumaine",
   },
   {
     href: "/directors",
     icon: Users,
-    title: "Realisateurs",
-    desc: "Les cineastes qui ont defini le septieme art",
+    title: "Réalisateurs",
+    desc: "196 cinéastes, leur style et leurs films au catalogue",
   },
 ]
 
@@ -175,7 +176,7 @@ export default function Home() {
               className="mt-6 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
             >
               <ArrowLeft className="w-4 h-4 inline-block mr-1" />
-              Back
+              Retour
             </motion.button>
           </>
         ) : (
@@ -209,7 +210,7 @@ export default function Home() {
               </motion.div>
 
               <h1 className="font-display text-5xl sm:text-7xl text-[var(--foreground)]">
-                What are we watching tonight<span className="text-[var(--accent)]"> ?</span>
+                On regarde quoi ce soir<span className="text-[var(--accent)]"> ?</span>
               </h1>
             </motion.div>
 
@@ -257,7 +258,7 @@ export default function Home() {
                 className="mt-10 flex flex-col items-center gap-3"
               >
                 <p className="text-xs uppercase tracking-widest text-[var(--muted)]">
-                  Explore by genre
+                  Tirer dans un genre
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {displayGenres.map((genre, i) => (
@@ -275,7 +276,7 @@ export default function Home() {
                         activeGenre === genre ? "genre-pill-active" : ""
                       }`}
                     >
-                      {genre}
+                      {genreLabel(genre)}
                     </motion.button>
                   ))}
                 </div>
@@ -290,7 +291,7 @@ export default function Home() {
               className="mt-12 w-full"
             >
               <p className="text-xs uppercase tracking-widest text-[var(--muted)] text-center mb-4">
-                Devenez cinephile
+                Apprendre le cinéma
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {EDUCATION_CARDS.map((card) => (
@@ -327,7 +328,7 @@ export default function Home() {
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                   <strong className="text-[var(--foreground)]">{stats.watched}</strong>
-                  {stats.watched === 1 ? "film watched" : "films watched"}
+                  {stats.watched === 1 ? "film vu" : "films vus"}
                 </Link>
                 {stats.streak > 0 && (
                   <>
@@ -337,7 +338,7 @@ export default function Home() {
                       className="flex items-center gap-1 hover:text-[var(--foreground)] transition-colors"
                     >
                       <strong className="text-[var(--foreground)]">{stats.streak}</strong>
-                      {stats.streak === 1 ? "week" : "weeks"}
+                      {stats.streak === 1 ? "semaine" : "semaines"}
                     </Link>
                   </>
                 )}
@@ -356,7 +357,7 @@ export default function Home() {
                   href="/login"
                   className="text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
                 >
-                  Sign in to save your progress
+                  Se connecter pour garder sa collection
                   <ArrowRight className="w-4 h-4 inline-block ml-1" />
                 </Link>
               </motion.div>

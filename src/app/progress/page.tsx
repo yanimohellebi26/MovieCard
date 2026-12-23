@@ -53,7 +53,7 @@ export default async function ProgressPage() {
           href="/recap"
           className="px-4 py-2 text-sm font-medium rounded-lg border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--accent)] hover:border-[var(--accent)]/40 transition-colors"
         >
-          Mon annee cinema
+          Mon année cinéma
         </Link>
       </div>
 
@@ -83,7 +83,7 @@ export default async function ProgressPage() {
 
           <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-4">
             <h2 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-              Countries
+              Pays
             </h2>
             <CountryChart data={countryCounts} />
           </div>
@@ -96,9 +96,9 @@ export default async function ProgressPage() {
       {/* Empty state */}
       {totalWatched === 0 && (
         <div className="text-center py-12 text-[var(--muted)]">
-          <p className="text-lg">No films watched yet</p>
+          <p className="text-lg">Aucun film vu pour l&apos;instant</p>
           <p className="text-sm mt-1">
-            Start by getting a film suggestion on the home page!
+            Tirez un film au sort depuis l&apos;accueil pour commencer.
           </p>
         </div>
       )}

@@ -22,7 +22,7 @@ export default async function ProfilePage() {
     countAchievements(supabase, user.id),
   ])
 
-  const displayName = profile?.display_name ?? user.email?.split("@")[0] ?? "Cinephile"
+  const displayName = profile?.display_name ?? user.email?.split("@")[0] ?? "Cinéphile"
 
   return (
     <div className="max-w-md mx-auto px-4 py-8">
@@ -45,7 +45,7 @@ export default async function ProfilePage() {
         </div>
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-4 text-center">
           <p className="text-xl font-bold text-[var(--foreground)]">{totalCards}</p>
-          <p className="text-xs text-[var(--muted)]">Cards</p>
+          <p className="text-xs text-[var(--muted)]">Cartes</p>
         </div>
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-4 text-center">
           <p className="text-xl font-bold text-[var(--foreground)]">{totalBadges}</p>

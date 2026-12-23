@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server"
 import { getMovieById, getMoviesByIds } from "@/lib/supabase/queries/movies"
 import { getUserMovie } from "@/lib/supabase/queries/user-movies"
 import { getConnectionsForMovie } from "@/lib/supabase/queries/connections"
+import { genreLabel, joinLabels } from "@/lib/labels"
 import { MovieDetails } from "@/components/movie/movie-details"
 import { WatchButton } from "./watch-button"
 import type { PreWatchContext, FilmConnection, Movie } from "@/types"
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
   const title = `${movie.title} (${movie.year}) — MovieCard`
   const description = movie.synopsis
     ? movie.synopsis.slice(0, 160)
-    : `${movie.title} de ${movie.director} (${movie.year}) — ${(movie.genre ?? []).join(", ")}`
+    : `${movie.title} de ${movie.director} (${movie.year}) — ${joinLabels(movie.genre ?? [], genreLabel)}`
 
   return {
     title,
@@ -133,7 +134,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
               href={`/movie/${movie.id}/review`}
               className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[var(--accent)] text-black font-semibold hover:opacity-90 transition-opacity"
             >
-              {userMovie?.rating ? "Edit my review" : "Leave a review"}
+              {userMovie?.rating ? "Modifier mon avis" : "Donner mon avis"}
             </Link>
           )}
 
@@ -142,7 +143,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
               href={`/login?redirect=/movie/${movie.id}`}
               className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[var(--accent)] text-black font-semibold hover:opacity-90 transition-opacity"
             >
-              Se connecter pour tracker ce film
+              Se connecter pour suivre ce film
             </Link>
           )}
         </div>

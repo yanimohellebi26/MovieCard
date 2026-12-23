@@ -17,10 +17,10 @@ export default function GlobalError({ error, reset }: ErrorProps) {
     <div className="min-h-[50vh] flex flex-col items-center justify-center gap-6 px-4">
       <div className="text-center">
         <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
-          Something went wrong
+          Une erreur est survenue
         </h2>
         <p className="text-[var(--muted)] max-w-md">
-          An unexpected error occurred. Please try again or go back to the home page.
+          La page n&apos;a pas pu s&apos;afficher. Réessayez, ou revenez à l&apos;accueil.
         </p>
       </div>
       <div className="flex gap-3">
@@ -29,13 +29,13 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           onClick={reset}
           className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-black font-semibold hover:opacity-90 transition-opacity"
         >
-          Try again
+          Réessayer
         </button>
         <Link
           href="/"
           className="px-5 py-2.5 rounded-xl border border-[var(--card-border)] text-[var(--foreground)] hover:bg-[var(--card-bg)] transition-colors"
         >
-          Home
+          Accueil
         </Link>
       </div>
     </div>

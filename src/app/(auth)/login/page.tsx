@@ -8,16 +8,9 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-const FILM_QUOTES = [
-  { quote: "Cinema is the most beautiful fraud in the world.", author: "Jean-Luc Godard" },
-  { quote: "A film is a petrified fountain of thought.", author: "Jean Cocteau" },
-  { quote: "Cinema is a matter of what's in the frame and what's out.", author: "Martin Scorsese" },
-  { quote: "Every great film should seem new every time you see it.", author: "Roger Ebert" },
-]
-
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-[calc(100vh-10rem)] flex items-center justify-center"><div className="animate-pulse text-[var(--muted)]">Loading...</div></div>}>
+    <Suspense fallback={<div className="min-h-[calc(100vh-10rem)] flex items-center justify-center"><div className="animate-pulse text-[var(--muted)]">Chargement…</div></div>}>
       <LoginContent />
     </Suspense>
   )
@@ -32,20 +25,17 @@ function LoginContent() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(
     searchParams.get("error") === "visitor"
-      ? "The demo account is unavailable right now. Please try again in a minute."
+      ? "Le compte de démonstration ne répond pas. Réessayez dans une minute."
       : null
   )
   const [loading, setLoading] = useState(false)
-
-  // Pick a deterministic quote based on the day
-  const quote = FILM_QUOTES[new Date().getDate() % FILM_QUOTES.length]
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setError(null)
 
     if (!isSupabaseConfigured()) {
-      setError("Supabase is not configured yet. Add the environment variables in .env.local")
+      setError("Supabase n'est pas configuré : ajoutez les variables d'environnement dans .env.local")
       return
     }
 
@@ -60,8 +50,8 @@ function LoginContent() {
     if (authError) {
       setError(
         authError.message === "Invalid login credentials"
-          ? "Incorrect email or password"
-          : authError.message
+          ? "Adresse e-mail ou mot de passe incorrect"
+          : "La connexion a échoué. Réessayez dans un instant."
       )
       setLoading(false)
       return
@@ -73,7 +63,7 @@ function LoginContent() {
 
   async function handleGoogleLogin() {
     if (!isSupabaseConfigured()) {
-      setError("Supabase is not configured yet. Add the environment variables in .env.local")
+      setError("Supabase n'est pas configuré : ajoutez les variables d'environnement dans .env.local")
       return
     }
     const supabase = createClient()
@@ -110,9 +100,9 @@ function LoginContent() {
               </svg>
             </span>
           </div>
-          <h1 className="font-display text-4xl text-[var(--foreground)]">Sign In</h1>
+          <h1 className="font-display text-4xl text-[var(--foreground)]">Connexion</h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Get back to your collection and stats
+            Retrouvez votre collection et votre progression
           </p>
         </motion.div>
 
@@ -125,9 +115,9 @@ function LoginContent() {
         >
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <Input
-              label="Email"
+              label="Adresse e-mail"
               type="email"
-              placeholder="you@email.com"
+              placeholder="vous@exemple.fr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -135,7 +125,7 @@ function LoginContent() {
             />
 
             <Input
-              label="Password"
+              label="Mot de passe"
               type="password"
               placeholder="••••••••"
               value={password}
@@ -151,7 +141,7 @@ function LoginContent() {
             )}
 
             <Button type="submit" loading={loading} className="mt-1">
-              Sign in
+              Se connecter
             </Button>
           </form>
 
@@ -160,7 +150,7 @@ function LoginContent() {
               <div className="w-full border-t border-[var(--card-border)]" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-[var(--card-bg)] px-2 text-[var(--muted)]">or</span>
+              <span className="bg-[var(--card-bg)] px-2 text-[var(--muted)]">ou</span>
             </div>
           </div>
 
@@ -176,17 +166,17 @@ function LoginContent() {
               <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
             </svg>
-            Continue with Google
+            Continuer avec Google
           </Button>
 
           <a
             href="/visiteur"
             className="mt-3 flex w-full items-center justify-center rounded-xl border border-[var(--accent)]/40 px-4 py-2.5 text-sm font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/10"
           >
-            Explore as a visitor
+            Explorer en visiteur
           </a>
           <p className="mt-2 text-center text-xs text-[var(--muted)]">
-            A demo collection, read-only. No account needed.
+            Une collection de démonstration, en lecture seule et sans compte.
           </p>
         </motion.div>
 
@@ -196,26 +186,12 @@ function LoginContent() {
           transition={{ delay: 0.3, duration: 0.4 }}
           className="mt-5 text-center text-sm text-[var(--muted)]"
         >
-          No account?{" "}
+          Pas encore de compte ?{" "}
           <Link href="/register" className="text-[var(--accent)] hover:underline">
-            Sign up
+            Créer un compte
           </Link>
         </motion.p>
 
-        {/* Film quote */}
-        <motion.blockquote
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="mt-10 text-center"
-        >
-          <p className="font-display text-sm text-[var(--muted)]/60 leading-relaxed">
-            &laquo; {quote.quote} &raquo;
-          </p>
-          <cite className="text-xs text-[var(--muted)]/40 not-italic mt-1 block">
-            — {quote.author}
-          </cite>
-        </motion.blockquote>
       </div>
     </div>
   )

@@ -17,8 +17,8 @@ const SCORE_COMPONENTS: readonly {
   { key: "filmsWatchedScore", label: "Films vus", max: 30, icon: Film },
   { key: "movementCoverage", label: "Mouvements", max: 20, icon: Clapperboard },
   { key: "countryDiversity", label: "Pays", max: 15, icon: Globe2 },
-  { key: "eraCoverage", label: "Epoques", max: 15, icon: Clock },
-  { key: "directorDepth", label: "Realisateurs", max: 10, icon: Users },
+  { key: "eraCoverage", label: "Époques", max: 15, icon: Clock },
+  { key: "directorDepth", label: "Réalisateurs", max: 10, icon: Users },
   { key: "journeyCompletion", label: "Parcours", max: 10, icon: Route },
 ]
 

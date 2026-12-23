@@ -48,12 +48,12 @@ export function CardGallery({ cards, movies }: CardGalleryProps) {
           onChange={(e) => setFilterRarity(e.target.value as Rarity | "")}
           className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
         >
-          <option value="">All rarities</option>
-          <option value="common">Common</option>
-          <option value="uncommon">Uncommon</option>
+          <option value="">Tous les tirages</option>
+          <option value="common">Commune</option>
+          <option value="uncommon">Peu commune</option>
           <option value="rare">Rare</option>
-          <option value="epic">Epic</option>
-          <option value="legendary">Legendary</option>
+          <option value="epic">Épique</option>
+          <option value="legendary">Légendaire</option>
         </select>
 
         <select
@@ -61,17 +61,17 @@ export function CardGallery({ cards, movies }: CardGalleryProps) {
           onChange={(e) => setSortBy(e.target.value as "date" | "rarity" | "rating")}
           className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
         >
-          <option value="date">Most recent</option>
-          <option value="rarity">By rarity</option>
+          <option value="date">Plus récentes</option>
+          <option value="rarity">Par rareté</option>
         </select>
       </div>
 
       {/* Grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-12 text-[var(--muted)]">
-          <p className="text-lg">No cards yet</p>
+          <p className="text-lg">Aucune carte pour l&apos;instant</p>
           <p className="text-sm mt-1">
-            Watch films and generate your first cards!
+            Chaque film vu donne une carte.
           </p>
         </div>
       ) : (

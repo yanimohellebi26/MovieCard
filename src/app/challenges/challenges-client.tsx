@@ -39,7 +39,7 @@ export function ChallengesClient({
   watchedMovieIds,
   isLoggedIn,
 }: ChallengesClientProps) {
-  const [tab, setTab] = useState<Tab>("active")
+  const [tab, setTab] = useState<Tab>(activeChallenges.length > 0 ? "active" : "past")
   const watchedSet = new Set(watchedMovieIds)
 
   const challenges = tab === "active" ? activeChallenges : pastChallenges
@@ -59,7 +59,7 @@ export function ChallengesClient({
                 : "text-[var(--muted)] hover:text-[var(--foreground)]"
             )}
           >
-            {t === "active" ? `En cours (${activeChallenges.length})` : `Passes (${pastChallenges.length})`}
+            {t === "active" ? `En cours (${activeChallenges.length})` : `Passés (${pastChallenges.length})`}
           </button>
         ))}
       </div>
@@ -76,8 +76,8 @@ export function ChallengesClient({
           {challenges.length === 0 ? (
             <div className="text-center py-12 text-[var(--muted)]">
               {tab === "active"
-                ? "Aucun defi en cours pour le moment."
-                : "Aucun defi passe."}
+                ? "Aucun défi en cours. Les défis passés restent faisables."
+                : "Aucun défi passé."}
             </div>
           ) : (
             challenges.map((challenge) => {
@@ -139,7 +139,7 @@ export function ChallengesClient({
                     <div className="mb-4">
                       <div className="flex items-center justify-between text-xs text-[var(--muted)] mb-1">
                         <span>{watchedInChallenge.length}/{totalFilms} films</span>
-                        <span>{Math.round(pct)}%</span>
+                        <span>{Math.round(pct)} %</span>
                       </div>
                       <div className="h-2 rounded-full bg-[var(--card-border)] overflow-hidden">
                         <div
@@ -196,7 +196,7 @@ export function ChallengesClient({
                   {challenge.badge_key && (
                     <div className="mt-4 pt-3 border-t border-[var(--card-border)] flex items-center gap-2 text-xs text-[var(--muted)]">
                       <Trophy className="w-3.5 h-3.5 text-[var(--accent)]" />
-                      Badge debloquable en completant ce defi
+                      Un badge à gagner en voyant tous les films
                     </div>
                   )}
                 </div>

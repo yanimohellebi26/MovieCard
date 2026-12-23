@@ -5,15 +5,15 @@ import { Calendar, Film, Star, User, Award, Skull } from "lucide-react"
 import type { FactType } from "@/types"
 
 export const metadata = {
-  title: "Aujourd'hui dans le cinema | MovieCard",
-  description: "Chaque jour, un fait marquant de l'histoire du cinema.",
+  title: "Aujourd'hui dans le cinéma | MovieCard",
+  description: "Chaque jour, un fait marquant de l'histoire du cinéma.",
 }
 
 const FACT_TYPE_CONFIG: Record<FactType, { label: string; icon: typeof Film; color: string }> = {
   release: { label: "Sortie de film", icon: Film, color: "#3b82f6" },
   birthday: { label: "Naissance", icon: Star, color: "#f59e0b" },
-  award: { label: "Recompense", icon: Award, color: "#a855f7" },
-  event: { label: "Evenement", icon: Calendar, color: "#22c55e" },
+  award: { label: "Récompense", icon: Award, color: "#a855f7" },
+  event: { label: "Événement", icon: Calendar, color: "#22c55e" },
   death: { label: "Disparition", icon: Skull, color: "#64748b" },
 }
 
@@ -38,7 +38,7 @@ export default async function TodayPage() {
     <div className="max-w-3xl mx-auto px-4 py-12">
       <div className="text-center mb-10">
         <p className="text-xs uppercase tracking-widest text-[var(--muted)] mb-2">
-          Aujourd&apos;hui dans le cinema
+          Aujourd&apos;hui dans le cinéma
         </p>
         <h1 className="text-4xl font-bold text-[var(--foreground)] font-display capitalize">
           {dateStr}
@@ -54,7 +54,7 @@ export default async function TodayPage() {
             Pas de fait pour aujourd&apos;hui
           </h2>
           <p className="text-[var(--muted)]">
-            Les faits quotidiens sont en cours de preparation.
+            Les faits quotidiens sont en cours de préparation.
           </p>
         </div>
       )}

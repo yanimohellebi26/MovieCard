@@ -1,5 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Challenge, UserChallenge } from "@/types"
+import { withAccents } from "@/lib/accents"
+
+const accentedChallenge = (challenge: Challenge): Challenge => ({
+  ...challenge,
+  title_fr: withAccents(challenge.title_fr),
+  description: withAccents(challenge.description),
+})
 
 export async function getActiveChallenges(
   supabase: SupabaseClient
@@ -13,7 +20,7 @@ export async function getActiveChallenges(
     .order("starts_at", { ascending: false })
 
   if (error) throw error
-  return (data ?? []) as Challenge[]
+  return ((data ?? []) as Challenge[]).map(accentedChallenge)
 }
 
 export async function getPastChallenges(
@@ -29,7 +36,7 @@ export async function getPastChallenges(
     .limit(limit)
 
   if (error) throw error
-  return (data ?? []) as Challenge[]
+  return ((data ?? []) as Challenge[]).map(accentedChallenge)
 }
 
 export async function getUpcomingChallenges(
@@ -43,7 +50,7 @@ export async function getUpcomingChallenges(
     .order("starts_at", { ascending: true })
 
   if (error) throw error
-  return (data ?? []) as Challenge[]
+  return ((data ?? []) as Challenge[]).map(accentedChallenge)
 }
 
 export async function getUserChallenges(

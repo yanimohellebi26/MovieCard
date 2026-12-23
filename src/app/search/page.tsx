@@ -3,7 +3,7 @@ import { SearchClient } from "./search-client"
 
 export const metadata = {
   title: "Recherche — MovieCard",
-  description: "Rechercher des films, realisateurs, mouvements et termes de cinema.",
+  description: "Rechercher un film, un cinéaste, un mouvement ou un terme.",
 }
 
 export default function SearchPage() {

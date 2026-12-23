@@ -58,12 +58,12 @@ export function ChatWindow() {
         if (!response.ok) {
           const err = await response.json().catch(() => ({}))
           throw new Error(
-            (err as Record<string, string>).error ?? "Server error"
+            (err as Record<string, string>).error ?? "Le serveur ne répond pas."
           )
         }
 
         if (!response.body) {
-          throw new Error("No stream available")
+          throw new Error("La réponse n'est pas arrivée.")
         }
 
         const reader = response.body.getReader()
@@ -111,8 +111,8 @@ export function ChatWindow() {
           role: "assistant",
           content:
             err instanceof Error
-              ? `Sorry, an error occurred: ${err.message}`
-              : "Sorry, an error occurred.",
+              ? err.message
+              : "La réponse n'est pas arrivée. Réessayez.",
         }
         setMessages((prev) => [...prev, errorMessage])
         setStreamingContent("")
@@ -137,10 +137,10 @@ export function ChatWindow() {
       {/* Header */}
       <div className="px-4 py-3 border-b border-[var(--card-border)]">
         <h1 className="text-lg font-bold text-[var(--foreground)]">
-          CineBot — Your cinema assistant
+          CinéBot
         </h1>
         <p className="text-xs text-[var(--muted)]">
-          It knows the films in the database and your personal history
+          Il connaît les 341 films du catalogue et ceux que vous avez vus. Ses réponses sont écrites par un modèle (Gemini) et peuvent contenir des erreurs.
         </p>
       </div>
 
@@ -150,8 +150,8 @@ export function ChatWindow() {
           <div className="text-center py-8">
             <Clapperboard className="w-10 h-10 text-[var(--muted)] mx-auto mb-3" />
             <p className="text-[var(--muted)] text-sm">
-              Hey! I&apos;m your cinema assistant. Ask me about a film,
-              request recommendations, or let&apos;s talk cinema!
+              Demandez-lui un film pour ce soir, une comparaison
+              ou des précisions sur un film du catalogue.
             </p>
           </div>
         )}

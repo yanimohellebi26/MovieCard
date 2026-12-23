@@ -1,5 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Journey, JourneyStep } from "@/types"
+import { withAccents } from "@/lib/accents"
+
+const accentedJourney = (journey: Journey): Journey => ({
+  ...journey,
+  title_fr: withAccents(journey.title_fr),
+  description: withAccents(journey.description),
+})
 
 export async function getJourneys(
   supabase: SupabaseClient
@@ -10,7 +17,7 @@ export async function getJourneys(
     .order("difficulty", { ascending: true })
 
   if (error) throw error
-  return (data ?? []) as Journey[]
+  return ((data ?? []) as Journey[]).map(accentedJourney)
 }
 
 export async function getJourneyBySlug(
@@ -24,7 +31,7 @@ export async function getJourneyBySlug(
     .single()
 
   if (error && error.code !== "PGRST116") throw error
-  return (data as Journey) ?? null
+  return data ? accentedJourney(data as Journey) : null
 }
 
 export async function getJourneySteps(
@@ -38,7 +45,11 @@ export async function getJourneySteps(
     .order("step_order", { ascending: true })
 
   if (error) throw error
-  return (data ?? []) as JourneyStep[]
+  return ((data ?? []) as JourneyStep[]).map((step) => ({
+    ...step,
+    intro_text: withAccents(step.intro_text),
+    transition_text: withAccents(step.transition_text),
+  }))
 }
 
 export async function getUserJourney(

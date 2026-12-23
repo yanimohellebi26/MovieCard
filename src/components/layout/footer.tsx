@@ -48,14 +48,14 @@ export function Footer() {
               Movie<span className="text-[var(--accent)]">Card</span>
             </span>
             <p className="text-xs text-[var(--muted)]">
-              200+ masterpieces of world cinema
+              341 films du cinéma mondial, de 1920 à aujourd&apos;hui
             </p>
           </div>
 
           {/* Nav links */}
           <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--foreground)] transition-colors">
-              Home
+              Accueil
             </Link>
             <span className="text-[var(--card-border)]">·</span>
             <Link href="/collection" className="hover:text-[var(--foreground)] transition-colors">
@@ -63,7 +63,7 @@ export function Footer() {
             </Link>
             <span className="text-[var(--card-border)]">·</span>
             <Link href="/progress" className="hover:text-[var(--foreground)] transition-colors">
-              Progress
+              Progression
             </Link>
           </div>
 

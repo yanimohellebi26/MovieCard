@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
   const geminiKey = process.env.GEMINI_API_KEY
   if (!vertex && !geminiKey) {
     return NextResponse.json(
-      { error: "AI provider not configured" },
+      { error: "Aucun modèle n'est configuré" },
       { status: 503 }
     )
   }
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
 
   if (!enrichment) {
     return NextResponse.json(
-      { error: "Failed to generate anecdotes" },
+      { error: "Les anecdotes n'ont pas pu être écrites" },
       { status: 502 }
     )
   }
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
 
   if (!serviceRoleKey || !supabaseUrl) {
     return NextResponse.json(
-      { error: "Service configuration missing" },
+      { error: "Configuration du service incomplète" },
       { status: 503 }
     )
   }
@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
   if (updateError) {
     console.error("Failed to save enrichment:", updateError)
     return NextResponse.json(
-      { error: "Failed to save anecdotes" },
+      { error: "Les anecdotes n'ont pas pu être enregistrées" },
       { status: 500 }
     )
   }

@@ -9,7 +9,7 @@ import type { Card, UserMovie } from "@/types"
 export const DEMO_USER_ID = "0d3e0000-0000-4000-8000-00000000d3e0"
 export const DEMO_EMAIL = "visiteur@moviecard.example"
 export const DEMO_READ_ONLY_MESSAGE =
-  "Visitor mode: this demo account is read-only. Sign up to save your own films."
+  "Mode visiteur : ce compte de démonstration est en lecture seule. Créez un compte pour enregistrer vos films."
 
 export function isDemoUser(user: Pick<User, "id"> | null | undefined): boolean {
   return user?.id === DEMO_USER_ID

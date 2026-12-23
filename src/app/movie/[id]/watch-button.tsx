@@ -102,7 +102,7 @@ export function WatchButton({ movieId, movie, currentStatus }: WatchButtonProps)
           href={`/movie/${movieId}/review`}
           className="flex items-center justify-center gap-2 text-sm text-[var(--accent)] hover:underline"
         >
-          Leave a review
+          Donner mon avis
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
@@ -112,7 +112,7 @@ export function WatchButton({ movieId, movie, currentStatus }: WatchButtonProps)
   if (currentStatus === "watching") {
     return (
       <Button onClick={handleWatched} loading={loading}>
-        I watched it — Leave a review
+        Je l&apos;ai vu
       </Button>
     )
   }
@@ -120,7 +120,7 @@ export function WatchButton({ movieId, movie, currentStatus }: WatchButtonProps)
   return (
     <Button onClick={handleWatch} loading={loading}>
       <Play className="w-4 h-4 mr-1.5 inline-block" />
-      I&apos;m watching this tonight
+      Je le regarde ce soir
     </Button>
   )
 }

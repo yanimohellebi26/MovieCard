@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { countryLabel, genreLabel, sortedByLabel } from "@/lib/labels"
 
 interface MovieFiltersProps {
   readonly genres: readonly string[]
@@ -14,21 +15,24 @@ interface MovieFiltersProps {
 }
 
 const DECADES = [
-  { label: "Before 1960", value: "1920" },
-  { label: "1960s", value: "1960" },
-  { label: "1970s", value: "1970" },
-  { label: "1980s", value: "1980" },
-  { label: "1990s", value: "1990" },
-  { label: "2000s", value: "2000" },
-  { label: "2010s", value: "2010" },
-  { label: "2020s", value: "2020" },
+  { label: "Années 1920", value: "1920" },
+  { label: "Années 1930", value: "1930" },
+  { label: "Années 1940", value: "1940" },
+  { label: "Années 1950", value: "1950" },
+  { label: "Années 1960", value: "1960" },
+  { label: "Années 1970", value: "1970" },
+  { label: "Années 1980", value: "1980" },
+  { label: "Années 1990", value: "1990" },
+  { label: "Années 2000", value: "2000" },
+  { label: "Années 2010", value: "2010" },
+  { label: "Années 2020", value: "2020" },
 ]
 
 const RUNTIMES = [
-  { label: "< 90 min", value: 90 },
-  { label: "< 2h", value: 120 },
-  { label: "< 2h30", value: 150 },
-  { label: "< 3h", value: 180 },
+  { label: "Moins de 1 h 30", value: 90 },
+  { label: "Moins de 2 h", value: 120 },
+  { label: "Moins de 2 h 30", value: 150 },
+  { label: "Moins de 3 h", value: 180 },
 ]
 
 export function MovieFilters({ genres, countries, onFiltersChange }: MovieFiltersProps) {
@@ -88,7 +92,7 @@ export function MovieFilters({ genres, countries, onFiltersChange }: MovieFilter
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
-        Filters {hasFilters ? "(active)" : "(optional)"}
+        Filtres {hasFilters ? "(actifs)" : "(facultatifs)"}
       </button>
 
       {isOpen && (
@@ -98,9 +102,9 @@ export function MovieFilters({ genres, countries, onFiltersChange }: MovieFilter
             onChange={(e) => handleChange({ genre: e.target.value })}
             className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           >
-            <option value="">All genres</option>
-            {genres.map((g) => (
-              <option key={g} value={g}>{g}</option>
+            <option value="">Tous les genres</option>
+            {sortedByLabel(genres, genreLabel).map((g) => (
+              <option key={g} value={g}>{genreLabel(g)}</option>
             ))}
           </select>
 
@@ -109,9 +113,9 @@ export function MovieFilters({ genres, countries, onFiltersChange }: MovieFilter
             onChange={(e) => handleChange({ country: e.target.value })}
             className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           >
-            <option value="">All countries</option>
-            {countries.map((c) => (
-              <option key={c} value={c}>{c}</option>
+            <option value="">Tous les pays</option>
+            {sortedByLabel(countries, countryLabel).map((c) => (
+              <option key={c} value={c}>{countryLabel(c)}</option>
             ))}
           </select>
 
@@ -124,7 +128,7 @@ export function MovieFilters({ genres, countries, onFiltersChange }: MovieFilter
             }
             className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           >
-            <option value="">Any duration</option>
+            <option value="">Toutes les durées</option>
             {RUNTIMES.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
             ))}
@@ -135,7 +139,7 @@ export function MovieFilters({ genres, countries, onFiltersChange }: MovieFilter
             onChange={(e) => handleChange({ decade: e.target.value })}
             className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           >
-            <option value="">Any era</option>
+            <option value="">Toutes les époques</option>
             {DECADES.map((d) => (
               <option key={d.value} value={d.value}>{d.label}</option>
             ))}
@@ -147,7 +151,7 @@ export function MovieFilters({ genres, countries, onFiltersChange }: MovieFilter
               onClick={handleReset}
               className="col-span-2 text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
             >
-              Reset filters
+              Effacer les filtres
             </button>
           )}
         </div>

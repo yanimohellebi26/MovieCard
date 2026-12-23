@@ -5,6 +5,8 @@ import { useSearchParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Search, Film, Users, BookOpen, GraduationCap, Route, X } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { withAccents } from "@/lib/accents"
+import { periodLabel } from "@/lib/labels"
 import { cn } from "@/lib/utils/cn"
 
 interface SearchResult {
@@ -17,7 +19,7 @@ interface SearchResult {
 
 const TYPE_CONFIG = {
   movie: { label: "Films", icon: Film },
-  director: { label: "Realisateurs", icon: Users },
+  director: { label: "Réalisateurs", icon: Users },
   movement: { label: "Mouvements", icon: BookOpen },
   glossary: { label: "Glossaire", icon: GraduationCap },
   journey: { label: "Parcours", icon: Route },
@@ -92,7 +94,7 @@ export function SearchClient() {
         type: "movement",
         id: m.id,
         title: m.name_fr,
-        subtitle: m.period,
+        subtitle: periodLabel(m.period),
         href: `/movements/${m.slug}`,
       })
     }
@@ -102,7 +104,7 @@ export function SearchClient() {
         type: "glossary",
         id: g.id,
         title: g.term_fr,
-        subtitle: g.category,
+        subtitle: "Terme du glossaire",
         href: `/glossary?search=${encodeURIComponent(g.term_fr)}`,
       })
     }
@@ -111,8 +113,8 @@ export function SearchClient() {
       searchResults.push({
         type: "journey",
         id: j.id,
-        title: j.title_fr,
-        subtitle: j.category,
+        title: withAccents(j.title_fr),
+        subtitle: "Parcours",
         href: `/journeys/${j.slug}`,
       })
     }
@@ -156,12 +158,13 @@ export function SearchClient() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher films, realisateurs, mouvements, termes..."
+          placeholder="Un film, un nom, un mouvement, un terme"
           className="w-full pl-12 pr-12 py-4 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl text-[var(--foreground)] placeholder:text-[var(--muted)]/50 focus:outline-none focus:border-[var(--accent)]/40 text-lg"
           autoFocus
         />
         {query && (
           <button
+            aria-label="Effacer la recherche"
             onClick={() => setQuery("")}
             className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-[var(--muted)] hover:text-[var(--foreground)]"
           >
@@ -211,13 +214,13 @@ export function SearchClient() {
       {loading && (
         <div className="flex items-center gap-2 text-[var(--muted)] py-8">
           <div className="w-4 h-4 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
-          Recherche...
+          Recherche…
         </div>
       )}
 
       {!loading && query.length >= 2 && results.length === 0 && (
         <div className="text-center py-12 text-[var(--muted)]">
-          Aucun resultat pour &ldquo;{query}&rdquo;
+          Aucun résultat pour « {query} »
         </div>
       )}
 
@@ -265,7 +268,7 @@ export function SearchClient() {
       {!loading && query.length < 2 && (
         <div className="text-center py-12 text-[var(--muted)]">
           <Search className="w-12 h-12 mx-auto mb-4 opacity-30" />
-          <p>Tapez au moins 2 caracteres pour lancer la recherche.</p>
+          <p>Tapez au moins deux lettres.</p>
         </div>
       )}
     </div>

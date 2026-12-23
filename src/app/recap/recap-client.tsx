@@ -46,10 +46,10 @@ export function RecapClient({ year, stats }: RecapClientProps) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <h1 className="text-3xl font-bold text-[var(--foreground)] mb-4">
-          Mon annee cinema {year}
+          Mon année cinéma {year}
         </h1>
         <p className="text-[var(--muted)]">
-          Vous n&apos;avez pas encore regarde de films cette annee. Commencez votre voyage cinematographique !
+          Aucun film vu cette année pour l&apos;instant.
         </p>
       </div>
     )
@@ -64,12 +64,12 @@ export function RecapClient({ year, stats }: RecapClientProps) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <p className="text-sm text-[var(--accent)] font-medium mb-2">RECAPITULATIF</p>
+        <p className="text-sm text-[var(--accent)] font-medium mb-2">Récapitulatif</p>
         <h1 className="text-4xl font-bold text-[var(--foreground)]">
-          Mon annee cinema {year}
+          Mon année cinéma {year}
         </h1>
         <p className="text-[var(--muted)] mt-2">
-          Votre parcours cinematographique en chiffres.
+          Vos films de l&apos;année en chiffres.
         </p>
       </motion.div>
 
@@ -84,19 +84,19 @@ export function RecapClient({ year, stats }: RecapClientProps) {
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 text-center col-span-2">
           <Film className="w-8 h-8 text-[var(--accent)] mx-auto mb-2" />
           <p className="text-5xl font-bold text-[var(--foreground)]">{stats.filmsWatched}</p>
-          <p className="text-sm text-[var(--muted)]">films regardes</p>
+          <p className="text-sm text-[var(--muted)]">films vus</p>
         </div>
 
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-center">
           <Clock className="w-5 h-5 text-[var(--accent)] mx-auto mb-1" />
           <p className="text-3xl font-bold text-[var(--foreground)]">{stats.totalHours}h</p>
-          <p className="text-xs text-[var(--muted)]">de cinema</p>
+          <p className="text-xs text-[var(--muted)]">de cinéma</p>
         </div>
 
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-center">
           <Globe2 className="w-5 h-5 text-[var(--accent)] mx-auto mb-1" />
           <p className="text-3xl font-bold text-[var(--foreground)]">{stats.uniqueCountries}</p>
-          <p className="text-xs text-[var(--muted)]">pays explores</p>
+          <p className="text-xs text-[var(--muted)]">pays explorés</p>
         </div>
       </motion.div>
 
@@ -110,7 +110,7 @@ export function RecapClient({ year, stats }: RecapClientProps) {
       >
         <div className="flex items-center gap-2 mb-4">
           <Calendar className="w-5 h-5 text-[var(--accent)]" />
-          <h2 className="text-lg font-semibold text-[var(--foreground)]">Activite mensuelle</h2>
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">Films vus par mois</h2>
         </div>
         <div className="flex items-end gap-1 h-32">
           {stats.monthCounts.map((month) => {
@@ -149,7 +149,7 @@ export function RecapClient({ year, stats }: RecapClientProps) {
         {stats.favoriteDirector && (
           <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5">
             <Users className="w-5 h-5 text-[var(--accent)] mb-2" />
-            <p className="text-sm text-[var(--muted)]">Realisateur favori</p>
+            <p className="text-sm text-[var(--muted)]">Cinéaste le plus vu</p>
             <p className="text-lg font-bold text-[var(--foreground)]">{stats.favoriteDirector}</p>
             <p className="text-xs text-[var(--muted)]">{stats.favoriteDirectorCount} films vus</p>
           </div>
@@ -158,7 +158,7 @@ export function RecapClient({ year, stats }: RecapClientProps) {
         {stats.bestFilm && (
           <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5">
             <Star className="w-5 h-5 text-yellow-400 mb-2" />
-            <p className="text-sm text-[var(--muted)]">Film prefere</p>
+            <p className="text-sm text-[var(--muted)]">Film le mieux noté</p>
             <p className="text-lg font-bold text-[var(--foreground)] line-clamp-2">{stats.bestFilm}</p>
             <p className="text-xs text-[var(--muted)]">Note : {stats.bestRating}/10</p>
           </div>
@@ -166,14 +166,14 @@ export function RecapClient({ year, stats }: RecapClientProps) {
 
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5">
           <Clapperboard className="w-5 h-5 text-[var(--accent)] mb-2" />
-          <p className="text-sm text-[var(--muted)]">Mouvements decouverts</p>
+          <p className="text-sm text-[var(--muted)]">Mouvements découverts</p>
           <p className="text-3xl font-bold text-[var(--foreground)]">{stats.uniqueMovements}</p>
         </div>
 
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5">
           <Star className="w-5 h-5 text-[var(--accent)] mb-2" />
           <p className="text-sm text-[var(--muted)]">Note moyenne</p>
-          <p className="text-3xl font-bold text-[var(--foreground)]">{stats.avgRating.toFixed(1)}</p>
+          <p className="text-3xl font-bold text-[var(--foreground)]">{stats.avgRating.toFixed(1).replace(".", ",")}</p>
         </div>
       </motion.div>
 
@@ -188,16 +188,16 @@ export function RecapClient({ year, stats }: RecapClientProps) {
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-center">
           <Layers className="w-6 h-6 text-[var(--accent)] mx-auto mb-2" />
           <p className="text-3xl font-bold text-[var(--foreground)]">{stats.totalCards}</p>
-          <p className="text-xs text-[var(--muted)]">cartes collectionnees</p>
+          <p className="text-xs text-[var(--muted)]">cartes collectionnées</p>
           {stats.legendaryCards > 0 && (
-            <p className="text-xs text-yellow-400 mt-1">{stats.legendaryCards} legendaire{stats.legendaryCards > 1 ? "s" : ""}</p>
+            <p className="text-xs text-yellow-400 mt-1">{stats.legendaryCards} légendaire{stats.legendaryCards > 1 ? "s" : ""}</p>
           )}
         </div>
 
         <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-5 text-center">
           <Trophy className="w-6 h-6 text-[var(--accent)] mx-auto mb-2" />
           <p className="text-3xl font-bold text-[var(--foreground)]">{stats.cinephileScore}</p>
-          <p className="text-xs text-[var(--muted)]">score cinephile</p>
+          <p className="text-xs text-[var(--muted)]">score cinéphile</p>
           <p className="text-xs text-[var(--accent)] mt-1">{stats.cinephileTitle}</p>
         </div>
       </motion.div>
@@ -211,10 +211,10 @@ export function RecapClient({ year, stats }: RecapClientProps) {
         transition={{ delay: 0.6 }}
       >
         <p className="text-sm text-[var(--muted)]">
-          Continue ton voyage cinematographique en {year + 1}.
+          La suite en {year + 1}.
         </p>
         <p className="text-xs text-[var(--muted)]/50 mt-2">
-          MovieCard — On ne nait pas cinephile, on le devient.
+          On ne naît pas cinéphile, on le devient.
         </p>
       </motion.div>
     </div>

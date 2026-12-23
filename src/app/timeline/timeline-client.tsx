@@ -4,6 +4,8 @@ import { useState, useRef } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight, Film, Star } from "lucide-react"
+import { periodLabel } from "@/lib/labels"
+import { movementLabel, movementSlug } from "@/lib/movements"
 import { cn } from "@/lib/utils/cn"
 import type { Movie, Movement } from "@/types"
 
@@ -81,7 +83,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
 
   const filteredMovies = selectedData
     ? filterMovement
-      ? selectedData.movies.filter((m) => m.movement === filterMovement)
+      ? selectedData.movies.filter((m) => movementSlug(m.movement) === filterMovement)
       : selectedData.movies
     : []
 
@@ -142,7 +144,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
         <button
           onClick={() => scrollTimeline("left")}
           className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-1.5 rounded-full bg-[var(--background)]/90 border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-          aria-label="Scroll left"
+          aria-label="Décennies précédentes"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -155,7 +157,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
             {decades.map(({ decade, movies: decadeMovies }) => {
               const isSelected = selectedDecade === decade
               const movieCount = filterMovement
-                ? decadeMovies.filter((m) => m.movement === filterMovement).length
+                ? decadeMovies.filter((m) => movementSlug(m.movement) === filterMovement).length
                 : decadeMovies.length
               const barHeight = Math.max(24, Math.min(160, movieCount * 4))
 
@@ -210,7 +212,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
                     "text-xs font-semibold mt-0.5",
                     isSelected ? "text-[var(--foreground)]" : "text-[var(--muted)]"
                   )}>
-                    {decade}s
+                    {decade}
                   </span>
 
                   {/* Tick on axis */}
@@ -230,7 +232,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
         <button
           onClick={() => scrollTimeline("right")}
           className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-1.5 rounded-full bg-[var(--background)]/90 border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-          aria-label="Scroll right"
+          aria-label="Décennies suivantes"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -247,7 +249,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
             className="overflow-hidden"
           >
             <h3 className="text-sm font-semibold text-[var(--muted)] mb-2">
-              Mouvements actifs dans les annees {selectedDecade}
+              Mouvements actifs dans les années {selectedDecade}
             </h3>
             <div className="flex flex-wrap gap-2">
               {activeMovements.map((m) => (
@@ -265,7 +267,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
                     style={{ backgroundColor: getMovementColor(m.slug) }}
                   />
                   {m.name_fr}
-                  <span className="text-[var(--muted)]">({m.period})</span>
+                  <span className="text-[var(--muted)]">({periodLabel(m.period)})</span>
                 </Link>
               ))}
             </div>
@@ -285,7 +287,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-[var(--foreground)]">
-                Annees {selectedDecade}
+                Années {selectedDecade}
                 {filterMovement && (
                   <span className="text-sm font-normal text-[var(--muted)] ml-2">
                     — {movements.find((m) => m.slug === filterMovement)?.name_fr}
@@ -299,7 +301,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
 
             {filteredMovies.length === 0 ? (
               <p className="text-center py-8 text-[var(--muted)]">
-                Aucun film dans cette selection.
+                Aucun film dans cette sélection.
               </p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -326,8 +328,8 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
                       {movie.movement && (
                         <div
                           className="absolute top-2 left-2 w-3 h-3 rounded-full border-2 border-white/50"
-                          style={{ backgroundColor: getMovementColor(movie.movement) }}
-                          title={movie.movement.replace(/-/g, " ")}
+                          style={{ backgroundColor: getMovementColor(movementSlug(movie.movement)) }}
+                          title={movementLabel(movie.movement)}
                         />
                       )}
 
@@ -360,7 +362,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
       {!selectedDecade && (
         <div className="text-center py-12">
           <p className="text-[var(--muted)]">
-            Cliquez sur une decennie pour explorer ses films et mouvements.
+            Choisissez une décennie pour voir ses films et ses mouvements.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm">
             <div className="text-center">
@@ -373,7 +375,7 @@ export function TimelineClient({ decades, movements }: TimelineClientProps) {
               <p className="text-2xl font-bold text-[var(--foreground)]">
                 {decades.length}
               </p>
-              <p className="text-[var(--muted)]">decennies</p>
+              <p className="text-[var(--muted)]">décennies</p>
             </div>
             <div className="text-center">
               <p className="text-2xl font-bold text-[var(--foreground)]">

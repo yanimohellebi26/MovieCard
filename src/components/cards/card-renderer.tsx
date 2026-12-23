@@ -4,6 +4,7 @@ import { Clapperboard, Star } from "lucide-react"
 import type { Movie, Rarity } from "@/types"
 import type { CardPalette } from "@/lib/card-engine/palettes"
 import { RARITY_COLORS } from "@/lib/card-engine/constants"
+import { countryLabel, genreLabel, joinLabels } from "@/lib/labels"
 import { CardRarityBadge } from "./card-rarity-badge"
 import { CardEffects } from "./card-effects"
 
@@ -118,7 +119,7 @@ export function CardRenderer({
 
             {mode !== "preview" && (
               <p className="text-[10px] text-white/50 truncate">
-                {movie.genre.slice(0, 2).join(" · ")} · {movie.country[0]}
+                {joinLabels(movie.genre.slice(0, 2), genreLabel)} · {countryLabel(movie.country[0])}
               </p>
             )}
 

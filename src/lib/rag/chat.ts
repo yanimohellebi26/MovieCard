@@ -1,10 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Movie } from "@/types"
 import filmEmbeddings from "@/data/film-embeddings.json"
+import { countryLabel, genreLabel, joinLabels } from "@/lib/labels"
 import { buildFilmIndex, fuseRankings, parseQuestion, searchFilms, type FilmIndex } from "./search"
 import { decodeVector, rankByVector, toUnitVector, type Vector } from "./vectors"
 
-interface ChatContext {
+export interface ChatContext {
   readonly relevantMovies: readonly Movie[]
   readonly watchedMovieTitles: readonly string[]
   readonly favoriteMovies: readonly string[]
@@ -128,21 +129,21 @@ export function buildSystemPrompt(context: ChatContext): string {
   const movieDescriptions = context.relevantMovies
     .map(
       (m) =>
-        `- "${m.title}" (${m.year}) by ${m.director} [${m.country.join(", ")}] — ${m.genre.join(", ")}${m.synopsis ? `\n  Synopsis: ${m.synopsis.slice(0, 200)}...` : ""}${m.cultural_note ? `\n  Cultural note: ${m.cultural_note.slice(0, 200)}...` : ""}`
+        `- "${m.title}" (${m.year}) by ${m.director} [${joinLabels(m.country, countryLabel)}], ${joinLabels(m.genre, genreLabel)}${m.synopsis ? `\n  Synopsis: ${m.synopsis.slice(0, 200)}...` : ""}${m.cultural_note ? `\n  Cultural note: ${m.cultural_note.slice(0, 200)}...` : ""}`
     )
     .join("\n")
 
   const watchedList =
     context.watchedMovieTitles.length > 0
       ? context.watchedMovieTitles.slice(0, 20).join("\n- ")
-      : "No films watched yet"
+      : "aucun"
 
   const favorites =
     context.favoriteMovies.length > 0
       ? context.favoriteMovies.join(", ")
-      : "No favorites yet"
+      : "aucun"
 
-  return `You are CineBot, a passionate and knowledgeable cinema assistant. You are part of the MovieCard application, a cinema discovery app with collectible cards.
+  return `You are CinéBot, the cinema assistant of MovieCard, a French application that draws a film for tonight and gives a collectible card for each film watched.
 
 USER CONTEXT:
 - Films watched: ${context.totalWatched}
@@ -154,8 +155,9 @@ REFERENCE FILMS (database):
 ${movieDescriptions}
 
 INSTRUCTIONS:
-- Reply in English, in an engaging and cinematic manner
-- Be passionate but not condescending
+- Reply in French, addressing the user as "vous". If the question is written in another language, reply in that language
+- The synopses above are in English: never quote them, say things in the language of the reply
+- Warm and precise, no flattery, no emoji, no Markdown (plain text; "- " for a list)
 - If you reference a film from the database, mention its exact title
 - You can recommend films from the database that the user hasn't watched yet
 - If the user asks for recommendations, base them on their tastes (genres, countries, favorite directors)

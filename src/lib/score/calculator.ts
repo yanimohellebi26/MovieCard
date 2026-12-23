@@ -17,11 +17,11 @@ const TITLES: readonly { readonly min: number; readonly title: string; readonly 
   { min: 0, title: "Spectateur", titleFr: "Spectateur", level: 1 },
   { min: 11, title: "Curieux", titleFr: "Curieux", level: 2 },
   { min: 26, title: "Amateur", titleFr: "Amateur", level: 3 },
-  { min: 41, title: "Cinephile", titleFr: "Cinephile", level: 4 },
-  { min: 56, title: "Passionne", titleFr: "Passionne", level: 5 },
+  { min: 41, title: "Cinéphile", titleFr: "Cinéphile", level: 4 },
+  { min: 56, title: "Cinéphile averti", titleFr: "Cinéphile averti", level: 5 },
   { min: 71, title: "Connaisseur", titleFr: "Connaisseur", level: 6 },
-  { min: 86, title: "Maitre", titleFr: "Maitre", level: 7 },
-  { min: 96, title: "Legende", titleFr: "Legende", level: 8 },
+  { min: 86, title: "Virtuose", titleFr: "Virtuose", level: 7 },
+  { min: 96, title: "Légende", titleFr: "Légende", level: 8 },
 ]
 
 function getTitle(score: number): { title: string; titleFr: string; level: number } {

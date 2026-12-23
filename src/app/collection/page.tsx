@@ -31,10 +31,10 @@ export default async function CollectionPage() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-[var(--foreground)]">
-            My Collection
+            Ma collection
           </h1>
           <p className="text-[var(--muted)] mt-1">
-            {totalCards} {totalCards === 1 ? "card" : "cards"}
+            {totalCards} {totalCards === 1 ? "carte" : "cartes"}
           </p>
         </div>
 

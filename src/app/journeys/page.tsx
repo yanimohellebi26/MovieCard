@@ -6,21 +6,21 @@ import { cn } from "@/lib/utils/cn"
 import type { Journey, JourneyCategory, Difficulty } from "@/types"
 
 export const metadata = {
-  title: "Parcours cinematographiques | MovieCard",
-  description: "Des parcours guides pour devenir cinephile. Explorez le cinema par mouvement, realisateur ou theme.",
+  title: "Parcours cinématographiques | MovieCard",
+  description: "Des suites de films commentées, par mouvement, cinéaste ou thème.",
 }
 
 const CATEGORY_CONFIG: Record<JourneyCategory, { label: string; icon: typeof BookOpen; color: string }> = {
   movement: { label: "Mouvement", icon: BookOpen, color: "#3b82f6" },
-  director: { label: "Realisateur", icon: User, color: "#a855f7" },
-  theme: { label: "Theme", icon: Palette, color: "#f59e0b" },
+  director: { label: "Cinéaste", icon: User, color: "#a855f7" },
+  theme: { label: "Thème", icon: Palette, color: "#f59e0b" },
   skill: { label: "Niveau", icon: GraduationCap, color: "#22c55e" },
 }
 
 const DIFFICULTY_CONFIG: Record<Difficulty, { label: string; color: string }> = {
-  beginner: { label: "Debutant", color: "#22c55e" },
-  intermediate: { label: "Intermediaire", color: "#f59e0b" },
-  advanced: { label: "Avance", color: "#ef4444" },
+  beginner: { label: "Débutant", color: "#22c55e" },
+  intermediate: { label: "Intermédiaire", color: "#f59e0b" },
+  advanced: { label: "Avancé", color: "#ef4444" },
 }
 
 export default async function JourneysPage() {
@@ -47,20 +47,19 @@ export default async function JourneysPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-[var(--foreground)]">
-          Parcours cinematographiques
+          Parcours cinématographiques
         </h1>
         <p className="text-[var(--muted)] mt-2 max-w-2xl">
-          Des sequences de films guides pour apprendre le cinema pas a pas.
-          Chaque parcours vous emmene a travers 4 a 10 films avec du contexte
-          avant et apres chaque visionnage.
+          Quatre à dix films dans un ordre choisi, avec quelques lignes avant chacun
+          pour savoir quoi regarder.
         </p>
       </div>
 
       {journeys.length === 0 ? (
         <div className="text-center py-20">
           <Film className="w-12 h-12 text-[var(--accent)] mx-auto mb-3" />
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">Bientot disponible</h2>
-          <p className="text-[var(--muted)]">Les parcours sont en cours de preparation.</p>
+          <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">Parcours indisponibles</h2>
+          <p className="text-[var(--muted)]">La base ne répond pas pour l&apos;instant. Réessayez dans une minute.</p>
         </div>
       ) : (
         <div className="space-y-12">
@@ -73,7 +72,7 @@ export default async function JourneysPage() {
               <section key={cat}>
                 <div className="flex items-center gap-2 mb-5">
                   <config.icon className="w-5 h-5" style={{ color: config.color }} />
-                  <h2 className="text-xl font-bold text-[var(--foreground)]">{config.label}s</h2>
+                  <h2 className="text-xl font-bold text-[var(--foreground)]">{cat === "skill" ? "Pour commencer" : `${config.label}s`}</h2>
                   <span className="text-xs text-[var(--muted)]">({items.length})</span>
                 </div>
 
@@ -127,7 +126,7 @@ function JourneyCard({ journey }: { readonly journey: Journey }) {
         {journey.estimated_hours && (
           <span className="flex items-center gap-1">
             <Clock className="w-3 h-3" />
-            ~{journey.estimated_hours}h
+            environ {journey.estimated_hours} h
           </span>
         )}
       </div>

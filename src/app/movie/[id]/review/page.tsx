@@ -61,7 +61,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
       {/* Review form */}
       <section className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-6 mb-8">
         <h2 className="text-lg font-semibold text-[var(--foreground)] mb-4">
-          {userMovie?.rating ? "Edit my review" : "My review"}
+          {userMovie?.rating ? "Modifier mon avis" : "Mon avis"}
         </h2>
         <MovieReviewForm
           movieId={movie.id}

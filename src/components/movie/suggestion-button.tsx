@@ -97,7 +97,7 @@ export function SuggestionButton({ onClick, isLoading }: SuggestionButtonProps) 
               animate={{ rotate: 360 }}
               transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
             />
-            <span className="text-[var(--muted)]">Searching...</span>
+            <span className="text-[var(--muted)]">Tirage en cours…</span>
           </span>
         ) : (
           <span className="flex items-center justify-center gap-3">
@@ -106,7 +106,7 @@ export function SuggestionButton({ onClick, isLoading }: SuggestionButtonProps) 
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
             </span>
-            <span>Suggest a film</span>
+            <span>Tirer un film au sort</span>
             <svg className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>

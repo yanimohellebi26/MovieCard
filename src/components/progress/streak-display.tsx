@@ -37,11 +37,11 @@ export function StreakDisplay({ streak, mode = "full" }: StreakDisplayProps) {
           <p className="text-2xl font-bold text-[var(--foreground)]">
             {streak.current_weekly}{" "}
             <span className="text-base font-normal text-[var(--muted)]">
-              {streak.current_weekly === 1 ? "week" : "weeks"}
+              {streak.current_weekly === 1 ? "semaine de suite" : "semaines de suite"}
             </span>
           </p>
           <p className="text-sm text-[var(--muted)]">
-            Record: {streak.best_weekly} weeks
+            Record : {streak.best_weekly} {streak.best_weekly > 1 ? "semaines" : "semaine"}
           </p>
         </div>
       </div>
@@ -49,12 +49,12 @@ export function StreakDisplay({ streak, mode = "full" }: StreakDisplayProps) {
       {streak.current_monthly > 0 && (
         <div className="mt-4 pt-4 border-t border-[var(--card-border)]">
           <p className="text-sm text-[var(--muted)]">
-            Monthly streak:{" "}
+            Série mensuelle :{" "}
             <span className="text-[var(--foreground)] font-medium">
-              {streak.current_monthly} months
+              {streak.current_monthly} mois
             </span>
             <span className="text-[var(--muted)]">
-              {" "}(record: {streak.best_monthly})
+              {" "}(record : {streak.best_monthly})
             </span>
           </p>
         </div>

@@ -5,7 +5,7 @@ import type { Movie, Movement } from "@/types"
 
 export const metadata = {
   title: "Frise chronologique — MovieCard",
-  description: "Explorez l'histoire du cinema a travers les mouvements, les realisateurs et les films cles.",
+  description: "Les 341 films du catalogue par décennie et par mouvement.",
 }
 
 interface DecadeData {
@@ -50,7 +50,7 @@ export default async function TimelinePage() {
         Frise chronologique
       </h1>
       <p className="text-[var(--muted)] mb-8">
-        Explorez l&apos;histoire du cinema a travers les decennies, les mouvements et les films cles.
+        Les films du catalogue par décennie, avec les mouvements de l&apos;époque.
       </p>
 
       <TimelineClient decades={decades} movements={movements} />

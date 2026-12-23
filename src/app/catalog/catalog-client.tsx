@@ -5,6 +5,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Search, Filter, X, ChevronDown, Star, Clock, Calendar } from "lucide-react"
+import { countryLabel, genreLabel, joinLabels, sortedByLabel } from "@/lib/labels"
+import { formatRuntime } from "@/lib/utils/format"
 import { cn } from "@/lib/utils/cn"
 import { createClient as createBrowserClient } from "@/lib/supabase/client"
 import type { Movie } from "@/types"
@@ -15,23 +17,25 @@ interface CatalogClientProps {
 }
 
 const DECADES = [
-  { label: "Avant 1950", value: "1920" },
-  { label: "1950s", value: "1950" },
-  { label: "1960s", value: "1960" },
-  { label: "1970s", value: "1970" },
-  { label: "1980s", value: "1980" },
-  { label: "1990s", value: "1990" },
-  { label: "2000s", value: "2000" },
-  { label: "2010s", value: "2010" },
-  { label: "2020s", value: "2020" },
+  { label: "Années 1920", value: "1920" },
+  { label: "Années 1930", value: "1930" },
+  { label: "Années 1940", value: "1940" },
+  { label: "Années 1950", value: "1950" },
+  { label: "Années 1960", value: "1960" },
+  { label: "Années 1970", value: "1970" },
+  { label: "Années 1980", value: "1980" },
+  { label: "Années 1990", value: "1990" },
+  { label: "Années 2000", value: "2000" },
+  { label: "Années 2010", value: "2010" },
+  { label: "Années 2020", value: "2020" },
 ]
 
 type SortOption = "year_desc" | "year_asc" | "title_asc" | "rating_desc"
 
 const SORT_OPTIONS: readonly { readonly label: string; readonly value: SortOption }[] = [
-  { label: "Plus recents", value: "year_desc" },
+  { label: "Plus récents", value: "year_desc" },
   { label: "Plus anciens", value: "year_asc" },
-  { label: "A - Z", value: "title_asc" },
+  { label: "De A à Z", value: "title_asc" },
   { label: "Meilleure note", value: "rating_desc" },
 ]
 
@@ -142,7 +146,7 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
         <input
           type="text"
-          placeholder="Rechercher un film, un realisateur..."
+          placeholder="Rechercher un film, un nom"
           defaultValue={search}
           onChange={(e) => handleSearchChange(e.target.value)}
           className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl pl-10 pr-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50 focus:border-[var(--accent)]/50 transition-all"
@@ -212,8 +216,8 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
                   className="w-full bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 >
                   <option value="">Tous les genres</option>
-                  {genres.map((g) => (
-                    <option key={g} value={g}>{g}</option>
+                  {sortedByLabel(genres, genreLabel).map((g) => (
+                    <option key={g} value={g}>{genreLabel(g)}</option>
                   ))}
                 </select>
               </div>
@@ -226,20 +230,20 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
                   className="w-full bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 >
                   <option value="">Tous les pays</option>
-                  {countries.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                  {sortedByLabel(countries, countryLabel).map((c) => (
+                    <option key={c} value={c}>{countryLabel(c)}</option>
                   ))}
                 </select>
               </div>
 
               <div>
-                <label className="text-xs text-[var(--muted)] mb-1 block">Epoque</label>
+                <label className="text-xs text-[var(--muted)] mb-1 block">Époque</label>
                 <select
                   value={decade}
                   onChange={(e) => setDecade(e.target.value)}
                   className="w-full bg-[var(--background)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 >
-                  <option value="">Toutes les epoques</option>
+                  <option value="">Toutes les époques</option>
                   {DECADES.map((d) => (
                     <option key={d.value} value={d.value}>{d.label}</option>
                   ))}
@@ -252,7 +256,7 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
 
       {/* Results count */}
       <div className="text-xs text-[var(--muted)] mb-4">
-        {loading ? "Chargement..." : `${totalCount} film${totalCount !== 1 ? "s" : ""}`}
+        {loading ? "Chargement…" : `${totalCount} film${totalCount !== 1 ? "s" : ""}`}
       </div>
 
       {/* Movie grid */}
@@ -275,8 +279,8 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
       {/* Empty state */}
       {!loading && movies.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-[var(--muted)] text-lg">Aucun film trouve</p>
-          <p className="text-[var(--muted)] text-sm mt-1">Essayez d&apos;ajuster vos filtres</p>
+          <p className="text-[var(--muted)] text-lg">Aucun film ne correspond</p>
+          <p className="text-[var(--muted)] text-sm mt-1">Retirez un filtre pour élargir la liste.</p>
         </div>
       )}
 
@@ -301,7 +305,7 @@ export function CatalogClient({ genres, countries }: CatalogClientProps) {
             disabled={page === 1}
             className="px-3 py-2 rounded-lg text-sm border border-[var(--card-border)] text-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
-            Precedent
+            Précédent
           </button>
 
           <div className="flex items-center gap-1">
@@ -380,19 +384,19 @@ function MovieCard({ movie }: { readonly movie: Movie }) {
               {movie.imdb_rating && (
                 <span className="flex items-center gap-0.5">
                   <Star className="w-3 h-3 text-[var(--accent)] fill-[var(--accent)]" />
-                  {movie.imdb_rating.toFixed(1)}
+                  {movie.imdb_rating.toFixed(1).replace(".", ",")}
                 </span>
               )}
               {movie.runtime && (
                 <span className="flex items-center gap-0.5">
                   <Clock className="w-3 h-3" />
-                  {movie.runtime}min
+                  {formatRuntime(movie.runtime)}
                 </span>
               )}
             </div>
             {movie.genre.length > 0 && (
               <p className="text-[10px] text-white/60 mt-1 line-clamp-1">
-                {movie.genre.slice(0, 2).join(" / ")}
+                {joinLabels(movie.genre.slice(0, 2), genreLabel)}
               </p>
             )}
           </div>
