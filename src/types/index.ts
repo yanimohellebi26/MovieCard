@@ -51,14 +51,12 @@ export interface Card {
   readonly created_at: string;
 }
 
+/** How the card was printed. Cards made before December 2026 hold older keys: read the seed instead. */
 export interface CardTraits {
-  readonly background: string;
-  readonly border: string;
-  readonly palette: readonly string[];
-  readonly holo_effect: string;
-  readonly texture: string;
-  readonly accent: string;
-  readonly typography: string;
+  readonly print?: string;
+  readonly composition?: string;
+  readonly paper?: string;
+  readonly ink?: string;
 }
 
 export interface UserProfile {

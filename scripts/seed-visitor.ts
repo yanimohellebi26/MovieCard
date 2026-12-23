@@ -85,12 +85,8 @@ function main() {
   watched.forEach((film, i) => {
     const card = generateCardTraits(DEMO_USER_ID, film.id, watchedAt[i].getTime())
     rarityCounts[card.rarity] += 1
-    const traits = {
-      ...card.traits,
-      palette: [card.palette.primary, card.palette.secondary, card.palette.tertiary, card.palette.accent],
-    }
     lines.push(
-      `insert into public.cards (user_id, movie_id, seed, serial_number, rarity, traits, created_at) select '${DEMO_USER_ID}', '${film.id}', ${card.seed}, coalesce(max(serial_number), 0) + 1, '${card.rarity}', ${sql(JSON.stringify(traits))}::jsonb, ${sql(watchedAt[i].toISOString())} from public.cards;`
+      `insert into public.cards (user_id, movie_id, seed, serial_number, rarity, traits, created_at) select '${DEMO_USER_ID}', '${film.id}', ${card.seed}, coalesce(max(serial_number), 0) + 1, '${card.rarity}', ${sql(JSON.stringify(card.traits))}::jsonb, ${sql(watchedAt[i].toISOString())} from public.cards;`
     )
   })
 

@@ -1,23 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Page, PageTitle } from "@/components/layout/page"
+import { buttonClass } from "@/components/ui/button"
 
-export const metadata: Metadata = { title: "Page introuvable | MovieCard" }
+export const metadata: Metadata = { title: "Page introuvable, MovieCard" }
 
 export default function NotFound() {
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-6 px-4 text-center">
-      <h1 className="font-display text-5xl text-[var(--foreground)]">Cette page n&apos;est pas à l&apos;affiche</h1>
-      <p className="max-w-md text-[var(--muted)]">
-        L&apos;adresse est fausse ou le film n&apos;est plus au catalogue.
-      </p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Link href="/catalog" className="px-5 py-2.5 rounded-lg bg-[var(--accent)] text-black font-semibold">
-          Retour au catalogue
-        </Link>
-        <Link href="/" className="px-5 py-2.5 rounded-lg border border-[var(--card-border)] text-[var(--foreground)]">
-          Accueil
-        </Link>
+    <Page>
+      <PageTitle title="Cette page n'est pas à l'affiche">
+        <p>L&apos;adresse est fausse ou le film n&apos;est plus au catalogue.</p>
+      </PageTitle>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/catalog" className={buttonClass()}>Voir le catalogue</Link>
+        <Link href="/" className={buttonClass("secondary")}>Retour à l&apos;accueil</Link>
       </div>
-    </div>
+    </Page>
   )
 }

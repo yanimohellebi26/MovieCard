@@ -1,123 +1,68 @@
-import { createClient } from "@/lib/supabase/server"
-import { getTodayFact } from "@/lib/supabase/queries/daily-facts"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { Calendar, Film, Star, User, Award, Skull } from "lucide-react"
+import { Notice, Page, PageTitle } from "@/components/layout/page"
+import { SectionNav } from "@/components/layout/section-nav"
+import { getCatalogue } from "@/lib/catalogue"
+import { getTodayFact } from "@/lib/supabase/queries/daily-facts"
+import { createClient } from "@/lib/supabase/server"
+import { tmdbImage } from "@/lib/tmdb/image"
 import type { FactType } from "@/types"
 
-export const metadata = {
-  title: "Aujourd'hui dans le cinéma | MovieCard",
-  description: "Chaque jour, un fait marquant de l'histoire du cinéma.",
+export const metadata: Metadata = {
+  title: "Aujourd'hui dans le cinéma, MovieCard",
+  description: "Un fait de l'histoire du cinéma, à la date du jour.",
 }
 
-const FACT_TYPE_CONFIG: Record<FactType, { label: string; icon: typeof Film; color: string }> = {
-  release: { label: "Sortie de film", icon: Film, color: "#3b82f6" },
-  birthday: { label: "Naissance", icon: Star, color: "#f59e0b" },
-  award: { label: "Récompense", icon: Award, color: "#a855f7" },
-  event: { label: "Événement", icon: Calendar, color: "#22c55e" },
-  death: { label: "Disparition", icon: Skull, color: "#64748b" },
+const FACT_LABELS: Record<FactType, string> = {
+  release: "Sortie de film",
+  birthday: "Naissance",
+  award: "Récompense",
+  event: "Événement",
+  death: "Disparition",
 }
 
 export default async function TodayPage() {
-  const supabase = await createClient()
-  let fact = null
-
-  try {
-    fact = await getTodayFact(supabase)
-  } catch {
-    // Table may not exist
-  }
-
-  const now = new Date()
-  const dateStr = now.toLocaleDateString("fr-FR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  })
+  const fact = await getTodayFact(await createClient()).catch(() => null)
+  const film = fact?.related_movie_id
+    ? (await getCatalogue()).find((f) => f.id === fact.related_movie_id)
+    : undefined
+  const date = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long" })
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <div className="text-center mb-10">
-        <p className="text-xs uppercase tracking-widest text-[var(--muted)] mb-2">
-          Aujourd&apos;hui dans le cinéma
-        </p>
-        <h1 className="text-4xl font-bold text-[var(--foreground)] font-display capitalize">
-          {dateStr}
-        </h1>
-      </div>
-
-      {fact ? (
-        <DailyFactCard fact={fact} />
-      ) : (
-        <div className="text-center py-16">
-          <Calendar className="w-12 h-12 text-[var(--accent)] mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">
-            Pas de fait pour aujourd&apos;hui
-          </h2>
-          <p className="text-[var(--muted)]">
-            Les faits quotidiens sont en cours de préparation.
-          </p>
-        </div>
-      )}
-    </div>
-  )
-}
-
-function DailyFactCard({ fact }: { readonly fact: NonNullable<Awaited<ReturnType<typeof getTodayFact>>> }) {
-  const config = FACT_TYPE_CONFIG[fact.fact_type as FactType] ?? FACT_TYPE_CONFIG.event
-  const Icon = config.icon
-
-  return (
-    <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-8 relative overflow-hidden">
-      {/* Decorative accent */}
-      <div
-        className="absolute top-0 left-0 right-0 h-1"
-        style={{ backgroundColor: config.color }}
-      />
-
-      <div className="flex items-center gap-2 mb-4">
-        <div
-          className="w-8 h-8 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: `${config.color}15` }}
-        >
-          <Icon className="w-4 h-4" style={{ color: config.color }} />
-        </div>
-        <span className="text-xs font-medium" style={{ color: config.color }}>
-          {config.label}
-        </span>
-        {fact.year_event && (
-          <span className="text-xs text-[var(--muted)]">
-            — {fact.year_event}
-          </span>
+    <>
+      <SectionNav of="learn" />
+      <Page>
+        <PageTitle title={`Un ${date} dans le cinéma`} />
+        {fact ? (
+          <div className="sheet grid max-w-4xl gap-8 p-6 sm:p-10 md:grid-cols-[1fr_11rem]">
+            <div>
+              <p className="poster-type text-6xl">{fact.year_event ?? FACT_LABELS[fact.fact_type]}</p>
+              {fact.year_event && <p className="mt-1 text-sm text-muted">{FACT_LABELS[fact.fact_type]}</p>}
+              <p className="mt-5 max-w-xl text-lg leading-relaxed">{fact.fact_text}</p>
+              {(fact.related_director || fact.source) && (
+                <p className="mt-4 text-sm text-muted">
+                  {[fact.related_director, fact.source && `Source : ${fact.source}`].filter(Boolean).join(". ")}
+                </p>
+              )}
+              {film && (
+                <Link href={`/movie/${film.id}`} className="text-link mt-6 inline-block py-1">
+                  Voir la fiche de {film.title}
+                </Link>
+              )}
+            </div>
+            {film?.poster_url && (
+              <img src={tmdbImage(film.poster_url, "w342")} alt="" className="w-40 md:w-full" />
+            )}
+          </div>
+        ) : (
+          <Notice title="Rien de noté à cette date">
+            <p>
+              Le calendrier ne couvre pas encore tous les jours. La{" "}
+              <Link href="/timeline" className="text-link">frise</Link> montre tout le catalogue, année par année.
+            </p>
+          </Notice>
         )}
-      </div>
-
-      <p className="text-lg text-[var(--foreground)] leading-relaxed">
-        {fact.fact_text}
-      </p>
-
-      <div className="flex items-center gap-4 mt-6 text-xs text-[var(--muted)]">
-        {fact.related_director && (
-          <span className="flex items-center gap-1">
-            <User className="w-3 h-3" />
-            {fact.related_director}
-          </span>
-        )}
-        {fact.source && (
-          <span>{fact.source}</span>
-        )}
-      </div>
-
-      {fact.related_movie_id && (
-        <div className="mt-4 pt-4 border-t border-[var(--card-border)]">
-          <Link
-            href={`/movie/${fact.related_movie_id}`}
-            className="text-sm text-[var(--accent)] hover:underline flex items-center gap-1"
-          >
-            <Film className="w-3 h-3" />
-            Voir le film dans notre catalogue
-          </Link>
-        </div>
-      )}
-    </div>
+      </Page>
+    </>
   )
 }

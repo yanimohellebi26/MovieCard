@@ -1,128 +1,125 @@
 "use client"
 
-import { useState } from "react"
-import type { Card, Movie, Rarity } from "@/types"
-import { CardRenderer } from "./card-renderer"
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { Notice } from "@/components/layout/page"
+import { buttonClass } from "@/components/ui/button"
+import { Select } from "@/components/ui/input"
+import { RARITIES } from "@/lib/card-engine/constants"
+import { PRINT_LABELS } from "@/lib/card-engine/design"
+import type { CatalogueFilm } from "@/lib/catalogue"
+import { readVisitorCards } from "@/lib/visitor-cards"
+import type { Card, Rarity } from "@/types"
 import { CardDetailModal } from "./card-detail-modal"
+import { LobbyCard } from "./lobby-card"
 
 interface CardGalleryProps {
   readonly cards: readonly Card[]
-  readonly movies: ReadonlyMap<string, Movie>
+  readonly films: readonly CatalogueFilm[]
+  readonly total: number
+  /** The demo account: cards won while visiting live in this browser. */
+  readonly visitor: boolean
 }
 
-export function CardGallery({ cards, movies }: CardGalleryProps) {
-  const [selectedCard, setSelectedCard] = useState<Card | null>(null)
-  const [filterRarity, setFilterRarity] = useState<Rarity | "">("")
-  const [sortBy, setSortBy] = useState<"date" | "rarity" | "rating">("date")
+interface HeldCard {
+  readonly card: Card
+  readonly film: CatalogueFilm
+}
 
-  const rarityOrder: Record<Rarity, number> = {
-    common: 0,
-    uncommon: 1,
-    rare: 2,
-    epic: 3,
-    legendary: 4,
+export function CardGallery({ cards, films, total, visitor }: CardGalleryProps) {
+  const [won, setWon] = useState<readonly HeldCard[]>([])
+  const [selected, setSelected] = useState<HeldCard | null>(null)
+  const [rarity, setRarity] = useState<Rarity | "">("")
+  const [sort, setSort] = useState<"date" | "rarity">("date")
+
+  useEffect(() => {
+    // Storage is only known in the browser, after the first render.
+    if (visitor) queueMicrotask(() => setWon(readVisitorCards()))
+  }, [visitor])
+
+  const filmById = new Map(films.map((f) => [f.id, f]))
+  const held: HeldCard[] = [
+    ...won.filter((w) => !cards.some((c) => c.movie_id === w.film.id)),
+    ...cards.flatMap((card) => {
+      const film = filmById.get(card.movie_id)
+      return film ? [{ card, film }] : []
+    }),
+  ]
+
+  if (held.length === 0) {
+    return (
+      <Notice title="Le mur est encore vide">
+        <p>
+          Votre première carte arrive avec votre premier film : ouvrez sa fiche et choisissez « J&apos;ai vu ce film ».
+        </p>
+        <Link href="/" className={buttonClass("primary", "mt-6")}>
+          Voir le film de ce soir
+        </Link>
+      </Notice>
+    )
   }
 
-  const filtered = cards
-    .filter((c) => !filterRarity || c.rarity === filterRarity)
-    .toSorted((a, b) => {
-      switch (sortBy) {
-        case "rarity":
-          return rarityOrder[b.rarity] - rarityOrder[a.rarity]
-        case "rating":
-          return 0 // Cards don't carry rating directly
-        case "date":
-        default:
-          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-      }
-    })
-
-  const selectedMovie = selectedCard ? movies.get(selectedCard.movie_id) : undefined
+  const shown = held
+    .filter(({ card }) => !rarity || card.rarity === rarity)
+    .toSorted(
+      (a, b) =>
+        (sort === "rarity" ? RARITIES.indexOf(b.card.rarity) - RARITIES.indexOf(a.card.rarity) : 0) ||
+        Date.parse(b.card.created_at) - Date.parse(a.card.created_at)
+    )
 
   return (
-    <div>
-      {/* Filters */}
-      <div className="flex flex-wrap gap-3 mb-6">
-        <select
-          value={filterRarity}
-          onChange={(e) => setFilterRarity(e.target.value as Rarity | "")}
-          className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-        >
-          <option value="">Tous les tirages</option>
-          <option value="common">Commune</option>
-          <option value="uncommon">Peu commune</option>
-          <option value="rare">Rare</option>
-          <option value="epic">Épique</option>
-          <option value="legendary">Légendaire</option>
-        </select>
-
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as "date" | "rarity" | "rating")}
-          className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-lg px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-        >
-          <option value="date">Plus récentes</option>
-          <option value="rarity">Par rareté</option>
-        </select>
+    <>
+      <div className="mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-rule pb-6">
+        <p className="text-[0.9375rem] text-muted">
+          <span className="poster-type mr-2 text-3xl text-foreground">
+            {held.length} / {total}
+          </span>
+          {held.length === 1 ? "carte" : "cartes"} du jeu
+        </p>
+        <div className="grid w-full grid-cols-2 gap-4 sm:w-auto">
+          <Select label="Tirage" value={rarity} onChange={(e) => setRarity(e.target.value as Rarity | "")}>
+            <option value="">Tous</option>
+            {RARITIES.map((r) => (
+              <option key={r} value={r}>
+                {PRINT_LABELS[r]} ({held.filter(({ card }) => card.rarity === r).length})
+              </option>
+            ))}
+          </Select>
+          <Select label="Ordre" value={sort} onChange={(e) => setSort(e.target.value as "date" | "rarity")}>
+            <option value="date">Plus récentes</option>
+            <option value="rarity">Plus rares</option>
+          </Select>
+        </div>
       </div>
 
-      {/* Grid */}
-      {filtered.length === 0 ? (
-        <div className="text-center py-12 text-[var(--muted)]">
-          <p className="text-lg">Aucune carte pour l&apos;instant</p>
-          <p className="text-sm mt-1">
-            Chaque film vu donne une carte.
-          </p>
-        </div>
+      {shown.length === 0 ? (
+        <p className="py-10 text-muted">Aucune carte dans ce tirage pour l&apos;instant.</p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-          {filtered.map((card) => {
-            const movie = movies.get(card.movie_id)
-            if (!movie) return null
-
-            const palette = extractPalette(card)
-
-            return (
+        <ul className="grid gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((item) => (
+            <li key={item.card.id}>
               <button
-                key={card.id}
                 type="button"
-                onClick={() => setSelectedCard(card)}
-                className="transition-transform hover:scale-105 cursor-pointer"
+                onClick={() => setSelected(item)}
+                aria-label={`Agrandir la carte de ${item.film.title}`}
+                className="block w-full text-left transition-transform duration-200 hover:-translate-y-0.5"
               >
-                <CardRenderer
-                  movie={movie}
-                  rarity={card.rarity}
-                  palette={palette}
-                  serialNumber={card.serial_number}
-                  userRating={0}
-                  traits={card.traits}
-                  mode="preview"
+                <LobbyCard
+                  film={item.film}
+                  seed={item.card.seed}
+                  rarity={item.card.rarity}
+                  number={item.film.number}
+                  total={total}
                 />
               </button>
-            )
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
       )}
 
-      {/* Detail modal */}
-      {selectedCard && selectedMovie && (
-        <CardDetailModal
-          card={selectedCard}
-          movie={selectedMovie}
-          palette={extractPalette(selectedCard)}
-          onClose={() => setSelectedCard(null)}
-        />
+      {selected && (
+        <CardDetailModal card={selected.card} film={selected.film} total={total} onClose={() => setSelected(null)} />
       )}
-    </div>
+    </>
   )
-}
-
-function extractPalette(card: Card) {
-  const p = card.traits.palette
-  return {
-    primary: p[0] ?? "#1a1a2e",
-    secondary: p[1] ?? "#16213e",
-    tertiary: p[2] ?? "#0f3460",
-    accent: p[3] ?? "#e94560",
-  }
 }

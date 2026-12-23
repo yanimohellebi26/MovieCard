@@ -1,6 +1,9 @@
+import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { ChatWindow } from "@/components/chat/chat-window"
+
+export const metadata: Metadata = { title: "CinéBot, MovieCard" }
 
 export default async function ChatPage() {
   const supabase = await createClient()
@@ -12,8 +15,6 @@ export default async function ChatPage() {
   if (!user) redirect("/login?redirect=/chat")
 
   return (
-    <div className="h-full">
-      <ChatWindow />
-    </div>
+    <ChatWindow />
   )
 }

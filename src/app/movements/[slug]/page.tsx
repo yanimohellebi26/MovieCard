@@ -1,12 +1,15 @@
-import { createClient } from "@/lib/supabase/server"
-import { getMovementBySlug, getMovements } from "@/lib/supabase/queries/movements"
-import { notFound } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, Calendar, Globe, Users, Lightbulb, ArrowRight } from "lucide-react"
-import type { Movie } from "@/types"
-import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
-import { movementNames, withoutOpeningCheer } from "@/lib/movements"
+import { notFound } from "next/navigation"
+import { Page, PageTitle } from "@/components/layout/page"
+import { SectionNav } from "@/components/layout/section-nav"
+import { Part, Points, Side } from "@/components/layout/sheet"
+import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
 import { AiNotice } from "@/components/ui/ai-notice"
+import { getCatalogue } from "@/lib/catalogue"
+import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
+import { movementLabel, movementSlug, withoutOpeningCheer } from "@/lib/movements"
+import { getMovementBySlug, getMovements } from "@/lib/supabase/queries/movements"
+import { createClient } from "@/lib/supabase/server"
 
 interface Props {
   readonly params: Promise<{ slug: string }>
@@ -14,284 +17,122 @@ interface Props {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  try {
-    const movement = await getMovementBySlug(supabase, slug)
-    if (!movement) return { title: "Mouvement introuvable | MovieCard" }
-
-    return {
-      title: `${movement.name_fr} | MovieCard`,
-      description: withoutOpeningCheer(movement.description).slice(0, 160),
-    }
-  } catch {
-    return { title: "Mouvement | MovieCard" }
+  const movement = await getMovementBySlug(await createClient(), slug).catch(() => null)
+  if (!movement) return { title: "Mouvement introuvable, MovieCard" }
+  return {
+    title: `${movement.name_fr}, MovieCard`,
+    description: withoutOpeningCheer(movement.description).slice(0, 160),
   }
 }
 
 export default async function MovementDetailPage({ params }: Props) {
   const { slug } = await params
   const supabase = await createClient()
-
-  let movement
-  try {
-    movement = await getMovementBySlug(supabase, slug)
-  } catch {
-    notFound()
-  }
-
+  const movement = await getMovementBySlug(supabase, slug).catch(() => null)
   if (!movement) notFound()
 
-  // Fetch movies in this movement
-  let movementMovies: Movie[] = []
-  try {
-    const { data } = await supabase
-      .from("movies")
-      .select("*")
-      .in("movement", movementNames(movement.slug))
-      .order("year", { ascending: true })
-
-    movementMovies = (data ?? []) as Movie[]
-  } catch {
-    // movies table might not have movement column yet
-  }
+  const [films, allMovements] = await Promise.all([getCatalogue(), getMovements(supabase).catch(() => [])])
+  const ownFilms = films.filter((f) => movementSlug(f.movement) === movement.slug)
 
   // No film of the catalogue carries this movement: show the films of its directors instead,
   // and say so. "Ousmane Sembène (Sénégal)" is the same person as "Ousmane Sembène".
-  const keyDirectors = [...new Set(movement.key_directors.map((d) => d.replace(/\s*\(.*\)$/, "")))]
-  let directorFilms: Movie[] = []
-  if (movementMovies.length === 0 && keyDirectors.length > 0) {
-    const { data } = await supabase
-      .from("movies")
-      .select("*")
-      .in("director", keyDirectors)
-      .order("year", { ascending: true })
-    directorFilms = (data ?? []) as Movie[]
-  }
-  const listedMovies = movementMovies.length > 0 ? movementMovies : directorFilms
+  const keyDirectors = new Set(movement.key_directors.map((d) => d.replace(/\s*\(.*\)$/, "")))
+  const directorFilms = ownFilms.length === 0 ? films.filter((f) => keyDirectors.has(f.director)) : []
+  const listed = ownFilms.length > 0 ? ownFilms : directorFilms
 
-  // Fetch all movements for "related" sidebar
-  let allMovements: Awaited<ReturnType<typeof getMovements>> = []
-  try {
-    allMovements = await getMovements(supabase)
-  } catch {
-    allMovements = []
-  }
-
-  const relatedMovements = allMovements.filter((m) =>
-    m.slug !== movement.slug && (
-      movement.influenced_by.includes(m.slug) ||
-      movement.influenced.includes(m.slug) ||
-      m.country.some((c) => movement.country.includes(c))
+  const related = allMovements
+    .filter(
+      (m) =>
+        m.slug !== movement.slug &&
+        (movement.influenced_by.includes(m.slug) ||
+          movement.influenced.includes(m.slug) ||
+          m.country.some((c) => movement.country.includes(c)))
     )
-  ).slice(0, 4)
+    .slice(0, 4)
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      {/* Back link */}
-      <Link
-        href="/movements"
-        className="inline-flex items-center gap-1 text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors mb-6"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Tous les mouvements
-      </Link>
-
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-[var(--foreground)]">
-          {movement.name_fr}
-        </h1>
-        {movement.name_fr !== movement.name && (
-          <p lang="en" className="text-lg text-[var(--muted)] font-display mt-1">
-            {movement.name}
+    <>
+      <SectionNav of="learn" />
+      <Page>
+        <PageTitle title={movement.name_fr}>
+          <p>
+            {periodLabel(movement.period)}, {joinLabels(movement.country, countryLabel)}
           </p>
-        )}
+        </PageTitle>
 
-        <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-[var(--muted)]">
-          <span className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4" />
-            {periodLabel(movement.period)}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Globe className="w-4 h-4" />
-            {joinLabels(movement.country, countryLabel)}
-          </span>
+        <div className="sheet grid gap-x-14 gap-y-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <div className="max-w-[42rem] space-y-10">
+            <p className="whitespace-pre-line text-lg leading-relaxed">{withoutOpeningCheer(movement.description)}</p>
+            {movement.key_characteristics.length > 0 && (
+              <Part title="À quoi on le reconnaît">
+                <Points items={movement.key_characteristics} />
+              </Part>
+            )}
+            {movement.historical_context && (
+              <Part title="Contexte historique">
+                <p className="whitespace-pre-line">{movement.historical_context}</p>
+              </Part>
+            )}
+            {movement.cultural_impact && (
+              <Part title="Ce qu'il a laissé">
+                <p className="whitespace-pre-line">{movement.cultural_impact}</p>
+              </Part>
+            )}
+            <AiNotice />
+          </div>
+
+          <div className="space-y-8 text-[0.9375rem]">
+            {movement.key_directors.length > 0 && (
+              <Side title="Principaux cinéastes">
+                <ul className="space-y-1">{movement.key_directors.map((d) => <li key={d}>{d}</li>)}</ul>
+              </Side>
+            )}
+            {movement.influenced_by.length > 0 && (
+              <Side title="Influencé par">
+                <ul className="space-y-1">{movement.influenced_by.map((m) => <li key={m}>{movementLabel(m)}</li>)}</ul>
+              </Side>
+            )}
+            {movement.influenced.length > 0 && (
+              <Side title="A influencé">
+                <ul className="space-y-1">{movement.influenced.map((m) => <li key={m}>{movementLabel(m)}</li>)}</ul>
+              </Side>
+            )}
+            {related.length > 0 && (
+              <Side title="Mouvements voisins">
+                <ul className="space-y-1.5">
+                  {related.map((m) => (
+                    <li key={m.id}>
+                      <Link href={`/movements/${m.slug}`} className="text-link">{m.name_fr}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </Side>
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main content */}
-        <div className="lg:col-span-2 space-y-8">
-          <AiNotice />
-
-          {/* Description */}
-          <section>
-            <p className="text-[var(--foreground)] leading-relaxed whitespace-pre-line">
-              {withoutOpeningCheer(movement.description)}
+        <section className="mt-16">
+          <h2 className="poster-type text-balance text-4xl">
+            {ownFilms.length > 0
+              ? "Films du mouvement au catalogue"
+              : "Aucun film du catalogue n'est rattaché à ce mouvement"}
+          </h2>
+          {ownFilms.length === 0 && (
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+              {directorFilms.length > 0
+                ? "Voici les films de ses principaux cinéastes que contient le catalogue. Ils n'appartiennent pas forcément au mouvement."
+                : "Ses principaux cinéastes n'y sont pas non plus."}
             </p>
-          </section>
-
-          {/* Key characteristics */}
-          {movement.key_characteristics.length > 0 && (
-            <section>
-              <h2 className="text-lg font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
-                <Lightbulb className="w-5 h-5 text-[var(--accent)]" />
-                Caractéristiques
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {movement.key_characteristics.map((char) => (
-                  <div
-                    key={char}
-                    className="px-3 py-2 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] text-sm text-[var(--foreground)]"
-                  >
-                    {char}
-                  </div>
-                ))}
-              </div>
-            </section>
           )}
-
-          {/* Historical context */}
-          {movement.historical_context && (
-            <section>
-              <h2 className="text-lg font-bold text-[var(--foreground)] mb-3">
-                Contexte historique
-              </h2>
-              <p className="text-sm text-[var(--muted)] leading-relaxed whitespace-pre-line">
-                {movement.historical_context}
-              </p>
-            </section>
-          )}
-
-          {/* Cultural impact */}
-          {movement.cultural_impact && (
-            <section>
-              <h2 className="text-lg font-bold text-[var(--foreground)] mb-3">
-                Impact culturel
-              </h2>
-              <p className="text-sm text-[var(--muted)] leading-relaxed whitespace-pre-line">
-                {movement.cultural_impact}
-              </p>
-            </section>
-          )}
-
-          {/* Movies in this movement */}
-          {(
-            <section>
-              <h2 className="text-lg font-bold text-[var(--foreground)] mb-3">
-                {movementMovies.length > 0 ? "Films du mouvement au catalogue" : "Aucun film du catalogue n'est rattaché à ce mouvement"}
-              </h2>
-              {movementMovies.length === 0 && (
-                <p className="text-sm text-[var(--muted)] mb-3">
-                  {directorFilms.length > 0
-                    ? "Voici les films de ses principaux cinéastes que contient le catalogue. Ils n'appartiennent pas forcément au mouvement."
-                    : "Ses principaux cinéastes n'y sont pas non plus."}
-                </p>
-              )}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {listedMovies.map((movie) => (
-                  <Link
-                    key={movie.id}
-                    href={`/movie/${movie.id}`}
-                    className="group p-3 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[var(--accent)]/30 transition-all"
-                  >
-                    <p className="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors line-clamp-1">
-                      {movie.title}
-                    </p>
-                    <p className="text-xs text-[var(--muted)] mt-0.5">
-                      {movie.director}, {movie.year}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-6">
-          {/* Key directors */}
-          {movement.key_directors.length > 0 && (
-            <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
-              <h3 className="text-sm font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
-                <Users className="w-4 h-4 text-[var(--accent)]" />
-                Principaux cinéastes
-              </h3>
-              <ul className="space-y-2">
-                {movement.key_directors.map((director) => (
-                  <li key={director} className="text-sm text-[var(--muted)]">
-                    {director}
-                  </li>
-                ))}
-              </ul>
+          {listed.length > 0 && (
+            <div className="mt-7">
+              <FilmGrid>
+                {listed.map((film) => <FilmPrint key={film.id} film={film} number={film.number} />)}
+              </FilmGrid>
             </div>
           )}
-
-          {/* Influences */}
-          {(movement.influenced_by.length > 0 || movement.influenced.length > 0) && (
-            <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
-              <h3 className="text-sm font-bold text-[var(--foreground)] mb-3">
-                Influences
-              </h3>
-
-              {movement.influenced_by.length > 0 && (
-                <div className="mb-3">
-                  <p className="text-xs text-[var(--muted)] mb-1">Influencé par</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {movement.influenced_by.map((inf) => (
-                      <span
-                        key={inf}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[var(--muted)]"
-                      >
-                        {inf}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {movement.influenced.length > 0 && (
-                <div>
-                  <p className="text-xs text-[var(--muted)] mb-1">A influencé</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {movement.influenced.map((inf) => (
-                      <span
-                        key={inf}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)]"
-                      >
-                        {inf}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Related movements */}
-          {relatedMovements.length > 0 && (
-            <div className="rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] p-4">
-              <h3 className="text-sm font-bold text-[var(--foreground)] mb-3">
-                Mouvements liés
-              </h3>
-              <ul className="space-y-2">
-                {relatedMovements.map((m) => (
-                  <li key={m.id}>
-                    <Link
-                      href={`/movements/${m.slug}`}
-                      className="flex items-center justify-between text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-                    >
-                      <span>{m.name_fr}</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+        </section>
+      </Page>
+    </>
   )
 }

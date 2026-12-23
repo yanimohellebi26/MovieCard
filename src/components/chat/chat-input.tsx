@@ -1,6 +1,9 @@
 "use client"
 
 import { useState, useRef, useCallback } from "react"
+import { Button } from "@/components/ui/button"
+import { FIELD } from "@/components/ui/input"
+import { cn } from "@/lib/utils/cn"
 
 interface ChatInputProps {
   readonly onSend: (message: string) => void
@@ -40,7 +43,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
   }, [])
 
   return (
-    <div className="flex items-end gap-2 p-3 border-t border-[var(--card-border)] bg-[var(--background)]">
+    <div className="flex items-end gap-3 py-4">
       <textarea
         ref={textareaRef}
         value={value}
@@ -51,15 +54,9 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         disabled={disabled}
         aria-label="Votre question"
         rows={1}
-        className="flex-1 resize-none rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors disabled:opacity-50"
+        className={cn(FIELD, "flex-1 resize-none")}
       />
-      <button
-        onClick={handleSend}
-        disabled={disabled || !value.trim()}
-        className="shrink-0 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-      >
-        Envoyer
-      </button>
+      <Button onClick={handleSend} disabled={disabled || !value.trim()}>Envoyer</Button>
     </div>
   )
 }

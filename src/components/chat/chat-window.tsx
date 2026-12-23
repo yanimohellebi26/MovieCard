@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useRef, useEffect, useCallback } from "react"
-import { Clapperboard } from "lucide-react"
 import { ChatMessage } from "./chat-message"
 import { ChatInput } from "./chat-input"
 import { ChatSuggestions } from "./chat-suggestions"
@@ -72,7 +71,6 @@ export function ChatWindow() {
         // A line can be split across two network chunks: keep the unfinished tail.
         let pending = ""
 
-        // eslint-disable-next-line no-constant-condition
         while (true) {
           const { done, value } = await reader.read()
           if (done) break
@@ -123,60 +121,26 @@ export function ChatWindow() {
     [messages]
   )
 
-  const handleSuggestion = useCallback(
-    (suggestion: string) => {
-      sendMessage(suggestion)
-    },
-    [sendMessage]
-  )
-
-  const showSuggestions = messages.length === 0 && !isLoading
+  const empty = messages.length === 0 && !isLoading
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8rem)] max-w-2xl mx-auto">
-      {/* Header */}
-      <div className="px-4 py-3 border-b border-[var(--card-border)]">
-        <h1 className="text-lg font-bold text-[var(--foreground)]">
-          CinéBot
-        </h1>
-        <p className="text-xs text-[var(--muted)]">
-          Il connaît les 341 films du catalogue et ceux que vous avez vus. Ses réponses sont écrites par un modèle (Gemini) et peuvent contenir des erreurs.
+    <div className="fills-screen mx-auto flex h-full w-full max-w-3xl flex-col px-4 pt-6 sm:px-6">
+      <div className="pb-4">
+        <h1 className="poster-type text-4xl sm:text-5xl">CinéBot</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Il connaît les 341 films du catalogue et ceux que vous avez vus. Ses réponses sont écrites par un modèle
+          (Gemini) et peuvent contenir des erreurs.
         </p>
       </div>
 
-      {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4">
-        {messages.length === 0 && !isLoading && (
-          <div className="text-center py-8">
-            <Clapperboard className="w-10 h-10 text-[var(--muted)] mx-auto mb-3" />
-            <p className="text-[var(--muted)] text-sm">
-              Demandez-lui un film pour ce soir, une comparaison
-              ou des précisions sur un film du catalogue.
-            </p>
-          </div>
-        )}
-
+      <div ref={scrollRef} className="sheet min-h-0 flex-1 overflow-y-auto px-5 py-7 sm:px-12 sm:py-10" aria-live="polite">
+        {empty && <ChatSuggestions onSelect={sendMessage} />}
         {messages.map((m) => (
           <ChatMessage key={m.id} role={m.role} content={m.content} />
         ))}
-
-        {streamingContent && (
-          <ChatMessage
-            role="assistant"
-            content={streamingContent}
-            isStreaming
-          />
-        )}
+        {isLoading && <ChatMessage role="assistant" content={streamingContent} isStreaming />}
       </div>
 
-      {/* Suggestions */}
-      {showSuggestions && (
-        <div className="px-4 pb-2">
-          <ChatSuggestions onSelect={handleSuggestion} disabled={isLoading} />
-        </div>
-      )}
-
-      {/* Input */}
       <ChatInput onSend={sendMessage} disabled={isLoading} />
     </div>
   )

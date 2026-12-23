@@ -1,20 +1,18 @@
-# 🎬 MovieCard — The Cinephile Builder
+# MovieCard
 
 [![CI](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml)
 
-**Démo : [moviecard-seven.vercel.app](https://moviecard-seven.vercel.app)** · sans compte : page *Sign in* → **Explore as a visitor**
+**Démo : [moviecard-seven.vercel.app](https://moviecard-seven.vercel.app)** (sans compte : [ouvrir en visiteur](https://moviecard-seven.vercel.app/visiteur))
 
-Plateforme ludique pour devenir cinéphile : 341 chefs-d'œuvre du cinéma mondial à découvrir, une suggestion qui pousse hors de ses habitudes, et pour chaque film vu une **carte à collectionner unique**, générée de façon déterministe.
+Un film à voir ce soir, tiré parmi 341 films du cinéma mondial, de quoi le situer avant et après la séance, et pour chaque film vu une carte à collectionner, générée de façon déterministe.
 
-![Page d'accueil : « What are we watching tonight? » et le bouton Suggest a film](docs/screenshots/accueil.webp)
+![Accueil : le film du soir en lettres mobiles sur un fronton de cinéma, et sa photo d'exploitation](docs/screenshots/accueil.webp)
 
 | Collection (mode visiteur) | Fiche film | Progression |
 |---|---|---|
-| ![30 cartes de la collection de démonstration, avec leur rareté](docs/screenshots/collection.webp) | ![Fiche de Past Lives : synopsis, « Why this film matters », contexte avant de regarder](docs/screenshots/fiche-film.webp) | ![Score cinéphile, statistiques et série de 18 semaines](docs/screenshots/progression.webp) |
+| ![Cartes de la collection de démonstration, en noir et blanc, sépia, couleurs ou retouchées à la main](docs/screenshots/collection.webp) | ![Fiche d'un film : sa carte numérotée sur 341, ses informations et « Pourquoi ce film compte »](docs/screenshots/fiche-film.webp) | ![Score cinéphile sur 100, films vus, cartes et semaines de suite](docs/screenshots/progression.webp) |
 
-<sub>La capture « Progression » précède la correction du pourcentage de collection : la page affiche maintenant 9 % (30 cartes sur 341 films).</sub>
-
-> **Stack** : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Recharts · Supabase (PostgreSQL, Auth, RLS) · TMDB · Gemini 3.5 Flash-Lite sur Vertex AI · Vitest · GitHub Actions · Vercel (+ Cron)
+> **Stack** : Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (PostgreSQL, Auth, RLS) · TMDB · Gemini 3.5 Flash-Lite sur Vertex AI · Vitest · GitHub Actions · Vercel (+ Cron)
 
 ---
 
@@ -26,24 +24,25 @@ Letterboxd sert à noter ses films, MUBI à en choisir, mais aucun des deux n'ap
 
 | Domaine | Ce que fait l'app |
 |---|---|
-| 🎲 Suggestion | « Suggest a film » choisit un film non vu en favorisant les genres, pays, réalisateurs et décennies encore inexplorés, et en pénalisant ce qui ressemble aux derniers films vus (`src/lib/suggestion/`). Filtres optionnels : genre, pays, décennie, durée. |
-| 🃏 Cartes à collectionner | Après un visionnage, une carte est générée : 5 raretés (commune 50 %, peu commune 25 %, rare 15 %, épique 8 %, légendaire 2 %), 6 emplacements de traits (fond, bordure, holo, texture, accent, typographie) parmi 51 options, et une palette de 4 couleurs. Export en PNG. |
-| 📚 Catalogue | 341 films de 1920 à aujourd'hui, avec recherche et filtres (genre, pays, décennie, tri). |
-| 🎓 Contenu éducatif | 22 mouvements, fiches réalisateurs, liens entre films, contexte avant visionnage, glossaire des techniques, « Aujourd'hui dans le cinéma », parcours guidés, défis et frise chronologique. Le contenu a été généré une fois par Gemini 2.5 Flash (`scripts/enrich-education.ts`) puis stocké dans Supabase ; les fiches film, mouvements et réalisateurs le signalent au lecteur. |
-| 📈 Progression | Score cinéphile sur 100 en 6 composantes (films vus, mouvements, pays, époques, réalisateurs, parcours) et 8 niveaux, de *Spectateur* à *Légende* ; séries hebdomadaires et mensuelles ; 50 badges ; graphiques Recharts ; récap annuel. |
-| 💬 CineBot | `/api/chat` cherche dans le catalogue (mots-clés, critères et embeddings, voir plus bas), écarte les films déjà vus pour une recommandation, injecte les films trouvés et l'historique dans le prompt, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Replis : Claude Haiku 4.5, GPT-4o-mini, puis une réponse sans LLM si aucune clé n'est configurée. Les anecdotes des fiches film (`/api/movies/enrich`) passent par le même client Vertex et sont mises en cache en base. |
-| 👀 Mode visiteur | Un bouton sur la page de connexion ouvre un compte de démonstration en lecture seule (voir plus bas). |
+| Ce soir | Le fronton de l'accueil porte un film par jour, le même pour tout le monde. « Tirer un autre film » en tire un au hasard ; avec un compte, le tirage choisit un film non vu en favorisant les genres, pays, réalisateurs et décennies encore inexplorés, et en pénalisant ce qui ressemble aux derniers films vus (`src/lib/suggestion/`). Filtres facultatifs : genre, pays, décennie, durée. |
+| Cartes | Chaque film vu donne une carte dessinée comme une photo d'exploitation, ces tirages punaisés dans le hall des cinémas : affiche entière, photo du film, titre et numéro dans la marge blanche. La rareté se lit au tirage : noir et blanc (50 %), sépia (25 %), couleurs (15 %), retouché à la main (8 %), retouché avec filet laiton (2 %). Export en PNG de 2100 × 1650. |
+| Catalogue | 341 films de 1920 à aujourd'hui, avec recherche et filtres (genre, pays, décennie, tri). |
+| Apprendre | 22 mouvements, fiches réalisateurs, liens entre films, contexte avant visionnage, glossaire des techniques, « Aujourd'hui dans le cinéma », parcours guidés, défis et frise chronologique. Le contenu a été généré une fois par Gemini 2.5 Flash (`scripts/enrich-education.ts`) puis stocké dans Supabase ; les fiches film, mouvements et réalisateurs le signalent au lecteur. |
+| Progression | Score cinéphile sur 100 en 6 composantes (films vus, mouvements, pays, époques, réalisateurs, parcours) et 8 niveaux, de *Spectateur* à *Légende* ; séries hebdomadaires et mensuelles ; 50 badges ; récapitulatif annuel. |
+| CinéBot | `/api/chat` cherche dans le catalogue (mots-clés, critères et embeddings, voir plus bas), écarte les films déjà vus pour une recommandation, injecte les films trouvés et l'historique dans le prompt, puis répond en streaming avec Gemini 3.5 Flash-Lite sur Vertex AI. Replis : Claude Haiku 4.5, GPT-4o-mini, puis une réponse sans LLM si aucune clé n'est configurée. Les anecdotes des fiches film (`/api/movies/enrich`) passent par le même client Vertex et sont mises en cache en base. |
+| Mode visiteur | Un bouton sur la page de connexion ouvre un compte de démonstration en lecture seule (voir plus bas). |
 
 ## Mode visiteur
 
 Un recruteur ou un curieux doit pouvoir voir l'application sans créer de compte, sans pour autant écrire dans la vraie base.
 
-- **Entrée.** *Explore as a visitor* sur `/login` mène à `/visiteur`, une route serveur qui connecte le compte de démonstration et redirige vers la collection. Le mot de passe de ce compte n'existe que dans l'environnement serveur (`DEMO_USER_PASSWORD`), jamais dans le code ni dans le navigateur.
+- **Entrée.** « Explorer en visiteur » sur `/login` mène à `/visiteur`, une route serveur qui connecte le compte de démonstration et redirige vers la collection. Le mot de passe de ce compte n'existe que dans l'environnement serveur (`DEMO_USER_PASSWORD`), jamais dans le code ni dans le navigateur.
 - **Données.** 30 films vus et notés, 6 suggestions, 30 cartes, une série de 18 semaines et 11 badges, produits par `scripts/seed-visitor.ts` avec le code de l'application elle-même (moteur de cartes, séries, badges).
 - **Dates.** Les films du compte sont datés par rapport au jour du remplissage ; elles sont décalées à la lecture (`src/lib/demo.ts`), pour que la série reste en cours sans écrire en base.
 - **Lecture seule, à deux niveaux.** Dans la base, des politiques RLS *restrictives* refusent toute écriture de ce compte (`supabase/migration-visitor.sql`). Côté API, les routes d'écriture répondent 403 avec un message clair (`src/lib/demo.ts`).
-- **Bandeau.** Un bandeau signale le mode visiteur, avec un lien « Create my account ». La déconnexion est locale : un visiteur qui part ne déconnecte pas les autres.
-- **Coût du chat.** Tous les visiteurs partagent ce compte et le CineBot appelle Gemini en direct. `/api/chat` est donc limité à 15 messages par tranche de 10 minutes et par adresse IP (`src/lib/rate-limit.ts`, compteur en mémoire par instance), les réponses à 600 tokens, et chaque appel à 30 secondes.
+- **Cartes gagnées en visite.** « J'ai vu ce film » tire une vraie carte avec le même moteur ; elle reste dans le navigateur (`src/lib/visitor-cards.ts`), sans écriture en base.
+- **Bandeau.** Un bandeau signale le mode visiteur, avec « Créer mon compte » et « Quitter ». La déconnexion est locale : un visiteur qui part ne déconnecte pas les autres.
+- **Coût du chat.** Tous les visiteurs partagent ce compte et le CineBot appelle Gemini en direct. `/api/chat` est donc limité à 15 messages par tranche de 10 minutes et par adresse IP (`src/lib/rate-limit.ts`, compteur en mémoire par instance) et à 400 messages par jour et par instance, au-delà desquels la réponse vient de la recherche seule ; les réponses à 600 tokens, et chaque appel à 30 secondes.
 
 ## La recherche du CineBot
 
@@ -76,11 +75,11 @@ Chaque carte dépend uniquement de `(utilisateur, film, horodatage)` : on peut d
 seed    = hash32("userId-movieId-timestamp")
 rng     = mulberry32(seed)                   // PRNG déterministe
 rarity  = tirage pondéré (50/25/15/8/2)      // src/lib/card-engine/rarity.ts
-palette = 4 couleurs HSL harmonisées         // src/lib/card-engine/palettes.ts
-traits  = 1 option par emplacement, parmi celles autorisées pour cette rareté
+print   = tirage photo décidé par la rareté  // src/lib/card-engine/design.ts
+design  = composition, papier, encre, cadrage, teintes de retouche, tirés de la graine
 ```
 
-Les tests (`src/lib/card-engine/card-engine.test.ts`) vérifient le déterminisme, la table de rareté et sa distribution sur 20 000 tirages, et qu'aucune carte ne reçoit un trait réservé à une rareté supérieure.
+Les tests (`src/lib/card-engine/card-engine.test.ts`) vérifient le déterminisme, la table de rareté et sa distribution sur 20 000 tirages, et que les textes de la marge gardent un contraste AA (4,5:1) : sur les 341 films, 20 graines chacun, dans les cinq tirages, puis sur toutes les paires de papier et d'encre.
 
 ## Architecture
 
@@ -101,7 +100,7 @@ Une base Supabase gratuite se met en pause après une semaine sans activité, ce
 src/
 ├── app/            # Pages (catalog, movie/[id], collection, progress, journeys, chat…),
 │                   # routes API et /visiteur
-├── components/     # cards/, chat/, movie/, layout/ (dont le bandeau visiteur), home/…
+├── components/     # cards/, chat/, movie/, layout/ (dont le bandeau visiteur), marquee.tsx (le fronton)…
 ├── data/           # les 341 films de départ et leurs embeddings
 ├── lib/
 │   ├── ai/             # client Gemini sur Vertex AI (point d'accès compatible OpenAI)
@@ -112,6 +111,7 @@ src/
 │   ├── achievements/   # 50 badges
 │   ├── rag/            # recherche et contexte du CineBot
 │   ├── supabase/       # clients et requêtes
+│   ├── marquee.ts      # répartition d'un titre sur les rails du fronton
 │   ├── demo.ts         # compte visiteur
 │   └── rate-limit.ts   # limite par IP du chat
 └── proxy.ts        # session Supabase et routes protégées

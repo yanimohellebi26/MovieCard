@@ -4,8 +4,8 @@
   "description": "Un film tiré au sort parmi 341 classiques, et une carte à collectionner pour chaque film vu.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0f",
-  "theme_color": "#d4a853",
+  "background_color": "#4b1622",
+  "theme_color": "#4b1622",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -1,67 +1,83 @@
-import { createClient } from "@/lib/supabase/server"
+import type { Metadata } from "next"
+import { Notice, Page, PageTitle } from "@/components/layout/page"
+import { SectionNav } from "@/components/layout/section-nav"
+import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
+import { getCatalogue } from "@/lib/catalogue"
 import { getActiveChallenges, getPastChallenges, getUserChallenges } from "@/lib/supabase/queries/challenges"
-import { getMoviesByIds } from "@/lib/supabase/queries/movies"
-import { ChallengesClient } from "./challenges-client"
+import { createClient } from "@/lib/supabase/server"
+import { formatDate } from "@/lib/utils/format"
 
-export const metadata = {
-  title: "Défis — MovieCard",
-  description: "Des listes de films à voir en une semaine.",
+export const metadata: Metadata = {
+  title: "Défis, MovieCard",
+  description: "Des listes de films autour d'un thème.",
 }
 
 export default async function ChallengesPage() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const [active, past, films, { data: auth }] = await Promise.all([
+    getActiveChallenges(supabase).catch(() => []),
+    getPastChallenges(supabase).catch(() => []),
+    getCatalogue(),
+    supabase.auth.getUser(),
+  ])
+  const filmById = new Map(films.map((f) => [f.id, f]))
 
-  const activeChallenges = await getActiveChallenges(supabase).catch(() => [])
-  const pastChallenges = await getPastChallenges(supabase).catch(() => [])
+  const [progress, seen] = auth.user
+    ? await Promise.all([
+        getUserChallenges(supabase, auth.user.id).catch(() => []),
+        supabase.from("user_movies").select("movie_id").eq("user_id", auth.user.id).eq("status", "watched"),
+      ])
+    : [[], { data: [] }]
+  const watched = new Set((seen.data ?? []).map((row) => row.movie_id as string))
 
-  // Collect all movie IDs from challenges
-  const allMovieIds = new Set<string>()
-  for (const c of [...activeChallenges, ...pastChallenges]) {
-    for (const id of c.movie_ids) allMovieIds.add(id)
-  }
-
-  const movies = allMovieIds.size > 0
-    ? await getMoviesByIds(supabase, [...allMovieIds])
-    : []
-  const movieMap = Object.fromEntries(movies.map((m) => [m.id, m]))
-
-  // Get user progress if logged in
-  const userChallenges = user
-    ? await getUserChallenges(supabase, user.id).catch(() => [])
-    : []
-  const userProgressMap = Object.fromEntries(
-    userChallenges.map((uc) => [uc.challenge_id, uc])
-  )
-
-  // Get user's watched movie IDs for auto-progress detection
-  let watchedMovieIds: readonly string[] = []
-  if (user) {
-    const { data } = await supabase
-      .from("user_movies")
-      .select("movie_id")
-      .eq("user_id", user.id)
-      .eq("status", "watched")
-    watchedMovieIds = (data ?? []).map((r) => r.movie_id)
-  }
+  const groups = [
+    { title: "En cours", challenges: active, ended: false },
+    { title: "Terminés, toujours faisables", challenges: past, ended: true },
+  ].filter((g) => g.challenges.length > 0)
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-[var(--foreground)] mb-2">
-        Défis
-      </h1>
-      <p className="text-[var(--muted)] mb-8">
-        Des listes de films autour d&apos;un thème. Chaque film vu compte.
-      </p>
-
-      <ChallengesClient
-        activeChallenges={activeChallenges}
-        pastChallenges={pastChallenges}
-        movieMap={movieMap}
-        userProgressMap={userProgressMap}
-        watchedMovieIds={watchedMovieIds}
-        isLoggedIn={!!user}
-      />
-    </div>
+    <>
+      <SectionNav of="learn" />
+      <Page>
+        <PageTitle title="Défis">
+          <p>Des listes de films autour d&apos;un thème. Chaque film vu compte, même après la date de fin.</p>
+        </PageTitle>
+        {groups.length === 0 && (
+          <Notice title="Aucun défi pour l'instant">
+            <p>Les parcours proposent aussi des films à voir dans un ordre choisi.</p>
+          </Notice>
+        )}
+        {groups.map((group) => (
+          <section key={group.title} className="mb-16">
+            <h2 className="poster-type mb-6 text-3xl text-muted">{group.title}</h2>
+            <div className="space-y-14">
+              {group.challenges.map((challenge) => {
+                const done = new Set(progress.find((p) => p.challenge_id === challenge.id)?.completed_movie_ids ?? [])
+                const isDone = (id: string) => watched.has(id) || done.has(id)
+                const count = challenge.movie_ids.filter(isDone).length
+                return (
+                  <article key={challenge.id} className="border-t border-rule pt-5">
+                    <h3 className="poster-type text-4xl">{challenge.title_fr}</h3>
+                    <p className="mt-2 max-w-2xl leading-relaxed text-muted">{challenge.description}</p>
+                    <p className="mb-6 mt-2 text-sm">
+                      {group.ended ? "Terminé le" : "Jusqu'au"} {formatDate(challenge.ends_at)}
+                      {auth.user ? `. ${count} ${count > 1 ? "films vus" : "film vu"} sur ${challenge.movie_ids.length}.` : ""}
+                    </p>
+                    <FilmGrid>
+                      {challenge.movie_ids.map((id) => {
+                        const film = filmById.get(id)
+                        return film ? (
+                          <FilmPrint key={id} film={film} number={film.number} note={isDone(id) ? "Vu" : undefined} />
+                        ) : null
+                      })}
+                    </FilmGrid>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        ))}
+      </Page>
+    </>
   )
 }

@@ -1,310 +1,350 @@
 @import "tailwindcss";
 
+/*
+ * The lobby of a cinema: a deep burgundy wall, white paper pinned to it, black ink.
+ * Brass is for rules only. Every colour is a variable, so that the same component reads
+ * on the wall and, inside .sheet, on paper.
+ */
 :root {
-  --background: #0a0a0f;
-  --foreground: #ededed;
-  --accent: #f59e0b;
-  --accent-light: #fbbf24;
-  --card-bg: #16161e;
-  --card-border: #2a2a3a;
-  --muted: #71717a;
+  --background: #4b1622;
+  --foreground: #f7f6f3;
+  --muted: #dcc5c1;
+  --accent: #f7f6f3;
+  --accent-ink: #1a1416;
+  --card-bg: #3a111b;
+  --card-border: #a98b4f8c;
+  --field-border: #b99a93;
+  --error: #ffd2c9;
+  --brass: #a98b4f;
+  --paper: #f7f6f3;
+  --ink: #1a1416;
+  color-scheme: dark;
+}
+
+.sheet {
+  --background: #f7f6f3;
+  --foreground: #1a1416;
+  --muted: #5e5255;
+  --accent: #7a2233;
+  --accent-ink: #f7f6f3;
+  --card-bg: #ebe9e4;
+  --card-border: #a98b4f8c;
+  --field-border: #857779;
+  --error: #9b1c1c;
+  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1px 1px #0000004d, 0 10px 22px -10px #0000008c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-light: var(--accent-light);
-  --color-card-bg: var(--card-bg);
-  --color-card-border: var(--card-border);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-card-bg: var(--card-bg);
+  --color-rule: var(--card-border);
+  --color-field: var(--field-border);
+  --color-error: var(--error);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-franklin);
+  --font-poster: var(--font-league);
 }
 
-/* Editorial display heading */
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
-  font-style: italic;
-  letter-spacing: -0.02em;
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-franklin), "Franklin Gothic Medium", Arial, sans-serif;
 }
 
-/* Film grain overlay for cinematic feel */
-.film-grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  opacity: 0.03;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+/* Condensed gothic of the printed margins and of the marquee letters */
+.poster-type {
+  font-family: var(--font-league), "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1;
 }
 
-/* Glow text effect */
-.text-glow {
-  text-shadow: 0 0 20px rgba(245, 158, 11, 0.3), 0 0 40px rgba(245, 158, 11, 0.1);
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
 
-/* ─── Poster Marquee ─── */
-
-.marquee-row {
-  display: flex;
-  gap: 0.875rem;
-  width: max-content;
+/* A page that fills the screen under the header and the banner, whatever their height */
+body:has(.fills-screen) {
+  height: 100dvh;
+}
+body:has(.fills-screen) > main {
+  min-height: 0;
+}
+body:has(.fills-screen) > footer {
+  display: none;
 }
 
-.marquee-left {
-  animation: marquee-scroll-left 80s linear infinite;
+/* Fades the end of a row of tabs that continues off screen */
+@media (max-width: 639px) {
+  .section-links {
+    mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), #0000);
+    padding-right: 3.5rem;
+  }
 }
 
-.marquee-right {
-  animation: marquee-scroll-right 80s linear infinite;
-}
-
-@keyframes marquee-scroll-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes marquee-scroll-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-.marquee-row:hover {
-  animation-play-state: paused;
-}
-
-/* Vignette overlay for poster backdrop */
-.poster-vignette {
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, black 15%, black 70%, transparent 100%);
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 15%, black 70%, transparent 100%);
-}
-
-/* Genre pill hover glow */
-.genre-pill {
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.genre-pill::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  opacity: 0;
-  background: linear-gradient(135deg, var(--accent), transparent);
-  z-index: -1;
-  transition: opacity 0.2s ease;
-}
-
-.genre-pill:hover::after {
-  opacity: 0.15;
-}
-
-/* ─── Card Effects ─── */
-
-/* Shimmer (uncommon) */
-.card-holo-shimmer {
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.08) 40%,
-    rgba(255, 255, 255, 0.12) 50%,
-    rgba(255, 255, 255, 0.08) 60%,
-    transparent 80%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-/* Rainbow holo (rare) */
-.card-holo-rainbow {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 0, 0, 0.06),
-    rgba(255, 165, 0, 0.06),
-    rgba(255, 255, 0, 0.06),
-    rgba(0, 255, 0, 0.06),
-    rgba(0, 0, 255, 0.06),
-    rgba(128, 0, 128, 0.06)
-  );
-  background-size: 400% 400%;
-  animation: holo-rotate 6s linear infinite;
-  mix-blend-mode: color-dodge;
-}
-
-@keyframes holo-rotate {
-  0% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-  100% { background-position: 0% 0%; }
-}
-
-/* Sparkle (epic) */
-.card-holo-sparkle {
-  background:
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 30%),
-    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.12) 0%, transparent 25%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
-  animation: sparkle-pulse 4s ease-in-out infinite alternate;
-}
-
-@keyframes sparkle-pulse {
-  0% { opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; }
-}
-
-/* Aurora (legendary) */
-.card-holo-aurora {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 0, 128, 0.1),
-    rgba(0, 255, 128, 0.1),
-    rgba(0, 128, 255, 0.1),
-    rgba(255, 128, 0, 0.1),
-    rgba(128, 0, 255, 0.1)
-  );
-  background-size: 300% 300%;
-  animation: aurora 8s ease-in-out infinite, shimmer 3s ease-in-out infinite;
-  mix-blend-mode: screen;
-}
-
-@keyframes aurora {
-  0%, 100% { background-position: 0% 50%; }
-  25% { background-position: 100% 0%; }
-  50% { background-position: 100% 100%; }
-  75% { background-position: 0% 100%; }
-}
-
-/* Glow effects */
-.card-glow-epic {
-  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
-}
-
-.card-glow-legendary {
-  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25), 0 0 40px rgba(245, 158, 11, 0.1);
-  animation: glow-pulse 2s ease-in-out infinite alternate;
-}
-
-@keyframes glow-pulse {
-  0% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2), 0 0 30px rgba(245, 158, 11, 0.08); }
-  100% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.35), 0 0 50px rgba(245, 158, 11, 0.15); }
-}
-
-/* ─── Navbar Accent Line ─── */
-
-.navbar-accent-line {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), #e11d48, var(--accent), transparent);
-  background-size: 200% 100%;
-  animation: accent-shift 4s ease-in-out infinite;
-  opacity: 0.7;
-}
-
-@keyframes accent-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* ─── Navbar Scroll Compression ─── */
-
-.navbar-compressed {
-  height: 3rem; /* h-12 */
-}
-
-.navbar-compressed .navbar-logo-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.navbar-compressed .navbar-logo-text {
-  font-size: 0.9375rem;
-}
-
-/* ─── Genre Pill Active Glow ─── */
-
-.genre-pill-active {
-  color: var(--accent) !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.3), 0 0 16px rgba(245, 158, 11, 0.1);
-  animation: pill-glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes pill-glow {
-  0% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.2), 0 0 12px rgba(245, 158, 11, 0.08); }
-  100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.4), 0 0 24px rgba(245, 158, 11, 0.15); }
-}
-
-/* ─── Parallax Marquee ─── */
-
-.marquee-perspective {
-  perspective: 600px;
-  perspective-origin: center center;
-}
-
-.marquee-row-back {
-  transform: translateZ(-80px) scale(1.15);
-  filter: blur(1.5px) brightness(0.6);
-}
-
-.marquee-row-front {
-  transform: translateZ(0px);
-}
-
-/* ─── Footer Ticker ─── */
-
-.footer-ticker {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 2rem;
-  width: max-content;
-  white-space: nowrap;
-  animation: ticker-scroll 30s linear infinite;
-}
-
-.footer-ticker > * {
-  flex-shrink: 0;
-}
-
-@keyframes ticker-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.footer-ticker:hover {
-  animation-play-state: paused;
-}
-
-/* ─── Typing Cursor ─── */
-
-.typing-cursor::after {
-  content: "|";
-  animation: cursor-blink 0.7s step-end infinite;
+/* Links inside running text */
+.text-link {
   color: var(--accent);
-  font-weight: 300;
-  margin-left: 1px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.text-link:hover {
+  text-decoration-thickness: 2px;
 }
 
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── The marquee: a lit white box, black letters slid onto rails ─── */
+
+.marquee {
+  container-type: inline-size;
+  background: #17100f;
+  padding: clamp(6px, 0.9vw, 12px);
+  /* The box lights the wall under it. */
+  box-shadow: 0 2px 0 #00000080, 0 34px 90px 0 #fff6e42e;
+}
+
+.marquee-face {
+  --h: 62cqw;
+  /* Letters slide in from the side: they must never widen the page */
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1cqw;
+  height: var(--h);
+  padding: 1.5cqw 2cqw;
+  background-color: #fdfcf8;
+  /* Fluorescent tubes behind the acrylic */
+  background-image: linear-gradient(#0000 0 12%, #ffffff 24% 34%, #0000 46% 56%, #ffffff 68% 78%, #0000 90%);
+  box-shadow: inset 0 0 5cqw #d9d2c4;
+}
+
+@media (min-width: 640px) {
+  .marquee-face {
+    --h: 38cqw;
+  }
+}
+
+.marquee-rail {
+  --rail: linear-gradient(#8a8279, #c9c3b9 55%, #8a8279);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding-block: 3px;
+  background: var(--rail) top / 100% 3px no-repeat, var(--rail) bottom / 100% 3px no-repeat;
+}
+
+.marquee-tile {
+  display: inline-block;
+  color: #14100f;
+  padding: 0.05em 0.026em 0;
+  line-height: 0.96;
+  background: #ffffff8c;
+  box-shadow: inset -1px 0 0 #1410101a;
+  transform: translateY(var(--dy, 0)) rotate(var(--tilt, 0));
+  animation: marquee-slide 260ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 18ms);
+}
+
+.marquee-gap {
+  display: inline-block;
+  width: 0.24em;
+}
+
+.marquee[data-state="clearing"] .marquee-tile {
+  animation: marquee-drop 240ms cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+  animation-delay: calc(var(--i) * 6ms);
+}
+
+@keyframes marquee-slide {
+  from {
+    opacity: 0;
+    transform: translateX(1.1em);
+  }
+}
+
+@keyframes marquee-drop {
+  to {
+    opacity: 0;
+    transform: translateY(0.7em) rotate(7deg);
+  }
+}
+
+/* ─── The lobby card ─── */
+
+.lobby-card {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 14 / 11;
+  color: var(--card-ink);
+  background: var(--card-paper);
+  box-shadow: 0 1px 1px #00000059, 0 9px 18px -8px #0000008c;
+}
+
+.lobby-picture {
+  position: absolute;
+  inset: 3.4cqw 3.4cqw 16cqw;
+  overflow: hidden;
+  display: flex;
+  gap: 1cqw;
+  background: var(--card-paper);
+}
+
+.lobby-poster {
+  flex: none;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+}
+.lobby-poster img {
+  object-fit: contain;
+}
+.lobby-still {
+  flex: 1;
+  min-width: 0;
+}
+.lobby-still img {
+  object-fit: cover;
+}
+.lobby-inset {
+  position: absolute;
+  left: 3.4cqw;
+  bottom: 3.4cqw;
+  height: 76%;
+  aspect-ratio: 2 / 3;
+  outline: 0.9cqw solid var(--card-paper);
+}
+.lobby-inset img {
+  object-fit: contain;
+}
+
+.lobby-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lobby-picture[data-print="black-and-white"] img {
+  filter: grayscale(1) contrast(1.08);
+}
+.lobby-picture[data-print="sepia"] img {
+  filter: grayscale(1) sepia(0.72) contrast(0.96);
+}
+.lobby-picture[data-print^="hand-tinted"] img {
+  filter: grayscale(1) contrast(0.94) brightness(1.1);
+}
+.lobby-picture[data-print="hand-tinted-brass"] {
+  outline: 0.7cqw solid var(--brass);
+  outline-offset: 0.55cqw;
+}
+
+.lobby-tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  opacity: 0.85;
+}
+
+.lobby-tint-sample {
+  background-image: radial-gradient(circle at 20% 65%, #d79a8e 0 18%, #d79a8e00 58%),
+    radial-gradient(circle at 55% 30%, #d9c27e 0 18%, #d9c27e00 58%),
+    radial-gradient(circle at 88% 60%, #8fb0a4 0 18%, #8fb0a400 58%);
+}
+
+/* A print without its text margin, to compare the five of them */
+.print-sample {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 14 / 9.6;
+  --card-paper: #f8f8f7;
+  background: var(--card-paper);
+  box-shadow: 0 1px 1px #00000059, 0 9px 18px -8px #0000008c;
+}
+.print-sample .lobby-picture {
+  inset: 4cqw;
+}
+
+.lobby-margin {
+  position: absolute;
+  inset: auto 3.6cqw 0;
+  height: 16cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1cqw;
+  /* Keeps the small line clear of the two lower pins */
+  padding-bottom: 1.6cqw;
+}
+
+.lobby-detail {
+  color: var(--card-ink-detail);
+  font-size: max(11px, 2.9cqw);
+  line-height: 1.25;
+}
+
+.lobby-proof {
+  display: none;
+}
+@container (min-width: 430px) {
+  .lobby-proof {
+    display: inline;
+  }
+}
+
+/* Steel pins, one in each corner of the margin */
+.pin {
+  position: absolute;
+  z-index: 1;
+  width: clamp(7px, 2.1cqw, 11px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff, #b9bcc0 38%, #6d7176 100%);
+  box-shadow: 0.5px 1.5px 1.5px #00000073;
+}
+
+/* A new card comes up like a print in its tray */
+.lobby-developing .lobby-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--card-paper);
+  animation: develop 1500ms ease-in 150ms both;
+}
+@keyframes develop {
+  to {
+    opacity: 0;
+  }
+}
+
+.pinning .pin {
+  animation: pin-in 180ms ease-out backwards;
+  animation-delay: calc(1500ms + var(--p) * 90ms);
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: translateY(-9px) scale(1.7);
+  }
 }

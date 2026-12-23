@@ -1,103 +1,62 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { RatingStars } from "@/components/ui/rating-stars"
-import { Button } from "@/components/ui/button"
-import { CardReveal } from "@/components/cards/card-reveal"
+import { useRouter } from "next/navigation"
+import { LobbyCard } from "@/components/cards/lobby-card"
+import { Button, buttonClass } from "@/components/ui/button"
+import { FIELD } from "@/components/ui/input"
+import { Rating } from "@/components/ui/rating"
+import { cn } from "@/lib/utils/cn"
 import type { Card, Movie } from "@/types"
-import type { CardPalette } from "@/lib/card-engine/palettes"
 
 interface MovieReviewFormProps {
-  readonly movieId: string
   readonly movie: Movie
+  readonly number?: number
+  readonly total?: number
   readonly initialRating?: number
   readonly initialComment?: string
 }
 
-export function MovieReviewForm({
-  movieId,
-  movie,
-  initialRating,
-  initialComment,
-}: MovieReviewFormProps) {
+const post = (url: string, body: object) =>
+  fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+
+export function MovieReviewForm({ movie, number, total, initialRating, initialComment }: MovieReviewFormProps) {
   const router = useRouter()
   const [rating, setRating] = useState(initialRating ?? 0)
   const [comment, setComment] = useState(initialComment ?? "")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
-  const [generatedCard, setGeneratedCard] = useState<{
-    card: Card
-    palette: CardPalette
-  } | null>(null)
+  const [saved, setSaved] = useState(false)
+  const [card, setCard] = useState<Card | null>(null)
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (rating === 0) {
-      setError("Donnez une note au film")
+      setError("Choisissez d'abord une note.")
       return
     }
-
     setLoading(true)
     setError(null)
+    setSaved(false)
 
     try {
-      const res = await fetch("/api/review", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          movieId,
-          rating,
-          comment: comment.trim() || undefined,
-        }),
-      })
-
+      const res = await post("/api/review", { movieId: movie.id, rating, comment: comment.trim() || undefined })
       if (!res.ok) {
-        const data = await res.json()
-        setError(data.error ?? "L'avis n'a pas pu être enregistré")
+        const data = await res.json().catch(() => ({}))
+        setError(data.error ?? "L'avis n'a pas pu être enregistré. Réessayez.")
         return
       }
+      setSaved(true)
+      // Anecdotes and analysis are written in the background.
+      void post("/api/movies/enrich", { movieId: movie.id }).catch(() => {})
 
-      setSuccess(true)
-
-      // Trigger enrichment in background (anecdotes, analysis, influences)
-      fetch("/api/movies/enrich", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ movieId }),
-      }).catch(() => {})
-
-      // Generate card after successful review
-      let cardGenerated = false
-      try {
-        const cardRes = await fetch("/api/cards/generate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ movieId }),
-        })
-
-        if (cardRes.ok) {
-          const cardData = await cardRes.json()
-          // Only show reveal for newly generated cards (palette is present)
-          if (cardData.palette) {
-            setGeneratedCard({
-              card: cardData.card as Card,
-              palette: cardData.palette as CardPalette,
-            })
-            cardGenerated = true
-          }
-        }
-      } catch {
-        // Card generation failure shouldn't block the review success
-      }
-
-      // Only refresh if no card reveal — let the user see the animation first
-      if (!cardGenerated) {
-        router.refresh()
-      }
+      // The review is saved whatever happens to the card.
+      const printed = await post("/api/cards/generate", { movieId: movie.id })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+      if (printed?.created) setCard(printed.card as Card)
+      else router.refresh()
     } catch {
       setError("La connexion a échoué. Réessayez.")
     } finally {
@@ -105,74 +64,46 @@ export function MovieReviewForm({
     }
   }
 
-  if (generatedCard) {
+  if (card) {
     return (
-      <div className="space-y-6">
-        <p className="text-sm text-green-400 bg-green-950/30 px-3 py-2 rounded-lg text-center">
-          Avis enregistré. Voici votre nouvelle carte :
-        </p>
-        <CardReveal
-          card={generatedCard.card}
-          movie={movie}
-          palette={generatedCard.palette}
-          userRating={rating}
+      <div>
+        <p className="mb-5" role="status">Avis enregistré. Voici la carte du film.</p>
+        <LobbyCard
+          film={movie}
+          seed={card.seed}
+          rarity={card.rarity}
+          number={number}
+          total={total}
+          serial={card.serial_number}
+          developing
+          large
         />
-        <Link
-          href="/collection"
-          className="flex items-center justify-center gap-2 text-sm text-[var(--accent)] hover:underline"
-        >
-          Voir ma collection
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <Link href="/collection" className={buttonClass("primary", "mt-6")}>Voir ma collection</Link>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-7">
+      <Rating value={rating} onChange={setRating} />
       <div>
-        <label className="block text-sm font-medium text-[var(--foreground)] mb-3">
-          Votre note
-        </label>
-        <RatingStars value={rating} onChange={setRating} size="lg" />
-      </div>
-
-      <div>
-        <label
-          htmlFor="comment"
-          className="block text-sm font-medium text-[var(--foreground)] mb-2"
-        >
-          Votre avis{" "}
-          <span className="text-[var(--muted)] font-normal">(facultatif)</span>
+        <label htmlFor="comment" className="mb-1.5 block text-sm font-semibold">
+          Votre avis, si vous voulez en garder une trace
         </label>
         <textarea
           id="comment"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           maxLength={500}
-          rows={4}
-          placeholder="Ce que vous avez pensé du film"
-          className="w-full px-4 py-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl text-[var(--foreground)] placeholder:text-[var(--muted)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
+          rows={5}
+          className={cn(FIELD, "resize-y leading-relaxed")}
         />
-        <p className="text-xs text-[var(--muted)] mt-1 text-right">
-          {comment.length}/500
-        </p>
+        <p className="mt-1 text-right text-sm text-muted">{comment.length} / 500</p>
       </div>
-
-      {error && (
-        <p className="text-sm text-red-400 bg-red-950/30 px-3 py-2 rounded-lg">
-          {error}
-        </p>
-      )}
-
-      {success && !generatedCard && (
-        <p className="text-sm text-green-400 bg-green-950/30 px-3 py-2 rounded-lg">
-          Avis enregistré.
-        </p>
-      )}
-
-      <Button type="submit" loading={loading} className="w-full">
-        {initialRating ? "Mettre à jour mon avis" : "Enregistrer mon avis"}
+      {error && <p role="alert" className="text-sm text-error">{error}</p>}
+      {saved && <p role="status" className="text-sm">Avis enregistré.</p>}
+      <Button type="submit" loading={loading}>
+        {loading ? "Enregistrement…" : initialRating ? "Mettre à jour mon avis" : "Enregistrer mon avis"}
       </Button>
     </form>
   )

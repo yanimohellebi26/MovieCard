@@ -1,32 +1,40 @@
-import { createClient } from "@/lib/supabase/server"
-import { getAllGenres, getAllCountries } from "@/lib/supabase/queries/movies"
+import type { Metadata } from "next"
+import { Notice, Page, PageTitle } from "@/components/layout/page"
+import { getCatalogue } from "@/lib/catalogue"
 import { CatalogClient } from "./catalog-client"
 
-export const metadata = {
-  title: "Catalogue | MovieCard",
+export const metadata: Metadata = {
+  title: "Catalogue, MovieCard",
   description: "Les 341 films de MovieCard, par genre, pays et époque",
 }
 
-export default async function CatalogPage() {
-  const supabase = await createClient()
+export const revalidate = 600
 
-  const [genres, countries] = await Promise.all([
-    getAllGenres(supabase),
-    getAllCountries(supabase),
-  ])
+export default async function CatalogPage() {
+  const films = await getCatalogue()
+  const countries = new Set(films.flatMap((f) => f.country))
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[var(--foreground)]">
-          Catalogue
-        </h1>
-        <p className="text-[var(--muted)] mt-1">
-          Des films de 44 pays, de 1920 à aujourd&apos;hui
-        </p>
-      </div>
-
-      <CatalogClient genres={genres} countries={countries} />
-    </div>
+    <Page>
+      <PageTitle title="Catalogue">
+        {films.length > 0 && (
+          <p>
+            {films.length} films de {countries.size} pays, numérotés du plus ancien au plus récent. Le numéro est celui
+            de leur carte.
+          </p>
+        )}
+      </PageTitle>
+      {films.length === 0 ? (
+        <Notice title="Le catalogue ne répond pas">
+          <p>Rechargez la page dans quelques minutes.</p>
+        </Notice>
+      ) : (
+        <CatalogClient
+          films={films.map(({ id, number, title, original_title, year, director, genre, country, poster_url, imdb_rating }) => ({
+            id, number, title, original_title, year, director, genre, country, poster_url, imdb_rating,
+          }))}
+        />
+      )}
+    </Page>
   )
 }

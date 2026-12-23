@@ -1,5 +1,3 @@
-"use client"
-
 const SUGGESTIONS = [
   "Recommande-moi un film pour ce soir",
   "Compare deux films que j'ai vus récemment",
@@ -8,24 +6,20 @@ const SUGGESTIONS = [
   "Pourquoi 8½ compte-t-il autant ?",
 ] as const
 
-interface ChatSuggestionsProps {
-  readonly onSelect: (suggestion: string) => void
-  readonly disabled?: boolean
-}
-
-export function ChatSuggestions({ onSelect, disabled }: ChatSuggestionsProps) {
+/** The blank page of the script: a few first lines to pick from. */
+export function ChatSuggestions({ onSelect }: { readonly onSelect: (suggestion: string) => void }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {SUGGESTIONS.map((s) => (
-        <button
-          key={s}
-          onClick={() => onSelect(s)}
-          disabled={disabled}
-          className="text-xs px-3 py-1.5 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {s}
-        </button>
-      ))}
+    <div className="mx-auto max-w-[34rem]">
+      <p className="leading-relaxed">Écrivez votre première réplique, ou reprenez l&apos;une de celles-ci.</p>
+      <ul className="mt-5">
+        {SUGGESTIONS.map((s) => (
+          <li key={s} className="border-t border-rule last:border-b">
+            <button type="button" onClick={() => onSelect(s)} className="w-full py-3 text-left hover:underline underline-offset-4">
+              {s}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

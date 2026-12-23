@@ -1,0 +1,12 @@
+# Used by the Vercel CLI instead of .gitignore
+.env
+.env.*
+.git
+.next
+.vercel
+.claude
+.travail
+node_modules
+PLAN_PORTFOLIO.md
+*.pem
+*.tsbuildinfo
