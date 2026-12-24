@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml)
 
+> **In English.** A way to explore world cinema: 341 films from 1920 to 2023, suggestions that steer you toward countries and decades you have not seen, and a collectible card for every film watched. The CineBot assistant finds films with a hybrid search that reaches a recall at 5 of 0.98 on 50 questions. Those questions were written by an AI agent, not by users. A check of the AI-written texts confirmed errors in 2.6% of the statements reviewed. [Browse as a visitor](https://moviecard-seven.vercel.app).
+
 **Démo : [moviecard-seven.vercel.app](https://moviecard-seven.vercel.app)** (sans compte : [ouvrir en visiteur](https://moviecard-seven.vercel.app/visiteur))
 
 Un film à voir ce soir, tiré parmi 341 films du cinéma mondial, de quoi le situer avant et après la séance, et pour chaque film vu une carte à collectionner, générée de façon déterministe.
