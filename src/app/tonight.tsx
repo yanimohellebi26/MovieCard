@@ -22,14 +22,14 @@ interface TonightProps {
 }
 
 export function Tonight({ first, total, genres, countries }: TonightProps) {
-  const { film, drawn, isDrawing, error, draw } = useSuggestion(first)
   const [filters, setFilters] = useState<DrawFilters>({})
+  const { film, drawn, isDrawing, isClearing, error, draw } = useSuggestion(first, filters)
   const active = Object.values(filters).filter(Boolean).length
 
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
-        <Marquee film={film} state={isDrawing ? "clearing" : "set"} />
+        <Marquee film={film} state={isClearing ? "clearing" : "set"} />
       </div>
 
       <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-12 px-4 pb-20 pt-9 sm:px-6 sm:pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -44,7 +44,7 @@ export function Tonight({ first, total, genres, countries }: TonightProps) {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button onClick={() => draw(filters)} loading={isDrawing} disabled={total === 0} className="min-w-48">
+            <Button onClick={draw} loading={isDrawing} disabled={total === 0} className="min-w-48">
               {isDrawing ? "Tirage…" : "Tirer un autre film"}
             </Button>
             {film && (
@@ -77,7 +77,7 @@ export function Tonight({ first, total, genres, countries }: TonightProps) {
         </div>
 
         {film && (
-          <div className={isDrawing ? "opacity-40 transition-opacity duration-300" : "transition-opacity duration-300"}>
+          <div className={isClearing ? "opacity-40 transition-opacity duration-300" : "transition-opacity duration-300"}>
             <LobbyCard
               key={film.id}
               film={film}
