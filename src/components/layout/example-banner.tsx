@@ -10,7 +10,7 @@ export async function ExampleBanner() {
         "Trente films vus en dix-huit semaines, pour montrer ce que cela donne. La vôtre commence vide.",
         "Thirty films watched over eighteen weeks, to show what it looks like. Yours starts empty."
       )}{" "}
-      <Link href="/collection" className="text-link">{t("Aller à ma collection", "Go to my collection")}</Link>
+      <Link href="/collection" className="text-link lone-link">{t("Aller à ma collection", "Go to my collection")}</Link>
     </p>
   )
 }

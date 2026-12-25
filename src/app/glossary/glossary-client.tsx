@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { AiNotice } from "@/components/ui/ai-notice"
 import { Input, Select } from "@/components/ui/input"
+import type { ReadText } from "@/lib/english"
 import { useLanguage } from "@/lib/i18n/client"
 import { DIFFICULTY_LABELS } from "@/lib/labels"
 import type { Difficulty, GlossaryCategory, GlossaryTerm } from "@/types"
@@ -18,8 +19,14 @@ const CATEGORIES: readonly { readonly key: GlossaryCategory; readonly fr: string
 
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
+/** A term whose texts are already in the language of the page. */
+export interface GlossaryEntry extends Pick<GlossaryTerm, "id" | "term" | "term_fr" | "category" | "difficulty"> {
+  readonly definition: ReadText
+  readonly example: ReadText | null
+}
+
 interface GlossaryClientProps {
-  readonly terms: readonly GlossaryTerm[]
+  readonly terms: readonly GlossaryEntry[]
   readonly initialSearch: string
 }
 
@@ -32,7 +39,7 @@ export function GlossaryClient({ terms, initialSearch }: GlossaryClientProps) {
   const found = terms.filter(
     (item) =>
       (!difficulty || item.difficulty === difficulty) &&
-      (!query || plain(`${item.term} ${item.term_fr} ${item.definition}`).includes(query))
+      (!query || plain(`${item.term} ${item.term_fr} ${item.definition.children}`).includes(query))
   )
 
   return (
@@ -66,11 +73,9 @@ export function GlossaryClient({ terms, initialSearch }: GlossaryClientProps) {
                           <span lang={t("en", "fr")} className="ml-2 font-normal text-muted">{t(item.term, item.term_fr)}</span>
                         )}
                       </dt>
-                      <dd lang="fr" className="mt-1.5 max-w-[42rem] leading-relaxed">
-                        {item.definition}
-                        {item.example_description && (
-                          <span className="mt-2 block text-[0.9375rem] text-muted">{item.example_description}</span>
-                        )}
+                      <dd className="mt-1.5 max-w-[42rem] leading-relaxed">
+                        <span {...item.definition} />
+                        {item.example && <span className="mt-2 block text-[0.9375rem] text-muted" {...item.example} />}
                       </dd>
                     </div>
                   ))}

@@ -4,9 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
-import { createClient } from "@/lib/supabase/client"
 import { useLanguage } from "@/lib/i18n/client"
-import { withAccents } from "@/lib/accents"
 import { joinLabels, nationalityLabel, periodLabel } from "@/lib/labels"
 
 interface SearchResult {
@@ -42,6 +40,10 @@ export function SearchClient() {
     }
 
     setLoading(true)
+    const [{ createClient }, { withAccents }] = await Promise.all([
+      import("@/lib/supabase/client"),
+      import("@/lib/accents"),
+    ])
     const supabase = createClient()
     const searchResults: SearchResult[] = []
     const pattern = `%${q.replace(/[,()%*\\"]/g, " ").trim()}%` // these signs belong to the filter syntax

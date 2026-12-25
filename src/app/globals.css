@@ -105,6 +105,12 @@ body:has(.fills-screen) > footer {
   text-decoration-thickness: 2px;
 }
 
+/* A link that stands alone, outside of a sentence: tall enough for a thumb */
+.lone-link {
+  display: inline-block;
+  padding-block: 0.625rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

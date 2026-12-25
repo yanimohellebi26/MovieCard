@@ -29,7 +29,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <LoginForm redirect={localPath(typeof redirect === "string" ? redirect : null)} />
           <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted">
             {isSignupOpen() ? (
-              <Link href="/register" className="text-link">{t("Créer un compte", "Create an account")}</Link>
+              <Link href="/register" className="text-link lone-link">{t("Créer un compte", "Create an account")}</Link>
             ) : (
               t("Les inscriptions sont fermées pour l'instant.", "New sign-ups are closed for now.")
             )}

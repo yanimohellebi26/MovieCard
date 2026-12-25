@@ -86,10 +86,10 @@ export default async function TimelinePage() {
                         {decade}
                       </h2>
                       {active.length > 0 && (
-                        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm md:block md:space-y-1.5">
+                        <ul className="mt-4 flex flex-wrap gap-x-4 text-sm md:block">
                           {active.map((m) => (
                             <li key={m.id}>
-                              <Link href={`/movements/${m.slug}`} className="text-link">{t(m.name_fr, m.name)}</Link>
+                              <Link href={`/movements/${m.slug}`} className="text-link lone-link">{t(m.name_fr, m.name)}</Link>
                             </li>
                           ))}
                         </ul>

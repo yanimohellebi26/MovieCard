@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
-import { FrenchNote } from "@/components/ui/french-note"
+import { getReader } from "@/lib/english"
 import { getLanguage } from "@/lib/i18n/server"
 import { getGlossaryTerms } from "@/lib/supabase/queries/glossary"
 import { createClient } from "@/lib/supabase/server"
-import { GlossaryClient } from "./glossary-client"
+import { GlossaryClient, type GlossaryEntry } from "./glossary-client"
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getLanguage()
@@ -23,8 +23,17 @@ interface GlossaryPageProps {
 }
 
 export default async function GlossaryPage({ searchParams }: GlossaryPageProps) {
-  const [{ t }, { search }] = await Promise.all([getLanguage(), searchParams])
-  const terms = await getGlossaryTerms(await createClient()).catch(() => [])
+  const [{ lang, t }, { search }] = await Promise.all([getLanguage(), searchParams])
+  const read = await getReader("learn", lang)
+  const terms = (await getGlossaryTerms(await createClient()).catch(() => [])).map((term): GlossaryEntry => ({
+    id: term.id,
+    term: term.term,
+    term_fr: term.term_fr,
+    category: term.category,
+    difficulty: term.difficulty,
+    definition: read(term.definition),
+    example: term.example_description ? read(term.example_description) : null,
+  }))
 
   return (
     <>
@@ -39,11 +48,6 @@ export default async function GlossaryPage({ searchParams }: GlossaryPageProps) 
               )}
             </p>
           )}
-          <div className="mt-4">
-            <FrenchNote question="Explain three film terms every beginner should know, with an example for each.">
-              The definitions are in French for now.
-            </FrenchNote>
-          </div>
         </PageTitle>
         {terms.length === 0 ? (
           <Notice title={t("Glossaire indisponible", "Glossary unavailable")}>

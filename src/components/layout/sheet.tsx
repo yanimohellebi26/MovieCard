@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import type { ReadFrench } from "@/lib/english"
 
 /** Blocks of a printed page: main text, list, side column. */
 export function Part({ title, children }: { readonly title: string; readonly children: ReactNode }) {
@@ -10,10 +11,24 @@ export function Part({ title, children }: { readonly title: string; readonly chi
   )
 }
 
-export function Points({ items, lang }: { readonly items: readonly string[]; readonly lang?: string }) {
+interface TextsProps {
+  readonly items: readonly string[]
+  readonly read: ReadFrench
+}
+
+export function Points({ items, read }: TextsProps) {
   return (
-    <ul lang={lang} className="list-disc space-y-2.5 pl-5 marker:text-muted">
-      {items.map((item) => <li key={item}>{item}</li>)}
+    <ul className="list-disc space-y-2.5 pl-5 marker:text-muted">
+      {items.map((item) => <li key={item} {...read(item)} />)}
+    </ul>
+  )
+}
+
+/** Short entries of the side column: names, awards, influences. */
+export function Entries({ items, read }: TextsProps) {
+  return (
+    <ul className="space-y-1">
+      {items.map((item) => <li key={item} {...read(item)} />)}
     </ul>
   )
 }

@@ -35,7 +35,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
   return (
     <Page className="max-w-3xl">
       <PageTitle title={t(`Mon avis sur ${movie.title}`, `My review of ${movie.title}`)}>
-        <Link href={`/movie/${movie.id}`} className="text-link">
+        <Link href={`/movie/${movie.id}`} className="text-link lone-link">
           {t("Retour à la fiche du film", "Back to the film")}
         </Link>
       </PageTitle>

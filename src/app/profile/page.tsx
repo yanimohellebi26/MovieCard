@@ -31,10 +31,10 @@ export default async function ProfilePage() {
         </PageTitle>
         <DeviceData />
         <p className="mt-10 border-t border-rule pt-6 text-[0.9375rem] leading-relaxed text-muted">
-          <Link href="/privacy" className="text-link">{t("Ce que le site garde, et où", "What the site keeps, and where")}</Link>
+          <Link href="/privacy" className="text-link lone-link">{t("Ce que le site garde, et où", "What the site keeps, and where")}</Link>
           <br />
           {t("Vous avez déjà un compte ?", "Already have an account?")}{" "}
-          <Link href="/login" className="text-link inline-block py-2">{t("Se connecter", "Sign in")}</Link>
+          <Link href="/login" className="text-link lone-link">{t("Se connecter", "Sign in")}</Link>
         </p>
       </Page>
     )

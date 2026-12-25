@@ -1,8 +1,9 @@
 import Link from "next/link"
-import { Part, Points, Side } from "@/components/layout/sheet"
+import { Entries, Part, Points, Side } from "@/components/layout/sheet"
 import { AiNotice } from "@/components/ui/ai-notice"
 import { FrenchNote } from "@/components/ui/french-note"
 import { withAccents } from "@/lib/accents"
+import { getReader } from "@/lib/english"
 import { getLanguage } from "@/lib/i18n/server"
 import { movementLabel, movementSlug } from "@/lib/movements"
 import type { FilmConnection, Movie, PreWatchContext } from "@/types"
@@ -28,9 +29,16 @@ interface MovieDossierProps {
 /** The press sheet of the film: what to know before the screening. */
 export async function MovieDossier({ movie, preWatchContext, connections, journeys }: MovieDossierProps) {
   const { lang, t } = await getLanguage()
+  const read = await getReader("films", lang)
   const movementHref = movementSlug(movie.movement)
   const anecdotes = [...(movie.anecdotes_pre ?? []), ...(preWatchContext?.fun_fact ? [preWatchContext.fun_fact] : [])]
-  const generated = Boolean(movie.cultural_note || preWatchContext || movie.anecdotes_pre?.length)
+  const notes = [
+    movie.cultural_note,
+    preWatchContext?.historical_context,
+    ...(preWatchContext?.what_to_look_for ?? []),
+    ...(preWatchContext?.viewing_tips ?? []),
+    ...anecdotes,
+  ].filter((text) => typeof text === "string")
   const aside = Boolean(
     movie.main_cast?.length || movementHref || movie.influences?.length || connections.length || journeys.length
   )
@@ -45,39 +53,41 @@ export async function MovieDossier({ movie, preWatchContext, connections, journe
   return (
     <div className="sheet mt-14 grid gap-x-14 gap-y-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
       <div className="max-w-[42rem] space-y-10">
-        {/* The synopsis is the one long text in English: it comes first for English readers. */}
+        {/* TMDB wrote the synopsis in English: it comes first for English readers. */}
         {lang === "en" && synopsis}
-        {generated && (
-          <FrenchNote question={`Why does ${movie.title} (${movie.year}) matter, and what should I look for in it?`}>
-            The notes below are in French for now.
-          </FrenchNote>
-        )}
+        <FrenchNote
+          read={read}
+          texts={notes}
+          question={`Why does ${movie.title} (${movie.year}) matter, and what should I look for in it?`}
+        >
+          Some of the notes below are in French for now.
+        </FrenchNote>
         {movie.cultural_note && (
           <Part title={t("Pourquoi ce film compte", "Why this film matters")}>
-            <p lang="fr" className="whitespace-pre-line">{movie.cultural_note}</p>
+            <p className="whitespace-pre-line" {...read(movie.cultural_note)} />
           </Part>
         )}
         {preWatchContext?.historical_context && (
           <Part title={t("Avant la séance", "Before you watch")}>
-            <p lang="fr">{preWatchContext.historical_context}</p>
+            <p {...read(preWatchContext.historical_context)} />
           </Part>
         )}
         {preWatchContext && preWatchContext.what_to_look_for?.length > 0 && (
           <Part title={t("À observer", "What to look for")}>
-            <Points lang="fr" items={preWatchContext.what_to_look_for} />
+            <Points read={read} items={preWatchContext.what_to_look_for} />
           </Part>
         )}
         {preWatchContext && preWatchContext.viewing_tips?.length > 0 && (
           <Part title={t("Pour bien le voir", "How to watch it")}>
-            <Points lang="fr" items={preWatchContext.viewing_tips} />
+            <Points read={read} items={preWatchContext.viewing_tips} />
           </Part>
         )}
         {anecdotes.length > 0 && (
           <Part title={t("Anecdotes", "Trivia")}>
-            <Points lang="fr" items={anecdotes} />
+            <Points read={read} items={anecdotes} />
           </Part>
         )}
-        {generated && <AiNotice />}
+        {notes.length > 0 && <AiNotice />}
         {lang === "fr" && synopsis}
       </div>
 
@@ -92,12 +102,12 @@ export async function MovieDossier({ movie, preWatchContext, connections, journe
           )}
           {movie.movement && movementHref && (
             <Side title={t("Mouvement", "Movement")}>
-              <Link href={`/movements/${movementHref}`} className="text-link">{movementLabel(movie.movement, lang)}</Link>
+              <Link href={`/movements/${movementHref}`} className="text-link lone-link">{movementLabel(movie.movement, lang)}</Link>
             </Side>
           )}
           {movie.influences?.length > 0 && (
             <Side title="Influences">
-              <ul lang="fr" className="space-y-1">{movie.influences.map((name) => <li key={name}>{name}</li>)}</ul>
+              <Entries read={read} items={movie.influences} />
             </Side>
           )}
           {connections.length > 0 && (
@@ -113,7 +123,7 @@ export async function MovieDossier({ movie, preWatchContext, connections, journe
                       </Link>
                       , {linkedMovie.year}
                       {connection.description && (
-                        <span lang="fr" className="mt-1 block text-sm leading-relaxed text-muted">{connection.description}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-muted" {...read(connection.description)} />
                       )}
                     </li>
                   )
@@ -123,10 +133,10 @@ export async function MovieDossier({ movie, preWatchContext, connections, journe
           )}
           {journeys.length > 0 && (
             <Side title={t("Dans les parcours", "In these journeys")}>
-              <ul className="space-y-1.5">
+              <ul>
                 {journeys.map((j) => (
                   <li key={j.slug}>
-                    <Link href={`/journeys/${j.slug}`} className="text-link">{t(withAccents(j.title_fr), j.title)}</Link>
+                    <Link href={`/journeys/${j.slug}`} className="text-link lone-link">{t(withAccents(j.title_fr), j.title)}</Link>
                   </li>
                 ))}
               </ul>

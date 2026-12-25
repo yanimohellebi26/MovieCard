@@ -2,11 +2,12 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
-import { Part, Points, Side } from "@/components/layout/sheet"
+import { Entries, Part, Points, Side } from "@/components/layout/sheet"
 import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
 import { AiNotice } from "@/components/ui/ai-notice"
 import { FrenchNote } from "@/components/ui/french-note"
 import { getCatalogue } from "@/lib/catalogue"
+import { getReader, type ReadFrench } from "@/lib/english"
 import { getLanguage } from "@/lib/i18n/server"
 import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
 import { movementLabel, movementSlug, withoutOpeningCheer } from "@/lib/movements"
@@ -18,15 +19,12 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const [{ t }, { slug }] = await Promise.all([getLanguage(), params])
+  const [{ lang, t }, { slug }] = await Promise.all([getLanguage(), params])
   const movement = await getMovementBySlug(await createClient(), slug).catch(() => null)
   if (!movement) return { title: t("Mouvement introuvable, MovieCard", "Movement not found, MovieCard") }
   return {
     title: `${t(movement.name_fr, movement.name)}, MovieCard`,
-    description: t(
-      withoutOpeningCheer(movement.description).slice(0, 160),
-      `${movement.name}: its films in the catalog and its directors`
-    ),
+    description: (await getReader("learn", lang))(withoutOpeningCheer(movement.description)).children.slice(0, 160),
   }
 }
 
@@ -35,6 +33,11 @@ export default async function MovementDetailPage({ params }: Props) {
   const supabase = await createClient()
   const movement = await getMovementBySlug(supabase, slug).catch(() => null)
   if (!movement) notFound()
+  const read = await getReader("learn", lang)
+  const description = withoutOpeningCheer(movement.description)
+  // An influence is the slug of a movement, or a few words of French.
+  const readMovement: ReadFrench = (value) =>
+    movementSlug(value) ? { lang, children: movementLabel(value, lang) } : read(value)
 
   const [films, allMovements] = await Promise.all([getCatalogue(), getMovements(supabase).catch(() => [])])
   const ownFilms = films.filter((f) => movementSlug(f.movement) === movement.slug)
@@ -67,23 +70,27 @@ export default async function MovementDetailPage({ params }: Props) {
 
         <div className="sheet grid gap-x-14 gap-y-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <div className="max-w-[42rem] space-y-10">
-            <FrenchNote question={`What is ${movement.name}, and which films should I start with?`}>
+            <FrenchNote
+              read={read}
+              texts={[description, ...movement.key_characteristics]}
+              question={`What is ${movement.name}, and which films should I start with?`}
+            >
               This text is in French for now.
             </FrenchNote>
-            <p lang="fr" className="whitespace-pre-line text-lg leading-relaxed">{withoutOpeningCheer(movement.description)}</p>
+            <p className="whitespace-pre-line text-lg leading-relaxed" {...read(description)} />
             {movement.key_characteristics.length > 0 && (
               <Part title={t("À quoi on le reconnaît", "How to recognize it")}>
-                <Points lang="fr" items={movement.key_characteristics} />
+                <Points read={read} items={movement.key_characteristics} />
               </Part>
             )}
             {movement.historical_context && (
               <Part title={t("Contexte historique", "Historical context")}>
-                <p lang="fr" className="whitespace-pre-line">{movement.historical_context}</p>
+                <p className="whitespace-pre-line" {...read(movement.historical_context)} />
               </Part>
             )}
             {movement.cultural_impact && (
               <Part title={t("Ce qu'il a laissé", "What it left behind")}>
-                <p lang="fr" className="whitespace-pre-line">{movement.cultural_impact}</p>
+                <p className="whitespace-pre-line" {...read(movement.cultural_impact)} />
               </Part>
             )}
             <AiNotice />
@@ -92,25 +99,25 @@ export default async function MovementDetailPage({ params }: Props) {
           <div className="space-y-8 text-[0.9375rem]">
             {movement.key_directors.length > 0 && (
               <Side title={t("Principaux cinéastes", "Main directors")}>
-                <ul lang="fr" className="space-y-1">{movement.key_directors.map((d) => <li key={d}>{d}</li>)}</ul>
+                <Entries read={read} items={movement.key_directors} />
               </Side>
             )}
             {movement.influenced_by.length > 0 && (
               <Side title={t("Influencé par", "Influenced by")}>
-                <ul lang="fr" className="space-y-1">{movement.influenced_by.map((m) => <li key={m}>{movementLabel(m, lang)}</li>)}</ul>
+                <Entries read={readMovement} items={movement.influenced_by} />
               </Side>
             )}
             {movement.influenced.length > 0 && (
               <Side title={t("A influencé", "Influenced")}>
-                <ul lang="fr" className="space-y-1">{movement.influenced.map((m) => <li key={m}>{movementLabel(m, lang)}</li>)}</ul>
+                <Entries read={readMovement} items={movement.influenced} />
               </Side>
             )}
             {related.length > 0 && (
               <Side title={t("Mouvements voisins", "Related movements")}>
-                <ul className="space-y-1.5">
+                <ul>
                   {related.map((m) => (
                     <li key={m.id}>
-                      <Link href={`/movements/${m.slug}`} className="text-link">{t(m.name_fr, m.name)}</Link>
+                      <Link href={`/movements/${m.slug}`} className="text-link lone-link">{t(m.name_fr, m.name)}</Link>
                     </li>
                   ))}
                 </ul>

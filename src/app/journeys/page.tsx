@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
+import { getReader } from "@/lib/english"
 import { getLanguage } from "@/lib/i18n/server"
 import { DIFFICULTY_LABELS } from "@/lib/labels"
 import { getJourneys } from "@/lib/supabase/queries/journeys"
@@ -27,7 +28,8 @@ const CATEGORIES: readonly { readonly key: JourneyCategory; readonly fr: string;
 ]
 
 export default async function JourneysPage() {
-  const { t } = await getLanguage()
+  const { lang, t } = await getLanguage()
+  const read = await getReader("learn", lang)
   const supabase = await createClient()
   const journeys = await getJourneys(supabase).catch(() => [] as Journey[])
 
@@ -39,7 +41,7 @@ export default async function JourneysPage() {
           <p>
             {t(
               "Quatre à dix films dans un ordre choisi, avec quelques lignes avant chacun pour savoir quoi regarder.",
-              "Four to ten films in a chosen order, with a few lines before each one on what to look for (in French for now)."
+              "Four to ten films in a chosen order, with a few lines before each one on what to look for."
             )}
           </p>
         </PageTitle>
@@ -67,7 +69,7 @@ export default async function JourneysPage() {
                           <span className="poster-type block text-3xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
                             {t(j.title_fr, j.title)}
                           </span>
-                          <span lang="fr" className="mt-2 block max-w-2xl leading-relaxed text-muted">{j.description}</span>
+                          <span className="mt-2 block max-w-2xl leading-relaxed text-muted" {...read(j.description)} />
                           <span className="mt-2 block text-sm">
                             {t<string>(DIFFICULTY_LABELS[j.difficulty][0], DIFFICULTY_LABELS[j.difficulty][1])}
                             {j.estimated_hours ? t(`, environ ${j.estimated_hours} h de films`, `, about ${j.estimated_hours} hours of films`) : ""}

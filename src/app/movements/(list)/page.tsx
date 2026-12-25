@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
-import { FrenchNote } from "@/components/ui/french-note"
+import { getReader } from "@/lib/english"
 import { getLanguage } from "@/lib/i18n/server"
 import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
 import { withoutOpeningCheer } from "@/lib/movements"
@@ -22,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MovementsPage() {
   const { lang, t } = await getLanguage()
+  const read = await getReader("learn", lang)
   const supabase = await createClient()
   const movements = await getMovements(supabase).catch(() => [])
 
@@ -36,9 +37,6 @@ export default async function MovementsPage() {
               "From silent films to the Romanian New Wave, with the films of the catalog that belong to them."
             )}
           </p>
-          <div className="mt-4">
-            <FrenchNote question="Which film movements should I start with, and why?">The texts are in French for now.</FrenchNote>
-          </div>
         </PageTitle>
         {movements.length === 0 ? (
           <Notice title={t("Mouvements indisponibles", "Movements unavailable")}>
@@ -62,9 +60,7 @@ export default async function MovementsPage() {
                       {periodLabel(m.period, lang)}, {joinLabels(m.country, countryLabel, lang)}
                     </span>
                   </span>
-                  <span lang="fr" className="line-clamp-3 max-w-2xl leading-relaxed text-muted">
-                    {withoutOpeningCheer(m.description)}
-                  </span>
+                  <span className="line-clamp-3 max-w-2xl leading-relaxed text-muted" {...read(withoutOpeningCheer(m.description))} />
                 </Link>
               </li>
             ))}
