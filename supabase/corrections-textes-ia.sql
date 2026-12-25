@@ -47,7 +47,7 @@ where id = '7c01bb9b-d429-4e11-9297-ae14110f10a0'
 
 -- Reservoir Dogs
 update public.movies
-set cultural_note = replace(cultural_note, 'n''ayant pas reçu de prix majeurs à l''époque', 'n''ayant été primé à l''époque que dans des festivals comme Stockholm et Sitges')
+set cultural_note = replace(cultural_note, 'n''ayant pas reçu de prix majeurs à l''époque', 'ayant surtout été primé à l''époque dans des festivals comme Stockholm et Sitges')
 where id = '8cb6ead3-74cc-4870-b5a1-0cceef9821f3'
   and position('n''ayant pas reçu de prix majeurs à l''époque' in cultural_note::text) > 0;
 

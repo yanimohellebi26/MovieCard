@@ -1,0 +1,3511 @@
+[
+  {
+    "film": "The Battle of Algiers",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "Primé du Lion d'Or à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Golden Lion at the Venice Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Battle_of_Algiers"
+  },
+  {
+    "film": "Doctor Zhivago",
+    "year": 1965,
+    "field": "cultural_note",
+    "claim": "Récompensé par cinq Oscars, dont celui de la Meilleure Musique et de la Meilleure Photographie",
+    "verdict": "ok",
+    "evidence_quote": "was nominated for ten Oscars (including Best Picture) and won five: Best Adapted Screenplay, Original Score, Cinematography, Art Direction, and Costume Design",
+    "source_url": "https://en.wikipedia.org/wiki/Doctor_Zhivago_(film)"
+  },
+  {
+    "film": "Easy Rider",
+    "year": 1969,
+    "field": "cultural_note",
+    "claim": "lui valant une nomination aux Oscars",
+    "verdict": "wrong",
+    "evidence_quote": "It received two Academy Awards nominations for Best Original Screenplay and Best Supporting Actor",
+    "source_url": "https://en.wikipedia.org/wiki/Easy_Rider",
+    "correction": {
+      "old": "une nomination aux Oscars et le Prix",
+      "new": "deux nominations aux Oscars et le Prix"
+    }
+  },
+  {
+    "film": "Easy Rider",
+    "year": 1969,
+    "field": "cultural_note",
+    "claim": "le Prix de la Meilleure Première Œuvre à Cannes pour Dennis Hopper",
+    "verdict": "ok",
+    "evidence_quote": "Best First Work : Easy Rider by Dennis Hopper",
+    "source_url": "https://en.wikipedia.org/wiki/1969_Cannes_Film_Festival"
+  },
+  {
+    "film": "Hero",
+    "year": 2002,
+    "field": "cultural_note",
+    "claim": "a été nominé pour l'Oscar du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "The film was nominated for an Academy Award for Best Foreign Language Film at the 75th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Hero_(2002_film)"
+  },
+  {
+    "film": "The Social Network",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "Récompensé par trois Oscars (dont Meilleur scénario adapté pour Aaron Sorkin)",
+    "verdict": "ok",
+    "evidence_quote": "Of these, it won three: Best Adapted Screenplay, Best Original Score, and Best Film Editing",
+    "source_url": "https://en.wikipedia.org/wiki/The_Social_Network"
+  },
+  {
+    "film": "The Social Network",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "quatre Golden Globes (dont Meilleur film dramatique)",
+    "verdict": "ok",
+    "evidence_quote": "Best Motion Picture – Drama, Best Director, Best Screenplay, and Best Original Score at the 68th Golden Globe Awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Social_Network"
+  },
+  {
+    "film": "2001: A Space Odyssey",
+    "year": 1968,
+    "field": "cultural_note",
+    "claim": "Il a remporté un Oscar pour ses effets visuels",
+    "verdict": "ok",
+    "evidence_quote": "Best Special Visual Effects ¦ Stanley Kubrick ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey"
+  },
+  {
+    "film": "The Kid with a Bike",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "récompensée par le Grand Prix au Festival de Cannes en 2011",
+    "verdict": "ok",
+    "evidence_quote": "2011 Cannes Film Festival, where it was a co-winner of the Grand Prix",
+    "source_url": "https://en.wikipedia.org/wiki/The_Kid_with_a_Bike"
+  },
+  {
+    "film": "La Haine",
+    "year": 1995,
+    "field": "cultural_note",
+    "claim": "Récompensé par le Prix de la mise en scène à Cannes en 1995",
+    "verdict": "ok",
+    "evidence_quote": "Kassovitz was awarded the Best Director prize at the 1995 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/La_Haine"
+  },
+  {
+    "film": "The Big Lebowski",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "Il n'a peut-être pas raflé les Oscars à sa sortie",
+    "verdict": "unverifiable",
+    "evidence_quote": null,
+    "source_url": null,
+    "note": "Harmless wording; the article mentions no Oscar nomination for this film, and an absence proves nothing."
+  },
+  {
+    "film": "There Will Be Blood",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "a valu à Daniel Day-Lewis un Oscar",
+    "verdict": "ok",
+    "evidence_quote": "nominated for eight awards at the 80th Academy Awards, winning two (Best Actor for Day-Lewis",
+    "source_url": "https://en.wikipedia.org/wiki/There_Will_Be_Blood"
+  },
+  {
+    "film": "The Graduate",
+    "year": 1967,
+    "field": "cultural_note",
+    "claim": "Le film a remporté l'Oscar du Meilleur Réalisateur pour Mike Nichols",
+    "verdict": "ok",
+    "evidence_quote": "seven nominations at the 40th Academy Awards, with Nichols winning for Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/The_Graduate"
+  },
+  {
+    "film": "The Graduate",
+    "year": 1967,
+    "field": "pre_watch_context.director_context",
+    "claim": "lui a aussi valu l'Oscar du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "seven nominations at the 40th Academy Awards, with Nichols winning for Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/The_Graduate"
+  },
+  {
+    "film": "The Wages of Fear",
+    "year": 1953,
+    "field": "cultural_note",
+    "claim": "remportant à la fois la Palme d'Or au Festival de Cannes et l'Ours d'Or à la Berlinale en 1953",
+    "verdict": "ok",
+    "evidence_quote": "winning both the Golden Bear and the Palme d'Or at the 1953 Berlin Film Festival and Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Wages_of_Fear"
+  },
+  {
+    "film": "Still Life",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "Il a remporté le prestigieux Lion d'Or à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "premiered at the 2006 Venice Film Festival and was a winner of the Golden Lion Award",
+    "source_url": "https://en.wikipedia.org/wiki/Still_Life_(2006_film)"
+  },
+  {
+    "film": "Parasite",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "le premier film non-anglophone à remporter l'Oscar du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "Academy Award for Best Picture at the 92nd Academy Awards, becoming the first non-English-language film to do so",
+    "source_url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+  },
+  {
+    "film": "Parasite",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "en plus de la Palme d'Or à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Parasite won the Palme d'Or at the 2019 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+  },
+  {
+    "film": "Aparajito",
+    "year": 1956,
+    "field": "cultural_note",
+    "claim": "Ce film a remporté le prestigieux Lion d'Or à la Mostra de Venise en 1957",
+    "verdict": "ok",
+    "evidence_quote": "Aparajito won the Golden Lion at the 1957 Venice Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Aparajito"
+  },
+  {
+    "film": "Bacurau",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "en remportant le prestigieux Prix du Jury au Festival de Cannes en 2019",
+    "verdict": "ok",
+    "evidence_quote": "2019 Cannes Film Festival on 15 May, where it won the Jury Prize",
+    "source_url": "https://en.wikipedia.org/wiki/Bacurau"
+  },
+  {
+    "film": "Investigation of a Citizen Above Suspicion",
+    "year": 1970,
+    "field": "cultural_note",
+    "claim": "récompensé par l'Oscar du Meilleur Film Étranger en 1971",
+    "verdict": "ok",
+    "evidence_quote": "winning the Academy Award for Best Foreign Language Film, and both the FIPRESCI Prize and the Grand Prize at the 1970 Cannes",
+    "source_url": "https://en.wikipedia.org/wiki/Investigation_of_a_Citizen_Above_Suspicion"
+  },
+  {
+    "film": "Dog Day Afternoon",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "Pierson received the Academy Award for Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Dog_Day_Afternoon"
+  },
+  {
+    "film": "Memories of Murder",
+    "year": 2003,
+    "field": "cultural_note",
+    "claim": "a remporté de nombreux prix",
+    "verdict": "ok",
+    "evidence_quote": "San Sebastian International Film Festival, where Bong Joon Ho won the Best Director Award",
+    "source_url": "https://en.wikipedia.org/wiki/Memories_of_Murder"
+  },
+  {
+    "film": "Shoplifters",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "Lauréat de la prestigieuse Palme d'Or au Festival de Cannes en 2018",
+    "verdict": "ok",
+    "evidence_quote": "premiered at the 2018 Cannes Film Festival, where it won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Shoplifters_(film)"
+  },
+  {
+    "film": "Breathless",
+    "year": 1960,
+    "field": "cultural_note",
+    "claim": "il a valu à Godard l'Ours d'argent du meilleur réalisateur à Berlin",
+    "verdict": "ok",
+    "evidence_quote": "Silver Bear for Best Director : Jean-Luc Godard",
+    "source_url": "https://en.wikipedia.org/wiki/Breathless_(1960_film)"
+  },
+  {
+    "film": "La Dolce Vita",
+    "year": 1960,
+    "field": "cultural_note",
+    "claim": "récompensé par la Palme d'Or à Cannes en 1960",
+    "verdict": "ok",
+    "evidence_quote": "It won the Palme d'Or at the 1960 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/La_Dolce_Vita"
+  },
+  {
+    "film": "Come and See",
+    "year": 1985,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Prix FIPRESCI au Festival International du Film de Moscou",
+    "verdict": "ok",
+    "evidence_quote": "received the FIPRESCI prize at the 14th Moscow International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Come_and_See"
+  },
+  {
+    "film": "Children of Heaven",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "Il a été le premier film iranien nominé pour l'Oscar du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "became the first Iranian film to be nominated for an Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Children_of_Heaven_(1997_film)"
+  },
+  {
+    "film": "Barry Lyndon",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "Il a remporté quatre Oscars, notamment pour la Meilleure Photographie",
+    "verdict": "ok",
+    "evidence_quote": "won four Oscars at the 48th Academy Awards: Best Scoring: Original Song Score and Adaptation or Scoring: Adaptation, Best Costume Design, Best Art Direction, and Best Cinematography",
+    "source_url": "https://en.wikipedia.org/wiki/Barry_Lyndon"
+  },
+  {
+    "film": "The Salesman",
+    "year": 2016,
+    "field": "cultural_note",
+    "claim": "Lauréat de l'Oscar du Meilleur Film en Langue Étrangère en 2017 – le deuxième pour Farhadi après « Une Séparation »",
+    "verdict": "ok",
+    "evidence_quote": "won the Academy Award for Best Foreign Language Film, being his second win after A Separation (2011)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Salesman_(2016_film)"
+  },
+  {
+    "film": "The Salesman",
+    "year": 2016,
+    "field": "cultural_note",
+    "claim": "Prix d'interprétation masculine à Cannes pour Shahab Hosseini",
+    "verdict": "ok",
+    "evidence_quote": "At Cannes, Shahab Hosseini won the award for Best Actor",
+    "source_url": "https://en.wikipedia.org/wiki/The_Salesman_(2016_film)"
+  },
+  {
+    "film": "The Salesman",
+    "year": 2016,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "Farhadi a refusé d'assister à la cérémonie des Oscars en 2017",
+    "verdict": "ok",
+    "evidence_quote": "Farhadi did not attend the 89th Academy Awards ceremony in protest of the U.S. Executive Order 13769",
+    "source_url": "https://en.wikipedia.org/wiki/The_Salesman_(2016_film)"
+  },
+  {
+    "film": "Picnic at Hanging Rock",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "lui valant un BAFTA pour sa photographie",
+    "verdict": "ok",
+    "evidence_quote": "British Academy Film Awards ¦ Best Cinematography ¦ Russell Boyd ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Picnic_at_Hanging_Rock_(film)"
+  },
+  {
+    "film": "Bonnie and Clyde",
+    "year": 1967,
+    "field": "cultural_note",
+    "claim": "Nommé pour dix Oscars et lauréat de deux",
+    "verdict": "ok",
+    "evidence_quote": "nominated for 10 Academy Awards including for Best Picture, winning Best Supporting Actress (for Estelle Parsons) and Best Cinematography (Burnett Guffey)",
+    "source_url": "https://en.wikipedia.org/wiki/Bonnie_and_Clyde_(film)"
+  },
+  {
+    "film": "Some Like It Hot",
+    "year": 1959,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Oscar des Meilleurs Costumes",
+    "verdict": "ok",
+    "evidence_quote": "winning for Best Costume Design",
+    "source_url": "https://en.wikipedia.org/wiki/Some_Like_It_Hot"
+  },
+  {
+    "film": "Some Like It Hot",
+    "year": 1959,
+    "field": "cultural_note",
+    "claim": "plusieurs Golden Globes",
+    "verdict": "ok",
+    "evidence_quote": "Golden Globe Awards ¦ Best Motion Picture – Musical or Comedy ¦ <Won> ¦ |- ¦ Best Actor in a Motion Picture – Musical or Comedy ¦ Jack Lemmon ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Some_Like_It_Hot"
+  },
+  {
+    "film": "Peppermint Candy",
+    "year": 1999,
+    "field": "cultural_note",
+    "claim": "saluée à la Quinzaine des Réalisateurs de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Festival de Cannes 2000 : Sélectionné à la Quinzaine des Réalisateurs",
+    "source_url": "https://fr.wikipedia.org/wiki/Peppermint_Candy"
+  },
+  {
+    "film": "Cinema Paradiso",
+    "year": 1988,
+    "field": "cultural_note",
+    "claim": "récompensé par l'Oscar du Meilleur Film Étranger et le Grand Prix Spécial du Jury à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "1989 Cannes Film Festival, winning the Special Jury Prize, and later won the 1989 Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Cinema_Paradiso"
+  },
+  {
+    "film": "Cinema Paradiso",
+    "year": 1988,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "remportant de prestigieuses récompenses",
+    "verdict": "ok",
+    "evidence_quote": "won several awards, including the Academy Award for Best Foreign Language Film and the Cannes Film Festival's Grand Prix",
+    "source_url": "https://en.wikipedia.org/wiki/Cinema_Paradiso"
+  },
+  {
+    "film": "Past Lives",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "Nommé pour l'Oscar du Meilleur Film et du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "nominations at the 96th Academy Awards for Best Picture and Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Past_Lives_(film)"
+  },
+  {
+    "film": "Pan's Labyrinth",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "Il a remporté trois Oscars (Meilleure photographie, Meilleurs décors, Meilleurs maquillages)",
+    "verdict": "ok",
+    "evidence_quote": "won numerous awards, including three Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Pan's_Labyrinth"
+  },
+  {
+    "film": "Andrei Rublev",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "ayant remporté le Prix FIPRESCI à Cannes en 1969",
+    "verdict": "ok",
+    "evidence_quote": "shown at the 1969 Cannes Film Festival, where it won the FIPRESCI prize",
+    "source_url": "https://en.wikipedia.org/wiki/Andrei_Rublev_(film)"
+  },
+  {
+    "film": "Festen",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "Il a non seulement remporté le Prix Spécial du Jury au Festival de Cannes",
+    "verdict": "imprecise",
+    "evidence_quote": "Prix du jury ( ex æquo ) : La Classe de neige de Claude Miller et Festen de Thomas Vinterberg",
+    "source_url": "https://fr.wikipedia.org/wiki/Festival_de_Cannes_1998",
+    "correction": {
+      "old": "remporté le Prix Spécial du Jury au Festival",
+      "new": "remporté le Prix du Jury au Festival"
+    },
+    "note": "In 1998 the second prize was the Grand Prix, won by Life Is Beautiful; Festen shared the Prix du Jury."
+  },
+  {
+    "film": "The 400 Blows",
+    "year": 1959,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Prix de la mise en scène au Festival de Cannes 1959",
+    "verdict": "ok",
+    "evidence_quote": "the Best Director Award at Cannes",
+    "source_url": "https://en.wikipedia.org/wiki/The_400_Blows"
+  },
+  {
+    "film": "American Beauty",
+    "year": 1999,
+    "field": "cultural_note",
+    "claim": "couronnée de cinq Oscars majeurs dont celui du Meilleur Film et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "the film won five Oscars, including Best Picture, along with Best Director for Mendes",
+    "source_url": "https://en.wikipedia.org/wiki/American_Beauty_(1999_film)"
+  },
+  {
+    "film": "La Strada",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "lui valant l'Oscar du Meilleur film étranger en 1957",
+    "verdict": "ok",
+    "evidence_quote": "won the inaugural Academy Award for Best Foreign Language Film in 1957",
+    "source_url": "https://en.wikipedia.org/wiki/La_Strada"
+  },
+  {
+    "film": "La Strada",
+    "year": 1954,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "a finalement remporté le Lion d'Argent",
+    "verdict": "ok",
+    "evidence_quote": "15th Venice International Film Festival on 6 September 1954 and won the Silver Lion",
+    "source_url": "https://en.wikipedia.org/wiki/La_Strada"
+  },
+  {
+    "film": "Mother",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "Il a été projeté dans la section Un Certain Regard au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Mother competed in the Un Certain Regard category at the 2009 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Mother_(2009_film)"
+  },
+  {
+    "film": "Fitzcarraldo",
+    "year": 1982,
+    "field": "cultural_note",
+    "claim": "Récompensé par le Prix de la mise en scène à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "At the 1982 Cannes Film Festival, Herzog won the Best Director Award",
+    "source_url": "https://en.wikipedia.org/wiki/Fitzcarraldo"
+  },
+  {
+    "film": "The Tin Drum",
+    "year": 1979,
+    "field": "cultural_note",
+    "claim": "Récompensé par la prestigieuse Palme d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Palme d'Or at the 1979 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Tin_Drum_(film)"
+  },
+  {
+    "film": "The Tin Drum",
+    "year": 1979,
+    "field": "cultural_note",
+    "claim": "l'Oscar du Meilleur Film Étranger en 1980",
+    "verdict": "ok",
+    "evidence_quote": "won Best Foreign Language Film at the 1980 Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Tin_Drum_(film)"
+  },
+  {
+    "film": "The French Connection",
+    "year": 1971,
+    "field": "cultural_note",
+    "claim": "récompensé par cinq Oscars majeurs, dont celui du Meilleur Film, du Meilleur Réalisateur et du Meilleur Acteur pour Gene Hackman",
+    "verdict": "ok",
+    "evidence_quote": "won five, for Best Picture, Best Actor (Hackman), Best Director, Best Film Editing, and Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/The_French_Connection_(film)"
+  },
+  {
+    "film": "Spirited Away",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "l'Oscar du Meilleur Film d'Animation et l'Ours d'Or à Berlin",
+    "verdict": "ok",
+    "evidence_quote": "co-recipient of the Golden Bear at the 2002 Berlin International Film Festival and became the first hand-drawn, non-English-language animated film to win the Academy Award for Best Animated Feature",
+    "source_url": "https://en.wikipedia.org/wiki/Spirited_Away"
+  },
+  {
+    "film": "Spirited Away",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "une première pour un film d'animation",
+    "verdict": "imprecise",
+    "evidence_quote": "Cinderella / Cinderella (Music Film) ¦ Wilfred / Jackson ¦ United States",
+    "source_url": "https://en.wikipedia.org/wiki/Golden_Bear",
+    "note": "Sources disagree: French Wikipedia says it is the first animated film to win the Golden Bear, but the 1951 list has Cinderella with a Golden Bear in the Music Film category. Not corrected."
+  },
+  {
+    "film": "Blade Runner",
+    "year": 1982,
+    "field": "cultural_note",
+    "claim": "Bien qu'il n'ait pas remporté de prix majeurs à sa sortie",
+    "verdict": "imprecise",
+    "evidence_quote": "Blade Runner – Jordan Cronenweth",
+    "source_url": "https://en.wikipedia.org/wiki/36th_British_Academy_Film_Awards",
+    "correction": {
+      "old": "Bien qu'il n'ait pas remporté de prix majeurs à sa sortie",
+      "new": "Bien qu'il n'ait remporté aucun Oscar à sa sortie (mais trois BAFTA)"
+    }
+  },
+  {
+    "film": "Ikiru",
+    "year": 1952,
+    "field": "cultural_note",
+    "claim": "qui a valu à Kurosawa l'Ours d'Or à la Berlinale",
+    "verdict": "wrong",
+    "evidence_quote": "Special Prize of the Senate of Berlin ¦ Akira Kurosawa ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Ikiru",
+    "correction": {
+      "old": "qui a valu à Kurosawa l'Ours d'Or à la Berlinale",
+      "new": "qui a valu à Kurosawa un Prix spécial du Sénat de Berlin à la Berlinale de 1954"
+    }
+  },
+  {
+    "film": "Embrace of the Serpent",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "étant le premier film colombien à être nommé pour l'Oscar du Meilleur Film en Langue Étrangère",
+    "verdict": "ok",
+    "evidence_quote": "being the first Colombian film to be nominated for the award",
+    "source_url": "https://en.wikipedia.org/wiki/Embrace_of_the_Serpent"
+  },
+  {
+    "film": "The Godfather Part II",
+    "year": 1974,
+    "field": "cultural_note",
+    "claim": "Il a remporté six Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "became the first sequel to win Best Picture. Its six Oscar wins also included Best Director for Coppola, Best Supporting Actor for De Niro",
+    "source_url": "https://en.wikipedia.org/wiki/The_Godfather_Part_II"
+  },
+  {
+    "film": "The Godfather Part II",
+    "year": 1974,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "contribué à son Oscar",
+    "verdict": "ok",
+    "evidence_quote": "Best Supporting Actor ¦ Robert De Niro ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Godfather_Part_II"
+  },
+  {
+    "film": "The Dark Knight",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "qui lui a valu un Oscar posthume",
+    "verdict": "ok",
+    "evidence_quote": "Ledger won the Academy Award for Best Supporting Actor, making him only the second performer to win an award posthumously",
+    "source_url": "https://en.wikipedia.org/wiki/The_Dark_Knight"
+  },
+  {
+    "film": "Woman in the Dunes",
+    "year": 1964,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Prix Spécial du Jury au Festival de Cannes et a été nominé pour l'Oscar du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "won a Special Jury Prize at the 1964 Cannes Film Festival and was nominated for the Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Woman_in_the_Dunes"
+  },
+  {
+    "film": "The Grand Budapest Hotel",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "il a remporté quatre Oscars, notamment pour la Meilleure Musique Originale et la Meilleure Direction Artistique",
+    "verdict": "ok",
+    "evidence_quote": "won Best Original Score, Best Production Design, Best Makeup and Hairstyling, and Best Costume Design",
+    "source_url": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+  },
+  {
+    "film": "Phantom Thread",
+    "year": 2017,
+    "field": "cultural_note",
+    "claim": "lui valant une nomination à l'Oscar du Meilleur Acteur",
+    "verdict": "ok",
+    "evidence_quote": "nominated for Best Picture, Best Director, Best Actor (Day-Lewis)",
+    "source_url": "https://en.wikipedia.org/wiki/Phantom_Thread"
+  },
+  {
+    "film": "Phantom Thread",
+    "year": 2017,
+    "field": "cultural_note",
+    "claim": "remportant l'Oscar des Meilleurs Costumes",
+    "verdict": "ok",
+    "evidence_quote": "it won for Best Costume Design",
+    "source_url": "https://en.wikipedia.org/wiki/Phantom_Thread"
+  },
+  {
+    "film": "Apocalypse Now",
+    "year": 1979,
+    "field": "cultural_note",
+    "claim": "Récompensé par la Palme d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Apocalypse Now was honored with the Palme d'Or at the Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Apocalypse_Now"
+  },
+  {
+    "film": "Everything Everywhere All at Once",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "Couronné de multiples Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "At the 95th Academy Awards, it won seven out of the eleven awards it was nominated for: Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
+  },
+  {
+    "film": "4 Months, 3 Weeks and 2 Days",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "en remportant la Palme d'Or au Festival de Cannes en 2007",
+    "verdict": "ok",
+    "evidence_quote": "The film won three awards at the 2007 Cannes Film Festival, including the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/4_Months,_3_Weeks_and_2_Days"
+  },
+  {
+    "film": "Babadook",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "Il a remporté de nombreux prix",
+    "verdict": "ok",
+    "evidence_quote": "At the 4th AACTA Awards, it won for Best Film, and Kent won for Best Direction and Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/The_Babadook"
+  },
+  {
+    "film": "Infernal Affairs",
+    "year": 2002,
+    "field": "cultural_note",
+    "claim": "lui a valu de nombreux prix aux Hong Kong Film Awards",
+    "verdict": "ok",
+    "evidence_quote": "At the 22nd Hong Kong Film Awards, Infernal Affairs won seven out of the sixteen awards",
+    "source_url": "https://en.wikipedia.org/wiki/Infernal_Affairs"
+  },
+  {
+    "film": "Infernal Affairs",
+    "year": 2002,
+    "field": "cultural_note",
+    "claim": "le remake hollywoodien oscarisé « Les Infiltrés » de Martin Scorsese",
+    "verdict": "ok",
+    "evidence_quote": "The Departed won four Academy Awards: Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/The_Departed"
+  },
+  {
+    "film": "Fanny and Alexander",
+    "year": 1982,
+    "field": "cultural_note",
+    "claim": "remportant quatre Oscars, dont celui du Meilleur film étranger",
+    "verdict": "ok",
+    "evidence_quote": "It won four Academy Awards, including for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Fanny_and_Alexander"
+  },
+  {
+    "film": "12 Years a Slave",
+    "year": 2013,
+    "field": "cultural_note",
+    "claim": "récompensé par l'Oscar du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "It earned three Academy Awards: Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)"
+  },
+  {
+    "film": "Let the Right One In",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "lui valant de nombreux prix",
+    "verdict": "ok",
+    "evidence_quote": "It won several awards, including the Founders Award for Best Narrative Feature at the Tribeca Film Festival, as well as four Guldbagge Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Let_the_Right_One_In_(film)"
+  },
+  {
+    "film": "It's a Wonderful Life",
+    "year": 1946,
+    "field": "cultural_note",
+    "claim": "Nominé pour cinq Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "it was nominated for five Academy Awards, including Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
+  },
+  {
+    "film": "The World of Apu",
+    "year": 1959,
+    "field": "cultural_note",
+    "claim": "dont le Sutherland Award au BFI London Film Festival",
+    "verdict": "ok",
+    "evidence_quote": "1960: Winner – Sutherland Award for Best Original And Imaginative Film",
+    "source_url": "https://en.wikipedia.org/wiki/The_World_of_Apu"
+  },
+  {
+    "film": "A City of Sadness",
+    "year": 1989,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Lion d'Or à la Mostra de Venise en 1989, une première historique pour un film taïwanais",
+    "verdict": "ok",
+    "evidence_quote": "was the first (of three) Taiwanese films to win the Golden Lion award at the Venice Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/A_City_of_Sadness"
+  },
+  {
+    "film": "Wings of Desire",
+    "year": 1987,
+    "field": "cultural_note",
+    "claim": "Récompensé du Prix de la mise en scène à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "won for Best Director at the 1987 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Wings_of_Desire"
+  },
+  {
+    "film": "The Square",
+    "year": 2017,
+    "field": "cultural_note",
+    "claim": "ayant remporté la prestigieuse Palme d'Or au Festival de Cannes en 2017",
+    "verdict": "ok",
+    "evidence_quote": "2017 Cannes Film Festival, where it received positive reviews and won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/The_Square_(2017_film)"
+  },
+  {
+    "film": "Rashomon",
+    "year": 1950,
+    "field": "cultural_note",
+    "claim": "Il a remporté le prestigieux Lion d'Or à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "Upon winning the Golden Lion at the 12th Venice International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Rashomon"
+  },
+  {
+    "film": "Rashomon",
+    "year": 1950,
+    "field": "cultural_note",
+    "claim": "un Oscar honorifique",
+    "verdict": "ok",
+    "evidence_quote": "Honorary Foreign Language Film Award ¦ Rashomon (Japan) ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Rashomon"
+  },
+  {
+    "film": "Double Indemnity",
+    "year": 1944,
+    "field": "cultural_note",
+    "claim": "Nominé pour sept Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "The film was nominated for seven Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Double_Indemnity"
+  },
+  {
+    "film": "Rome, Open City",
+    "year": 1945,
+    "field": "cultural_note",
+    "claim": "Son Grand Prix au Festival de Cannes en 1946",
+    "verdict": "ok",
+    "evidence_quote": "winning the prestigious Palme d'Or at the 1946 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Rome,_Open_City"
+  },
+  {
+    "film": "Fargo",
+    "year": 1996,
+    "field": "cultural_note",
+    "claim": "en remportant deux Oscars, dont celui de la Meilleure Actrice pour Frances McDormand et du Meilleur Scénario Original pour les frères Coen",
+    "verdict": "ok",
+    "evidence_quote": "winning two: Best Actress for McDormand and Best Original Screenplay for the Coens",
+    "source_url": "https://en.wikipedia.org/wiki/Fargo_(1996_film)"
+  },
+  {
+    "film": "Belle Époque",
+    "year": 1992,
+    "field": "cultural_note",
+    "claim": "couronné par l'Oscar du Meilleur Film Étranger en 1994",
+    "verdict": "ok",
+    "evidence_quote": "1994 || 66th Academy Awards || colspan = \"2\" | Best Foreign Language Film || <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Belle_%C3%89poque_(film)"
+  },
+  {
+    "film": "Joint Security Area",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "dont le Blue Dragon Film Award du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "nominated for three Blue Dragon Film Awards, winning Best Film and Best Cinematography",
+    "source_url": "https://en.wikipedia.org/wiki/Joint_Security_Area_(film)"
+  },
+  {
+    "film": "The Truman Show",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "obtenant des nominations aux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "Academy Awards ¦ Best Director ¦ Peter Weir ¦ <Nom>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Truman_Show"
+  },
+  {
+    "film": "The Truman Show",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "remportant plusieurs Golden Globes, notamment pour la performance exceptionnelle de Jim Carrey",
+    "verdict": "ok",
+    "evidence_quote": "Best Actor in a Motion Picture – Drama ¦ Jim Carrey ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Truman_Show"
+  },
+  {
+    "film": "Annie Hall",
+    "year": 1977,
+    "field": "cultural_note",
+    "claim": "Lauréat de quatre Oscars majeurs, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "won four Oscars at the 50th Academy Awards on April 3, 1978, and was nominated for five (the Big Five) in total. Producer Charles H. Joffe received the statue for Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/Annie_Hall"
+  },
+  {
+    "film": "Amélie",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "cinq nominations aux Oscars, dont celle du Meilleur film étranger",
+    "verdict": "ok",
+    "evidence_quote": "It was nominated for five Academy Awards, including Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Am%C3%A9lie"
+  },
+  {
+    "film": "Amélie",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "quatre Césars (Meilleur film, Meilleur réalisateur)",
+    "verdict": "ok",
+    "evidence_quote": "four César Awards, including Best Film and Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Am%C3%A9lie"
+  },
+  {
+    "film": "The Third Man",
+    "year": 1949,
+    "field": "cultural_note",
+    "claim": "Récompensé par le Grand Prix (Palme d'Or) au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Cannes Film Festival ¦ Palme d'Or ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Third_Man"
+  },
+  {
+    "film": "The Third Man",
+    "year": 1949,
+    "field": "cultural_note",
+    "claim": "un Oscar pour sa cinématographie exceptionnelle",
+    "verdict": "ok",
+    "evidence_quote": "Best Cinematography – Black and White ¦ Robert Krasker ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Third_Man"
+  },
+  {
+    "film": "Eternal Sunshine of the Spotless Mind",
+    "year": 2004,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "At the 77th Academy Awards, Bismuth, Gondry and Kaufman won Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Eternal_Sunshine_of_the_Spotless_Mind"
+  },
+  {
+    "film": "The Shining",
+    "year": 1980,
+    "field": "cultural_note",
+    "claim": "Bien que snobé par les Oscars à sa sortie",
+    "verdict": "ok",
+    "evidence_quote": "receive no nominations from either the Oscars or Golden Globes",
+    "source_url": "https://en.wikipedia.org/wiki/The_Shining_(film)"
+  },
+  {
+    "film": "Son of Saul",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "Il a reçu le Grand Prix au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "2015 Cannes Film Festival, where it won the Grand Prix",
+    "source_url": "https://en.wikipedia.org/wiki/Son_of_Saul"
+  },
+  {
+    "film": "Son of Saul",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "l'Oscar et le Golden Globe du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "won the award for Best Foreign Language Film at the 88th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Son_of_Saul"
+  },
+  {
+    "film": "Son of Saul",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "l'Oscar et le Golden Globe du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "It also won the Golden Globe for Best Foreign Language Film, becoming the first Hungarian film",
+    "source_url": "https://en.wikipedia.org/wiki/Son_of_Saul"
+  },
+  {
+    "film": "Citizen Kane",
+    "year": 1941,
+    "field": "cultural_note",
+    "claim": "il a remporté l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "it won for Best Writing (Original Screenplay) by Mankiewicz and Welles",
+    "source_url": "https://en.wikipedia.org/wiki/Citizen_Kane"
+  },
+  {
+    "film": "Alien",
+    "year": 1979,
+    "field": "cultural_note",
+    "claim": "Le film a remporté l'Oscar des meilleurs effets visuels",
+    "verdict": "ok",
+    "evidence_quote": "Alien won the 1980 Academy Award for Best Visual Effects",
+    "source_url": "https://en.wikipedia.org/wiki/Alien_(film)"
+  },
+  {
+    "film": "The Lunchbox",
+    "year": 2013,
+    "field": "cultural_note",
+    "claim": "Présenté à la Semaine de la Critique à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "was screened at Critics' Week at the 2013 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Lunchbox"
+  },
+  {
+    "film": "All About Eve",
+    "year": 1950,
+    "field": "cultural_note",
+    "claim": "Il a remporté six Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "went on to win six awards, including Best Picture, as well as Best Director and Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/All_About_Eve"
+  },
+  {
+    "film": "All About Eve",
+    "year": 1950,
+    "field": "pre_watch_context.director_context",
+    "claim": "Il avait déjà remporté des Oscars pour « A Letter to Three Wives » l'année précédente",
+    "verdict": "ok",
+    "evidence_quote": "It won Best Director and Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/A_Letter_to_Three_Wives"
+  },
+  {
+    "film": "City of God",
+    "year": 2002,
+    "field": "cultural_note",
+    "claim": "Nominé pour quatre Oscars, dont Meilleur Réalisateur et Meilleur Scénario Adapté",
+    "verdict": "ok",
+    "evidence_quote": "nominations at the 76th Academy Awards: Best Cinematography (César Charlone), Best Director (Meirelles), Best Film Editing (Daniel Rezende), and Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/City_of_God_(2002_film)"
+  },
+  {
+    "film": "To Live",
+    "year": 1994,
+    "field": "cultural_note",
+    "claim": "remportant le Grand Prix au Festival de Cannes et offrant à Ge You le Prix d'interprétation masculine",
+    "verdict": "ok",
+    "evidence_quote": "brought home the Grand Prix, Prize of the Ecumenical Jury, and Best Actor Award (Ge You) from the 1994 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/To_Live_(1994_film)"
+  },
+  {
+    "film": "To Live",
+    "year": 1994,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "interdit de réaliser des films pendant deux ans par les autorités chinoises après la sortie de 'To Live', en raison de sa projection non autorisée à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "banned from filmmaking for two years as a consequence of the film's submission to Cannes without prior official",
+    "source_url": "https://en.wikipedia.org/wiki/To_Live_(1994_film)"
+  },
+  {
+    "film": "Hard Boiled",
+    "year": 1992,
+    "field": "cultural_note",
+    "claim": "Bien qu'il n'ait pas remporté de prix majeurs internationaux à sa sortie",
+    "verdict": "ok",
+    "evidence_quote": "At the 12th Hong Kong Film Awards, David Wu and John Woo won the award for \"Best Film Editing\"",
+    "source_url": "https://en.wikipedia.org/wiki/Hard_Boiled"
+  },
+  {
+    "film": "Happy Together",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "le Prix de la mise en scène au Festival de Cannes en 1997",
+    "verdict": "ok",
+    "evidence_quote": "won Best Director at the 1997 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Happy_Together_(1997_film)"
+  },
+  {
+    "film": "Amour",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "en remportant la Palme d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "premiered at the 2012 Cannes Film Festival, where it won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Amour_(2012_film)"
+  },
+  {
+    "film": "Amour",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "l'Oscar du Meilleur Film en Langue Étrangère",
+    "verdict": "ok",
+    "evidence_quote": "won the Academy Award for Best Foreign Language Film for Austria",
+    "source_url": "https://en.wikipedia.org/wiki/Amour_(2012_film)"
+  },
+  {
+    "film": "Arrival",
+    "year": 2016,
+    "field": "cultural_note",
+    "claim": "Le film a été nominé pour huit Oscars, dont celui du Meilleur Film, et a remporté celui du Meilleur Montage Sonore",
+    "verdict": "ok",
+    "evidence_quote": "It received eight nominations at the 89th Academy Awards, including Best Picture, Best Director, Best Cinematography, and Best Adapted Screenplay, winning Best Sound Editing",
+    "source_url": "https://en.wikipedia.org/wiki/Arrival_(film)"
+  },
+  {
+    "film": "The Spirit of the Beehive",
+    "year": 1973,
+    "field": "cultural_note",
+    "claim": "Il a remporté la prestigieuse Coquille d'Or au Festival de San Sebastián",
+    "verdict": "ok",
+    "evidence_quote": "San Sebastián International Film Festival: Golden Shell, Víctor Erice; 1973",
+    "source_url": "https://en.wikipedia.org/wiki/The_Spirit_of_the_Beehive"
+  },
+  {
+    "film": "Fallen Leaves",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "Il a remporté le prestigieux Prix du Jury au Festival de Cannes 2023",
+    "verdict": "ok",
+    "evidence_quote": "main competition section, where it won the Jury Prize",
+    "source_url": "https://en.wikipedia.org/wiki/Fallen_Leaves_(film)"
+  },
+  {
+    "film": "Fallen Leaves",
+    "year": 2023,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "a remporté la Palm Dog Award au Festival de Cannes 2023",
+    "verdict": "wrong",
+    "evidence_quote": "Grand Jury Prize : Alma in Fallen Leaves",
+    "source_url": "https://en.wikipedia.org/wiki/2023_Cannes_Film_Festival",
+    "correction": {
+      "old": "a remporté la Palm Dog Award au Festival de Cannes 2023, une récompense décernée à la meilleure performance canine",
+      "new": "a remporté le Grand Prix du jury de la Palm Dog au Festival de Cannes 2023, une récompense décernée aux meilleures performances canines"
+    }
+  },
+  {
+    "film": "Lawrence of Arabia",
+    "year": 1962,
+    "field": "cultural_note",
+    "claim": "Couronné par 7 Oscars, dont celui du Meilleur Film et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "winning seven, including Best Picture and Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)"
+  },
+  {
+    "film": "Do the Right Thing",
+    "year": 1989,
+    "field": "cultural_note",
+    "claim": "Nominé aux Oscars pour le Meilleur Acteur dans un Second Rôle (Danny Aiello) et le Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "nominations for Best Original Screenplay and Best Supporting Actor (Aiello) at the 62nd Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Do_the_Right_Thing"
+  },
+  {
+    "film": "Do the Right Thing",
+    "year": 1989,
+    "field": "cultural_note",
+    "claim": "conservé au National Film Registry",
+    "verdict": "ok",
+    "evidence_quote": "selected for preservation in the United States National Film Registry",
+    "source_url": "https://en.wikipedia.org/wiki/Do_the_Right_Thing"
+  },
+  {
+    "film": "Blue Velvet",
+    "year": 1986,
+    "field": "cultural_note",
+    "claim": "une nomination à l'Oscar du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "David Lynch was nominated for the Academy Award for Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Blue_Velvet_(film)"
+  },
+  {
+    "film": "Lagaan",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "ayant été le troisième film indien de l'histoire à être nominé pour l'Oscar du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "It was the third, and as of 2025 the last, Indian film to be nominated for the Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Lagaan"
+  },
+  {
+    "film": "Wild Tales",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "Nommé à l'Oscar du Meilleur Film en Langue Étrangère",
+    "verdict": "ok",
+    "evidence_quote": "It was also nominated for the Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Wild_Tales_(film)"
+  },
+  {
+    "film": "Wild Tales",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "il a raflé des prix prestigieux",
+    "verdict": "ok",
+    "evidence_quote": "the BAFTA Award for Best Film Not in the English Language, and the Goya Award for Best Spanish Language Foreign Film",
+    "source_url": "https://en.wikipedia.org/wiki/Wild_Tales_(film)"
+  },
+  {
+    "film": "Oppenheimer",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "dont sept Oscars, y compris celui du Meilleur Film et du Meilleur Réalisateur pour Christopher Nolan",
+    "verdict": "ok",
+    "evidence_quote": "won seven, including Best Picture, Best Director (Nolan)",
+    "source_url": "https://en.wikipedia.org/wiki/Oppenheimer_(film)"
+  },
+  {
+    "film": "Rear Window",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "Nommé pour quatre Oscars",
+    "verdict": "ok",
+    "evidence_quote": "It received four Academy Award nominations",
+    "source_url": "https://en.wikipedia.org/wiki/Rear_Window"
+  },
+  {
+    "film": "Rear Window",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "dont celui du Meilleur réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "Best Director ¦ Alfred Hitchcock ¦ <Nom>",
+    "source_url": "https://en.wikipedia.org/wiki/Rear_Window"
+  },
+  {
+    "film": "Black Girl",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "a remporté le prestigieux Tanit d'Or au Festival de Carthage",
+    "verdict": "ok",
+    "evidence_quote": "1966, Tanit d'Or, Carthage Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Girl_(1966_film)"
+  },
+  {
+    "film": "All Quiet on the Western Front",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "dont quatre Oscars (Meilleur film international, Meilleure photographie, Meilleurs décors, Meilleure musique originale)",
+    "verdict": "ok",
+    "evidence_quote": "nine at the 95th Academy Awards, including Best Picture, and won four: Best International Feature, Best Cinematography, Best Original Score, and Best Production Design",
+    "source_url": "https://en.wikipedia.org/wiki/All_Quiet_on_the_Western_Front_(2022_film)"
+  },
+  {
+    "film": "All Quiet on the Western Front",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "sept BAFTAs",
+    "verdict": "ok",
+    "evidence_quote": "14 nominations at the 76th British Academy Film Awards (winning seven, including Best Film)",
+    "source_url": "https://en.wikipedia.org/wiki/All_Quiet_on_the_Western_Front_(2022_film)"
+  },
+  {
+    "film": "Good Bye, Lenin!",
+    "year": 2003,
+    "field": "cultural_note",
+    "claim": "dont le Prix du Film Européen du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "2003's European Film Award for Best Film",
+    "source_url": "https://en.wikipedia.org/wiki/Good_Bye,_Lenin!"
+  },
+  {
+    "film": "The Lives of Others",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "récompensé par l'Oscar du Meilleur Film en Langue Étrangère en 2007",
+    "verdict": "ok",
+    "evidence_quote": "won the 2007 Academy Award for Best International Feature Film",
+    "source_url": "https://en.wikipedia.org/wiki/The_Lives_of_Others"
+  },
+  {
+    "film": "The Lives of Others",
+    "year": 2006,
+    "field": "pre_watch_context.director_context",
+    "claim": "un Oscar dès son œuvre inaugurale",
+    "verdict": "ok",
+    "evidence_quote": "won the 2007 Academy Award for Best International Feature Film",
+    "source_url": "https://en.wikipedia.org/wiki/The_Lives_of_Others"
+  },
+  {
+    "film": "The Tree of Life",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "ayant remporté la prestigieuse Palme d'Or au Festival de Cannes en 2011",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Palme d'Or at the 2011 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Tree_of_Life_(film)"
+  },
+  {
+    "film": "Once Upon a Time in Anatolia",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "ayant remporté le Grand Prix au Festival de Cannes en 2011",
+    "verdict": "ok",
+    "evidence_quote": "2011 Cannes Film Festival, where it was a co-winner of the Grand Prix",
+    "source_url": "https://en.wikipedia.org/wiki/Once_Upon_a_Time_in_Anatolia"
+  },
+  {
+    "film": "Dil Chahta Hai",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "lui valant un National Film Award pour le meilleur film en hindi",
+    "verdict": "ok",
+    "evidence_quote": "At the 49th National Film Awards, Dil Chahta Hai won two awards, including Best Feature Film in Hindi",
+    "source_url": "https://en.wikipedia.org/wiki/Dil_Chahta_Hai"
+  },
+  {
+    "film": "Raging Bull",
+    "year": 1980,
+    "field": "cultural_note",
+    "claim": "Il a valu à Robert De Niro l'Oscar du Meilleur Acteur et à Thelma Schoonmaker celui du Meilleur Montage",
+    "verdict": "ok",
+    "evidence_quote": "won two: Best Actor for De Niro and Best Editing for Thelma Schoonmaker",
+    "source_url": "https://en.wikipedia.org/wiki/Raging_Bull"
+  },
+  {
+    "film": "Good Will Hunting",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "Le film a remporté deux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "it received nine nominations and won Best Supporting Actor (Williams) and Best Original Screenplay (Affleck and Damon)",
+    "source_url": "https://en.wikipedia.org/wiki/Good_Will_Hunting"
+  },
+  {
+    "film": "Good Will Hunting",
+    "year": 1997,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "un film oscarisé",
+    "verdict": "ok",
+    "evidence_quote": "it received nine nominations and won Best Supporting Actor (Williams) and Best Original Screenplay (Affleck and Damon)",
+    "source_url": "https://en.wikipedia.org/wiki/Good_Will_Hunting"
+  },
+  {
+    "film": "The Umbrellas of Cherbourg",
+    "year": 1964,
+    "field": "cultural_note",
+    "claim": "récompensé de la Palme d'Or à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "won the Palme d'Or at the 1964 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Umbrellas_of_Cherbourg"
+  },
+  {
+    "film": "The Man Without a Past",
+    "year": 2002,
+    "field": "cultural_note",
+    "claim": "Il a remporté le prestigieux Grand Prix au Festival de Cannes en 2002, et a été nominé à l'Oscar du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "nominated for the Academy Award for Best Foreign Language Film in 2002 (the only Finnish film so far) and won the Grand Prix at the 2002 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Man_Without_a_Past"
+  },
+  {
+    "film": "The Man Without a Past",
+    "year": 2002,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "elle a remporté le prix de la Palm Dog au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "2002 ¦ Tähti as Hannibal || The Man Without a Past",
+    "source_url": "https://en.wikipedia.org/wiki/Palm_Dog_Award"
+  },
+  {
+    "film": "The Master",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "remportant notamment le Lion d'Argent du meilleur réalisateur et le prix de la meilleure interprétation masculine (ex-aequo pour Joaquin Phoenix et Philip Seymour Hoffman) à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "won the Silver Lion for Best Director (Paul Thomas Anderson) and the Volpi Cup for Best Actor (given to both Joaquin Phoenix and Philip Seymour Hoffman)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Master_(2012_film)"
+  },
+  {
+    "film": "Roma",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "Il a non seulement remporté trois Oscars",
+    "verdict": "ok",
+    "evidence_quote": "It won three Academy Awards, including Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Roma_(2018_film)"
+  },
+  {
+    "film": "Roma",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "ceux du Meilleur Réalisateur pour Cuarón et du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "the first film to win both Best Cinematography and Best Director for the same person",
+    "source_url": "https://en.wikipedia.org/wiki/Roma_(2018_film)"
+  },
+  {
+    "film": "A Prophet",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "ayant raflé le Grand Prix au Festival de Cannes en 2009",
+    "verdict": "ok",
+    "evidence_quote": "A Prophet won the Grand Prix at the 2009 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/A_Prophet"
+  },
+  {
+    "film": "A Prophet",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "une nomination à l'Oscar du Meilleur film étranger",
+    "verdict": "ok",
+    "evidence_quote": "The film was nominated for the Best Foreign Language Film at the 82nd Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/A_Prophet"
+  },
+  {
+    "film": "La La Land",
+    "year": 2016,
+    "field": "cultural_note",
+    "claim": "Avec ses six Oscars, dont celui du Meilleur Réalisateur pour Damien Chazelle et de la Meilleure Actrice pour Emma Stone",
+    "verdict": "ok",
+    "evidence_quote": "winning in six categories including Best Director and Best Actress (Stone)",
+    "source_url": "https://en.wikipedia.org/wiki/La_La_Land"
+  },
+  {
+    "film": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "remportant le Prix du scénario et la Queer Palm au Festival de Cannes 2019",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Queer Palm at Cannes, becoming the first film directed by a woman to win the award. Sciamma also won the award for Best Screenplay at Cannes",
+    "source_url": "https://en.wikipedia.org/wiki/Portrait_of_a_Lady_on_Fire"
+  },
+  {
+    "film": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "a été nominé aux Golden Globes",
+    "verdict": "ok",
+    "evidence_quote": "nominated for Independent Spirit Awards, Critics' Choice Awards and Golden Globe Awards for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Portrait_of_a_Lady_on_Fire"
+  },
+  {
+    "film": "Leviathan",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "remportant le Prix du scénario au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Zvyagintsev and Negin won the award for Best Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Leviathan_(2014_film)"
+  },
+  {
+    "film": "Leviathan",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "le Golden Globe du meilleur film en langue étrangère, avant d'être nommé aux Oscars dans la même catégorie",
+    "verdict": "ok",
+    "evidence_quote": "It won the Best Foreign Language Film award at the 72nd Golden Globe Awards. and the Asia Pacific Screen Award for Best Feature Film in 2014. It was also nominated for an Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Leviathan_(2014_film)"
+  },
+  {
+    "film": "Pierrot le Fou",
+    "year": 1965,
+    "field": "cultural_note",
+    "claim": "Bien qu'il n'ait pas remporté de prix majeurs à l'époque",
+    "verdict": "imprecise",
+    "evidence_quote": "Prix de la critique et en compétition pour le Lion d'or à la Mostra de Venise 1965",
+    "source_url": "https://fr.wikipedia.org/wiki/Pierrot_le_Fou",
+    "note": "It won a critics' prize in Venice and the Sutherland Trophy. \"Major\" is a matter of opinion. Not corrected."
+  },
+  {
+    "film": "La Jetée",
+    "year": 1962,
+    "field": "cultural_note",
+    "claim": "Ce film novateur a remporté le prestigieux Prix Jean Vigo",
+    "verdict": "ok",
+    "evidence_quote": "It won the Prix Jean Vigo for short film",
+    "source_url": "https://en.wikipedia.org/wiki/La_Jet%C3%A9e"
+  },
+  {
+    "film": "Black Orpheus",
+    "year": 1959,
+    "field": "cultural_note",
+    "claim": "Il a remporté la Palme d'Or au Festival de Cannes en 1959 et l'Oscar du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "won the Palme d'Or at the 1959 Cannes Film Festival, the 1960 Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Orpheus"
+  },
+  {
+    "film": "In the Mood for Love",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "Le film a été nominé pour la Palme d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "2000 Cannes Film Festival, where it was nominated for the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/In_the_Mood_for_Love"
+  },
+  {
+    "film": "In the Mood for Love",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "Tony Leung a remporté le Prix d'interprétation masculine",
+    "verdict": "ok",
+    "evidence_quote": "Leung won the Best Actor award, becoming the first Hong Kong actor to receive the honour",
+    "source_url": "https://en.wikipedia.org/wiki/In_the_Mood_for_Love"
+  },
+  {
+    "film": "Pulp Fiction",
+    "year": 1994,
+    "field": "cultural_note",
+    "claim": "Récompensé par la Palme d'Or à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "premiered at the 1994 Cannes Film Festival where it won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Pulp_Fiction"
+  },
+  {
+    "film": "Pulp Fiction",
+    "year": 1994,
+    "field": "cultural_note",
+    "claim": "l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "nominations at the 67th Academy Awards, including Best Picture, and won Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Pulp_Fiction"
+  },
+  {
+    "film": "Nomadland",
+    "year": 2020,
+    "field": "cultural_note",
+    "claim": "remportant l'Oscar du Meilleur Film, de la Meilleure Réalisation pour Chloé Zhao et de la Meilleure Actrice pour Frances McDormand",
+    "verdict": "ok",
+    "evidence_quote": "At the 93rd Academy Awards, the film won Best Picture, Best Director, and Best Actress for McDormand",
+    "source_url": "https://en.wikipedia.org/wiki/Nomadland"
+  },
+  {
+    "film": "La Grande Illusion",
+    "year": 1937,
+    "field": "cultural_note",
+    "claim": "Il fut le premier film non anglophone à être nominé pour l'Oscar du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "became the first foreign language film nominated for the Academy Award for Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/La_Grande_Illusion"
+  },
+  {
+    "film": "La Grande Illusion",
+    "year": 1937,
+    "field": "cultural_note",
+    "claim": "a remporté la Coupe Mussolini à la Mostra de Venise en 1937",
+    "verdict": "wrong",
+    "evidence_quote": "recognized at the Venice Film Festival for \"Best Artistic Ensemble\" and was favored to win the Mussolini Cup for best foreign film in 1937, Benito Mussolini overruled the jury and prevented its win",
+    "source_url": "https://en.wikipedia.org/wiki/La_Grande_Illusion",
+    "correction": {
+      "old": "a remporté la Coupe Mussolini à la Mostra",
+      "new": "a remporté le prix du meilleur ensemble artistique à la Mostra"
+    }
+  },
+  {
+    "film": "The Seventh Seal",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "remportant le Prix Spécial du Jury à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "winning the Special Jury Prize at the 1957 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Seventh_Seal"
+  },
+  {
+    "film": "Saving Private Ryan",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "Il a remporté cinq Oscars, dont celui du Meilleur réalisateur pour Steven Spielberg",
+    "verdict": "ok",
+    "evidence_quote": "At the 71st Academy Awards, Saving Private Ryan won Best Director (Spielberg), Best Cinematography (Kamiński), Best Film Editing (Kahn), Best Sound (Gary Rydstrom, Gary Summers, Andy Nelson, Ronald Judkins), and Best Sound Effects Editing",
+    "source_url": "https://en.wikipedia.org/wiki/Saving_Private_Ryan"
+  },
+  {
+    "film": "Network",
+    "year": 1976,
+    "field": "cultural_note",
+    "claim": "Il a raflé quatre Oscars",
+    "verdict": "ok",
+    "evidence_quote": "won four: Best Actor for Finch (posthumously), Best Actress for Dunaway, Best Supporting Actress for Straight, and Best Original Screenplay for Chayefsky",
+    "source_url": "https://en.wikipedia.org/wiki/Network_(1976_film)"
+  },
+  {
+    "film": "Network",
+    "year": 1976,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "classée 19ème parmi les 100 plus grandes répliques de films par l'American Film Institute",
+    "verdict": "ok",
+    "evidence_quote": "19 ¦ \"I'm as mad as hell, and I'm not going to take this anymore!\"",
+    "source_url": "https://en.wikipedia.org/wiki/AFI's_100_Years...100_Movie_Quotes"
+  },
+  {
+    "film": "The Godfather",
+    "year": 1972,
+    "field": "cultural_note",
+    "claim": "Couronné de trois Oscars majeurs – Meilleur Film, Meilleur Acteur pour Brando et Meilleur Scénario Adapté",
+    "verdict": "ok",
+    "evidence_quote": "it only won three of the Academy Awards: Best Actor for Brando, Best Adapted Screenplay, and Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/The_Godfather"
+  },
+  {
+    "film": "Interstellar",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "supervisée par le prix Nobel Kip Thorne",
+    "verdict": "imprecise",
+    "evidence_quote": "He shared the 2017 Nobel Prize in Physics",
+    "source_url": "https://en.wikipedia.org/wiki/Kip_Thorne",
+    "note": "True of the person, but the Nobel came in 2017, three years after the film. Not corrected."
+  },
+  {
+    "film": "No Man's Land",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Oscar du Meilleur film en langue étrangère en 2002",
+    "verdict": "ok",
+    "evidence_quote": "It later won an Oscar for Best Foreign Language Film in 2002",
+    "source_url": "https://en.wikipedia.org/wiki/No_Man's_Land_(2001_film)"
+  },
+  {
+    "film": "Lost in Translation",
+    "year": 2003,
+    "field": "cultural_note",
+    "claim": "récompensé par l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "At the 76th Academy Awards, it won Best Original Screenplay (Coppola)",
+    "source_url": "https://en.wikipedia.org/wiki/Lost_in_Translation"
+  },
+  {
+    "film": "Sunset Boulevard",
+    "year": 1950,
+    "field": "cultural_note",
+    "claim": "Il a raflé trois Oscars et fut nominé pour huit autres",
+    "verdict": "ok",
+    "evidence_quote": "Sunset Boulevard was nominated for 11 Academy Awards, including nominations in all four acting categories, and won three",
+    "source_url": "https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)"
+  },
+  {
+    "film": "Mean Streets",
+    "year": 1973,
+    "field": "cultural_note",
+    "claim": "Sans avoir remporté de grands prix à sa sortie",
+    "verdict": "imprecise",
+    "evidence_quote": "National Society of Film Critics and the New York Film Critics Circle awards for Best Supporting Actor for his role as \"Johnny Boy\"",
+    "source_url": "https://en.wikipedia.org/wiki/Mean_Streets",
+    "note": "Robert De Niro won critics' awards for best supporting actor. \"Major\" is a matter of opinion. Not corrected."
+  },
+  {
+    "film": "Eyes Without a Face",
+    "year": 1960,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "lors de sa projection au Festival de Cannes, avec des spectateurs s'évanouissant ou quittant la salle",
+    "verdict": "wrong",
+    "evidence_quote": "During the film's showing at the 1960 Edinburgh Film Festival, seven audience members fainted",
+    "source_url": "https://en.wikipedia.org/wiki/Eyes_Without_a_Face_(film)",
+    "correction": {
+      "old": "au Festival de Cannes, avec des spectateurs s'évanouissant ou quittant la salle",
+      "new": "au Festival d'Édimbourg, où sept spectateurs se sont évanouis"
+    }
+  },
+  {
+    "film": "Ordet",
+    "year": 1955,
+    "field": "cultural_note",
+    "claim": "récompensée par le Lion d'Or à la Mostra de Venise en 1955",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Golden Lion at the 16th Venice International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Ordet"
+  },
+  {
+    "film": "The Piano",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "Il a non seulement remporté la Palme d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "At the Cannes Film Festival, the film won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/The_Piano"
+  },
+  {
+    "film": "The Piano",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "faisant de Jane Campion la première et seule femme réalisatrice à recevoir ce prix en solo",
+    "verdict": "wrong",
+    "evidence_quote": "Jane Campion, Julia Ducournau and Justine Triet are the only female directors to have won the prize",
+    "source_url": "https://en.wikipedia.org/wiki/Palme_d'Or",
+    "correction": {
+      "old": "la première et seule femme réalisatrice à recevoir ce prix en solo",
+      "new": "la première femme réalisatrice à recevoir ce prix"
+    }
+  },
+  {
+    "film": "The Piano",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "a également raflé trois Oscars, dont ceux de la Meilleure actrice et du Meilleur scénario original",
+    "verdict": "ok",
+    "evidence_quote": "winning three for Best Actress (Holly Hunter), Best Supporting Actress (Anna Paquin) and Best Original Screenplay (Jane Campion)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Piano"
+  },
+  {
+    "film": "The Piano",
+    "year": 1993,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "n'avait que 11 ans au moment du tournage et a remporté l'Oscar de la Meilleure actrice dans un second rôle",
+    "verdict": "wrong",
+    "evidence_quote": "At age 11, Anna Paquin became the second youngest competitive Academy Award winner",
+    "source_url": "https://en.wikipedia.org/wiki/The_Piano",
+    "correction": {
+      "old": "n'avait que 11 ans au moment du tournage et a remporté",
+      "new": "n'avait que 11 ans lorsqu'elle a remporté"
+    },
+    "note": "She was born on 24 July 1982 and the shoot ran from February to mid-May 1992, so she was 9 while filming."
+  },
+  {
+    "film": "Ivan the Terrible, Part I",
+    "year": 1944,
+    "field": "cultural_note",
+    "claim": "Il a remporté des prix prestigieux à l'époque, notamment le Prix Staline",
+    "verdict": "ok",
+    "evidence_quote": "Part I was released in 1945 and received a Stalin Prize",
+    "source_url": "https://en.wikipedia.org/wiki/Ivan_the_Terrible_(1945_film)"
+  },
+  {
+    "film": "Aftersun",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "qui a valu une nomination à l'Oscar du Meilleur Acteur",
+    "verdict": "ok",
+    "evidence_quote": "Mescal was nominated as Best Actor at the 95th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Aftersun"
+  },
+  {
+    "film": "Aftersun",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "Il a également remporté le BAFTA du Meilleur premier film britannique",
+    "verdict": "ok",
+    "evidence_quote": "Wells won for Outstanding Debut by a British Writer, Director or Producer",
+    "source_url": "https://en.wikipedia.org/wiki/Aftersun"
+  },
+  {
+    "film": "Get Out",
+    "year": 2017,
+    "field": "cultural_note",
+    "claim": "Lauréat de l'Oscar du Meilleur Scénario Original pour Jordan Peele",
+    "verdict": "ok",
+    "evidence_quote": "At the 90th Academy Awards, the film won an Oscar for Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Get_Out"
+  },
+  {
+    "film": "The Matrix",
+    "year": 1999,
+    "field": "cultural_note",
+    "claim": "Lauréat de quatre Oscars",
+    "verdict": "ok",
+    "evidence_quote": "The Matrix received Academy Awards for Best Film Editing, Best Sound Editing, Best Visual Effects and Best Sound",
+    "source_url": "https://en.wikipedia.org/wiki/The_Matrix"
+  },
+  {
+    "film": "Sansho the Bailiff",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "le Lion d'Argent à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "Sansho won the Silver Lion for best direction in the 15th Venice International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Sansho_the_Bailiff"
+  },
+  {
+    "film": "Gravity",
+    "year": 2013,
+    "field": "cultural_note",
+    "claim": "Il a remporté sept Oscars, dont celui du Meilleur Réalisateur pour Alfonso Cuarón",
+    "verdict": "ok",
+    "evidence_quote": "The film won a leading seven Academy Awards: for Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Gravity_(2013_film)"
+  },
+  {
+    "film": "Goodfellas",
+    "year": 1990,
+    "field": "cultural_note",
+    "claim": "Nominé à six Oscars, il a valu à Joe Pesci la statuette du Meilleur acteur dans un second rôle",
+    "verdict": "ok",
+    "evidence_quote": "nominated for six Academy Awards, including Best Picture and Best Director, with Pesci winning Best Supporting Actor",
+    "source_url": "https://en.wikipedia.org/wiki/Goodfellas"
+  },
+  {
+    "film": "Grave of the Fireflies",
+    "year": 1988,
+    "field": "cultural_note",
+    "claim": "Il a reçu de nombreuses distinctions",
+    "verdict": "ok",
+    "evidence_quote": "1989 ¦ Blue Ribbon Awards ¦ Special Award ¦ Isao Takahata ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies"
+  },
+  {
+    "film": "Central Station",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Ours d'Or au Festival de Berlin en 1998",
+    "verdict": "ok",
+    "evidence_quote": "the Golden Bear at the 48th Berlin International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Central_Station_(film)"
+  },
+  {
+    "film": "Central Station",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "a été nommé pour deux Oscars, dont celui du Meilleur Film Étranger et de la Meilleure Actrice pour l'inoubliable Fernanda Montenegro",
+    "verdict": "ok",
+    "evidence_quote": "71st Academy Awards || Best Actress || Fernanda Montenegro || <Nom>",
+    "source_url": "https://en.wikipedia.org/wiki/Central_Station_(film)"
+  },
+  {
+    "film": "Magnolia",
+    "year": 1999,
+    "field": "cultural_note",
+    "claim": "remportant l'Ours d'Or à la Berlinale",
+    "verdict": "ok",
+    "evidence_quote": "Berlin International Film Festival ¦ Golden Bear ¦ Paul Thomas Anderson ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Magnolia_(film)"
+  },
+  {
+    "film": "Magnolia",
+    "year": 1999,
+    "field": "cultural_note",
+    "claim": "obtenant trois nominations aux Oscars, notamment pour le scénario original et la performance mémorable de Tom Cruise",
+    "verdict": "ok",
+    "evidence_quote": "three nominations at the 72nd Academy Awards, where Cruise was nominated for Best Supporting Actor",
+    "source_url": "https://en.wikipedia.org/wiki/Magnolia_(film)"
+  },
+  {
+    "film": "Drive My Car",
+    "year": 2021,
+    "field": "cultural_note",
+    "claim": "Lauréat de l'Oscar du Meilleur Film International",
+    "verdict": "ok",
+    "evidence_quote": "nominated for four awards at the 94th Academy Awards, winning Best International Feature Film",
+    "source_url": "https://en.wikipedia.org/wiki/Drive_My_Car_(film)"
+  },
+  {
+    "film": "Drive My Car",
+    "year": 2021,
+    "field": "cultural_note",
+    "claim": "du Prix du Meilleur Scénario à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "2021 Cannes Film Festival where it won three awards including Best Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Drive_My_Car_(film)"
+  },
+  {
+    "film": "Caché",
+    "year": 2005,
+    "field": "cultural_note",
+    "claim": "récompensé du Prix de la mise en scène au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "The film won three awards at Cannes, including Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Cach%C3%A9_(film)"
+  },
+  {
+    "film": "The Skin I Live In",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "recevant notamment le Goya de la Meilleure Actrice pour Elena Anaya",
+    "verdict": "ok",
+    "evidence_quote": "Anaya received the Goya Award for Best Actress",
+    "source_url": "https://en.wikipedia.org/wiki/The_Skin_I_Live_In"
+  },
+  {
+    "film": "Three Colors: Red",
+    "year": 1994,
+    "field": "cultural_note",
+    "claim": "il a été nommé à trois Oscars (Meilleur réalisateur, scénario original, photographie)",
+    "verdict": "ok",
+    "evidence_quote": "nominated for three Academy Awards, including Best Director for Kieślowski",
+    "source_url": "https://en.wikipedia.org/wiki/Three_Colours:_Red"
+  },
+  {
+    "film": "Three Colors: Red",
+    "year": 1994,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "bien que le film ait été un favori pour la Palme d'Or à Cannes",
+    "verdict": "unverifiable",
+    "evidence_quote": null,
+    "source_url": null,
+    "note": "No source found in the pages read."
+  },
+  {
+    "film": "Three Colors: Red",
+    "year": 1994,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "c'est « Pulp Fiction » qui l'a emporté",
+    "verdict": "ok",
+    "evidence_quote": "premiered at the 1994 Cannes Film Festival where it won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Pulp_Fiction"
+  },
+  {
+    "film": "Three Colors: Red",
+    "year": 1994,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "Quentin Tarantino lui-même a déclaré que « Rouge » était le meilleur film de la compétition cette année-là",
+    "verdict": "unverifiable",
+    "evidence_quote": null,
+    "source_url": null,
+    "note": "No source found in the pages read."
+  },
+  {
+    "film": "Boyhood",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "valant à Patricia Arquette un Oscar du Meilleur second rôle féminin",
+    "verdict": "ok",
+    "evidence_quote": "six Academy Awards (including Best Picture and Best Director), winning Best Supporting Actress for Arquette",
+    "source_url": "https://en.wikipedia.org/wiki/Boyhood_(2014_film)"
+  },
+  {
+    "film": "Boyhood",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "dont le Golden Globe du Meilleur film dramatique et le BAFTA du Meilleur film",
+    "verdict": "ok",
+    "evidence_quote": "It received both the Golden Globe Award and the British Academy Film Award for Best Film",
+    "source_url": "https://en.wikipedia.org/wiki/Boyhood_(2014_film)"
+  },
+  {
+    "film": "Gone with the Wind",
+    "year": 1939,
+    "field": "cultural_note",
+    "claim": "Il a remporté dix Oscars, un record à l'époque",
+    "verdict": "ok",
+    "evidence_quote": "received ten Academy Awards (eight competitive, two honorary) from thirteen nominations",
+    "source_url": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
+  },
+  {
+    "film": "Gone with the Wind",
+    "year": 1939,
+    "field": "cultural_note",
+    "claim": "dont celui du Meilleur Film et de la Meilleure Actrice pour Vivien Leigh",
+    "verdict": "ok",
+    "evidence_quote": "including wins for Best Picture, Best Director (Fleming), Best Adapted Screenplay (posthumously awarded to Sidney Howard), Best Actress (Leigh)",
+    "source_url": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
+  },
+  {
+    "film": "Gone with the Wind",
+    "year": 1939,
+    "field": "pre_watch_context.director_context",
+    "claim": "lui valant l'Oscar du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "including wins for Best Picture, Best Director (Fleming)",
+    "source_url": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
+  },
+  {
+    "film": "Timbuktu",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "devenant le premier film mauritanien à être nommé aux Oscars dans la catégorie du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "Mauritania was nominated only once, for Timbuktu (2014)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Mauritanian_submissions_for_the_Academy_Award_for_Best_International_Feature_Film"
+  },
+  {
+    "film": "Timbuktu",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "Lauréat de sept César",
+    "verdict": "ok",
+    "evidence_quote": "Film le plus récompensé ¦ récompense 4 = Timbuktu (7)",
+    "source_url": "https://fr.wikipedia.org/wiki/40e_c%C3%A9r%C3%A9monie_des_C%C3%A9sar"
+  },
+  {
+    "film": "Timbuktu",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "dont ceux du Meilleur film et du Meilleur réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "Abderrahmane Sissako pour Timbuktu",
+    "source_url": "https://fr.wikipedia.org/wiki/40e_c%C3%A9r%C3%A9monie_des_C%C3%A9sar"
+  },
+  {
+    "film": "Reservoir Dogs",
+    "year": 1992,
+    "field": "cultural_note",
+    "claim": "bien que n'ayant pas reçu de prix majeurs à l'époque",
+    "verdict": "imprecise",
+    "evidence_quote": "notamment ceux de Toronto, Sitges et Stockholm où il remporte à chaque fois des prix",
+    "source_url": "https://fr.wikipedia.org/wiki/Reservoir_Dogs",
+    "note": "Already replaced by corrections-textes-ia.sql, whose wording is itself too strong: Steve Buscemi also won an Independent Spirit Award, which is not a festival prize."
+  },
+  {
+    "film": "Das Boot",
+    "year": 1981,
+    "field": "cultural_note",
+    "claim": "Nominé pour six Oscars",
+    "verdict": "ok",
+    "evidence_quote": "was nominated for six Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Das_Boot"
+  },
+  {
+    "film": "Seven Samurai",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Lion d'Argent à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "At Venice, Kurosawa won the Silver Lion for direction",
+    "source_url": "https://en.wikipedia.org/wiki/Seven_Samurai"
+  },
+  {
+    "film": "Seven Samurai",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "a été nominé pour deux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "Samurai was nominated for two Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Seven_Samurai"
+  },
+  {
+    "film": "Umberto D.",
+    "year": 1952,
+    "field": "cultural_note",
+    "claim": "bien qu'il n'ait pas reçu de prix majeurs à sa sortie",
+    "verdict": "imprecise",
+    "evidence_quote": "1955 New York Film Critics Circle Award for Best Foreign Film",
+    "source_url": "https://en.wikipedia.org/wiki/Umberto_D.",
+    "note": "New York critics' prize for best foreign film in 1955, on the US release. Not corrected."
+  },
+  {
+    "film": "Boogie Nights",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "valant des nominations aux Oscars à Burt Reynolds et Julianne Moore",
+    "verdict": "ok",
+    "evidence_quote": "Best Supporting Actress for Moore, and Best Supporting Actor for Reynolds",
+    "source_url": "https://en.wikipedia.org/wiki/Boogie_Nights"
+  },
+  {
+    "film": "Moonlight",
+    "year": 2016,
+    "field": "cultural_note",
+    "claim": "Il a marqué l'histoire en remportant l'Oscar du Meilleur Film, devenant le premier film LGBTQ+ et le premier film avec un casting majoritairement noir",
+    "verdict": "ok",
+    "evidence_quote": "Moonlight was both the first film with an all-Black cast and the first LGBT-themed film to win Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_accolades_received_by_Moonlight_(2016_film)"
+  },
+  {
+    "film": "The Hunt",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "qui a remporté le Prix d'interprétation masculine au Festival de Cannes en 2012",
+    "verdict": "ok",
+    "evidence_quote": "Mikkelsen won the Best Actor Award at the 2012 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Hunt_(2012_film)"
+  },
+  {
+    "film": "The Hunt",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "Il a également été nominé à l'Oscar du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "Academy Awards ¦ 2 March 2014 ¦ Best Foreign Language Film ¦ <Nom>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Hunt_(2012_film)"
+  },
+  {
+    "film": "Rams",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "en remportant le prestigieux prix Un Certain Regard au Festival de Cannes en 2015",
+    "verdict": "ok",
+    "evidence_quote": "2015 Cannes Film Festival on 15 May 2015, where it won the Prix Un Certain Regard",
+    "source_url": "https://en.wikipedia.org/wiki/Rams_(2015_film)"
+  },
+  {
+    "film": "Gandhi",
+    "year": 1982,
+    "field": "cultural_note",
+    "claim": "Il a raflé pas moins de huit Oscars, dont celui du Meilleur Film, du Meilleur Réalisateur pour Richard Attenborough et, bien sûr, du Meilleur Acteur pour un Ben Kingsley transfiguré",
+    "verdict": "ok",
+    "evidence_quote": "winning eight, including Best Picture, Best Director, and Best Actor (for Kingsley)",
+    "source_url": "https://en.wikipedia.org/wiki/Gandhi_(film)"
+  },
+  {
+    "film": "The Intouchables",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "le César du Meilleur Acteur pour Omar Sy, une première pour un acteur d'origine africaine",
+    "verdict": "ok",
+    "evidence_quote": "Omar Sy received the César Award for Best Actor on 24 February 2012 for the role of Driss (defeating Jean Dujardin, nominated for The Artist ) and being the first French African actor to receive this honor",
+    "source_url": "https://en.wikipedia.org/wiki/The_Intouchables"
+  },
+  {
+    "film": "Yi Yi",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "le Prix de la mise en scène au Festival de Cannes en 2000",
+    "verdict": "ok",
+    "evidence_quote": "53rd Cannes Film Festival, where Yang won the Best Director Award",
+    "source_url": "https://en.wikipedia.org/wiki/Yi_Yi"
+  },
+  {
+    "film": "Days of Being Wild",
+    "year": 1990,
+    "field": "cultural_note",
+    "claim": "plusieurs prix aux Hong Kong Film Awards en 1991, dont ceux du Meilleur Film, Meilleur Réalisateur et Meilleur Acteur pour Leslie Cheung",
+    "verdict": "ok",
+    "evidence_quote": "Hong Kong Film Awards ¦ 1991 ¦ Best Film ¦ <N/a> ¦ <Won> ¦ - ¦ Best Director ¦ Wong Kar-Wai ¦ <Won> ¦ - ¦ Best Screenplay ¦ Wong Kar-wai ¦ <Nom> ¦ - ¦ Best Actor ¦ Leslie Cheung ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Days_of_Being_Wild"
+  },
+  {
+    "film": "Jaws",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "ses trois Oscars (Meilleure musique, Meilleur montage, Meilleur son)",
+    "verdict": "ok",
+    "evidence_quote": "Jaws won three Academy Awards, those being for Best Film Editing, Best Original Dramatic Score, and Best Sound",
+    "source_url": "https://en.wikipedia.org/wiki/Jaws_(film)"
+  },
+  {
+    "film": "Schindler's List",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "Le film a remporté sept Oscars, dont ceux du Meilleur Film et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "including seven Academy Awards (including Best Picture)",
+    "source_url": "https://en.wikipedia.org/wiki/Schindler's_List"
+  },
+  {
+    "film": "Cold War",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Prix de la Mise en Scène au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Best Director Award at Cannes",
+    "source_url": "https://en.wikipedia.org/wiki/Cold_War_(2018_film)"
+  },
+  {
+    "film": "Cold War",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "a été nommé pour trois Oscars, dont celui du Meilleur Film Étranger, du Meilleur Réalisateur et de la Meilleure Photographie",
+    "verdict": "ok",
+    "evidence_quote": "three nominations at the 91st Academy Awards (Best Foreign Language Film, Best Director and Best Cinematography)",
+    "source_url": "https://en.wikipedia.org/wiki/Cold_War_(2018_film)"
+  },
+  {
+    "film": "Ida",
+    "year": 2013,
+    "field": "cultural_note",
+    "claim": "Il a non seulement remporté l'Oscar du Meilleur film en langue étrangère en 2015",
+    "verdict": "ok",
+    "evidence_quote": "Ida won the 2015 Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Ida_(film)"
+  },
+  {
+    "film": "The Revenant",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "Lauréat de trois Oscars majeurs – Meilleur Réalisateur pour Iñárritu, Meilleur Acteur pour un Leonardo DiCaprio enfin couronné, et Meilleure Photographie pour l'immense Lubezki",
+    "verdict": "ok",
+    "evidence_quote": "won Best Director for the second consecutive time, Emmanuel Lubezki won Best Cinematography for the third consecutive time, and DiCaprio won his first award for Best Actor",
+    "source_url": "https://en.wikipedia.org/wiki/The_Revenant_(2015_film)"
+  },
+  {
+    "film": "The Usual Suspects",
+    "year": 1995,
+    "field": "cultural_note",
+    "claim": "remportant l'Oscar du Meilleur scénario original pour Christopher McQuarrie et celui du Meilleur acteur dans un second rôle pour l'inoubliable Kevin Spacey",
+    "verdict": "ok",
+    "evidence_quote": "McQuarrie won the Academy Award for Best Original Screenplay and Spacey won the Academy Award for Best Supporting Actor",
+    "source_url": "https://en.wikipedia.org/wiki/The_Usual_Suspects"
+  },
+  {
+    "film": "Incendies",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "Nominé pour l'Oscar du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "In 2011, it was nominated for the Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Incendies"
+  },
+  {
+    "film": "The Apartment",
+    "year": 1960,
+    "field": "cultural_note",
+    "claim": "ayant remporté cinq Oscars majeurs, dont celui du Meilleur Film, du Meilleur Réalisateur et du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "won five, including Best Picture, Best Director, and Best Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/The_Apartment"
+  },
+  {
+    "film": "The Power of the Dog",
+    "year": 2021,
+    "field": "cultural_note",
+    "claim": "lauréate de l'Oscar de la Meilleure Réalisation, faisant d'elle la troisième femme à recevoir cette distinction",
+    "verdict": "ok",
+    "evidence_quote": "only 3 of the 77 individual winners have been women",
+    "source_url": "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director"
+  },
+  {
+    "film": "Stalker",
+    "year": 1979,
+    "field": "cultural_note",
+    "claim": "Il a reçu le Prix FIPRESCI au Festival de Cannes en 1980",
+    "verdict": "wrong",
+    "evidence_quote": "The film was awarded the Prize of the Ecumenical Jury at the 1980 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Stalker_(1979_film)",
+    "correction": {
+      "old": "le Prix FIPRESCI au Festival de Cannes",
+      "new": "le Prix du Jury œcuménique au Festival de Cannes"
+    }
+  },
+  {
+    "film": "The Zone of Interest",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "le Grand Prix à Cannes et l'Oscar du Meilleur Film International",
+    "verdict": "ok",
+    "evidence_quote": "at the 96th Academy Awards, winning Best International Feature (the first for a non-English British film) and Best Sound; won the Grand Prix at Cannes",
+    "source_url": "https://en.wikipedia.org/wiki/The_Zone_of_Interest_(film)"
+  },
+  {
+    "film": "No Country for Old Men",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "récompensé par quatre Oscars, dont celui du Meilleur Film et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "winning four Academy Awards (including Best Picture)",
+    "source_url": "https://en.wikipedia.org/wiki/No_Country_for_Old_Men"
+  },
+  {
+    "film": "Poor Things",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "remportant le prestigieux Lion d'Or à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "Poor Things won the Golden Lion at the 80th Venice International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Poor_Things_(film)"
+  },
+  {
+    "film": "Poor Things",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "un total de quatre Oscars, dont celui de la Meilleure Actrice pour l'incroyable Emma Stone",
+    "verdict": "ok",
+    "evidence_quote": "won 4 awards, including Best Actress for Stone",
+    "source_url": "https://en.wikipedia.org/wiki/Poor_Things_(film)"
+  },
+  {
+    "film": "Poor Things",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "les Oscars de la Meilleure Direction Artistique, des Meilleurs Costumes et des Meilleurs Maquillages et Coiffures",
+    "verdict": "ok",
+    "evidence_quote": "Other winners included Poor Things with four awards",
+    "source_url": "https://en.wikipedia.org/wiki/96th_Academy_Awards"
+  },
+  {
+    "film": "The Bridge on the River Kwai",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "récompensé par sept Oscars, dont ceux du Meilleur Film et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "The film won seven Academy Awards (including Best Picture) at the 30th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai"
+  },
+  {
+    "film": "Capernaum",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "Il a reçu le prestigieux Prix du Jury au Festival de Cannes en 2018",
+    "verdict": "ok",
+    "evidence_quote": "selected to compete for the Palme d'Or, and won the Jury Prize",
+    "source_url": "https://en.wikipedia.org/wiki/Capernaum_(film)"
+  },
+  {
+    "film": "Capernaum",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "a été nominé pour l'Oscar du Meilleur Film en Langue Étrangère",
+    "verdict": "ok",
+    "evidence_quote": "It was nominated for the Academy Award for Best Foreign Language Film at the 91st Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Capernaum_(film)"
+  },
+  {
+    "film": "The Deer Hunter",
+    "year": 1978,
+    "field": "cultural_note",
+    "claim": "Lauréat de cinq Oscars majeurs, dont celui du Meilleur Film et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "won five: Best Picture, Best Director (for Cimino)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Deer_Hunter"
+  },
+  {
+    "film": "The Deer Hunter",
+    "year": 1978,
+    "field": "pre_watch_context.director_context",
+    "claim": "lui valant l'Oscar du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "won five: Best Picture, Best Director (for Cimino)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Deer_Hunter"
+  },
+  {
+    "film": "Pather Panchali",
+    "year": 1955,
+    "field": "cultural_note",
+    "claim": "Lauréat du prix du \"Meilleur Document Humain\" à Cannes en 1956",
+    "verdict": "ok",
+    "evidence_quote": "the Best Human Document award at the 1956 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Pather_Panchali"
+  },
+  {
+    "film": "A Streetcar Named Desire",
+    "year": 1951,
+    "field": "cultural_note",
+    "claim": "Récompensé par quatre Oscars, dont celui de la Meilleure Actrice pour Vivien Leigh",
+    "verdict": "ok",
+    "evidence_quote": "Leigh won her second Academy Award for Best Actress for her portrayal of Blanche",
+    "source_url": "https://en.wikipedia.org/wiki/A_Streetcar_Named_Desire_(1951_film)"
+  },
+  {
+    "film": "Au Hasard Balthazar",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "bien que n'ayant pas reçu de grands prix majeurs à sa sortie",
+    "verdict": "ok",
+    "evidence_quote": "premièred at the 1966 Venice Film Festival where it won the OCIC Award, the San Giorgio Prize, and the New Cinema Award",
+    "source_url": "https://en.wikipedia.org/wiki/Au_hasard_Balthazar"
+  },
+  {
+    "film": "The Double Life of Véronique",
+    "year": 1991,
+    "field": "cultural_note",
+    "claim": "Il a valu à Irène Jacob le Prix d'interprétation féminine au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "1991 Cannes Film Festival Award for Best Actress (Irène Jacob) Won",
+    "source_url": "https://en.wikipedia.org/wiki/The_Double_Life_of_Veronique"
+  },
+  {
+    "film": "The Lobster",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "Lauréat du Prix du Jury au Festival de Cannes en 2015",
+    "verdict": "ok",
+    "evidence_quote": "competed for the Palme d'Or and won the Jury Prize",
+    "source_url": "https://en.wikipedia.org/wiki/The_Lobster"
+  },
+  {
+    "film": "Moolaadé",
+    "year": 2004,
+    "field": "cultural_note",
+    "claim": "récompensé par le Prix Un Certain Regard au Festival de Cannes en 2004",
+    "verdict": "ok",
+    "evidence_quote": "2004 ¦ Cannes Film Festival ¦ Prix Un Certain Regard ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Moolaad%C3%A9"
+  },
+  {
+    "film": "Birdman",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "Récompensé par quatre Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "won four Academy Awards: Best Picture, Best Director, Best Original Screenplay, and Best Cinematography",
+    "source_url": "https://en.wikipedia.org/wiki/Birdman_(film)"
+  },
+  {
+    "film": "The Diving Bell and the Butterfly",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "remportant le Golden Globe du Meilleur film étranger",
+    "verdict": "ok",
+    "evidence_quote": "Golden Globe Awards ¦ Best Non-English Language Film ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Diving_Bell_and_the_Butterfly_(film)"
+  },
+  {
+    "film": "The Diving Bell and the Butterfly",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "le Prix de la mise en scène à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Cannes Film Festival ¦ Best Director ¦ Julian Schnabel ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/The_Diving_Bell_and_the_Butterfly_(film)"
+  },
+  {
+    "film": "The Diving Bell and the Butterfly",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "quatre nominations aux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "It was nominated for four Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Diving_Bell_and_the_Butterfly_(film)"
+  },
+  {
+    "film": "Chinatown",
+    "year": 1974,
+    "field": "cultural_note",
+    "claim": "remportant celui du Meilleur Scénario Original pour Robert Towne",
+    "verdict": "ok",
+    "evidence_quote": "with Towne winning for Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Chinatown_(1974_film)"
+  },
+  {
+    "film": "Chinatown",
+    "year": 1974,
+    "field": "cultural_note",
+    "claim": "Il a été nommé pour 11 Oscars",
+    "verdict": "ok",
+    "evidence_quote": "most_nominations = Chinatown and The Godfather Part II (11)",
+    "source_url": "https://en.wikipedia.org/wiki/47th_Academy_Awards",
+    "note": "The film's own article says 12 nominations; its awards table and the ceremony's article both give 11."
+  },
+  {
+    "film": "Tsotsi",
+    "year": 2005,
+    "field": "cultural_note",
+    "claim": "ayant remporté l'Oscar du Meilleur film en langue étrangère en 2006",
+    "verdict": "ok",
+    "evidence_quote": "Tsotsi won the 2006 Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Tsotsi"
+  },
+  {
+    "film": "Tsotsi",
+    "year": 2005,
+    "field": "cultural_note",
+    "claim": "une première historique pour l'Afrique du Sud",
+    "verdict": "ok",
+    "evidence_quote": "becoming the first South African film and first African film not made in French to win the former",
+    "source_url": "https://en.wikipedia.org/wiki/Tsotsi"
+  },
+  {
+    "film": "Full Metal Jacket",
+    "year": 1987,
+    "field": "cultural_note",
+    "claim": "il a été nommé pour le Meilleur Scénario Adapté",
+    "verdict": "ok",
+    "evidence_quote": "It was nominated for an Academy Award for Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Full_Metal_Jacket"
+  },
+  {
+    "film": "Another Round",
+    "year": 2020,
+    "field": "cultural_note",
+    "claim": "qui a raflé l'Oscar du Meilleur Film International en 2021",
+    "verdict": "ok",
+    "evidence_quote": "Academy Awards ¦ 25 April 2021 ¦ Best International Feature Film ¦ Denmark ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Another_Round"
+  },
+  {
+    "film": "Poetry",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "récompensé par le Prix du Meilleur Scénario au Festival de Cannes en 2010",
+    "verdict": "ok",
+    "evidence_quote": "2010 Cannes Film Festival, where it won the Best Screenplay award",
+    "source_url": "https://en.wikipedia.org/wiki/Poetry_(film)"
+  },
+  {
+    "film": "A Taxi Driver",
+    "year": 2017,
+    "field": "cultural_note",
+    "claim": "a été choisi pour représenter la Corée du Sud aux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "selected as the South Korean entry for the Academy Award for Best Foreign Language Film at the 90th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/A_Taxi_Driver"
+  },
+  {
+    "film": "Triangle of Sadness",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "en remportant la prestigieuse Palme d'Or au Festival de Cannes en 2022, la deuxième pour Ruben Östlund",
+    "verdict": "ok",
+    "evidence_quote": "Cannes Film Festival on 21 May 2022, and won the festival's Palme d'Or on 28 May",
+    "source_url": "https://en.wikipedia.org/wiki/Triangle_of_Sadness"
+  },
+  {
+    "film": "Triangle of Sadness",
+    "year": 2022,
+    "field": "pre_watch_context.director_context",
+    "claim": "\"The Square\" (également Palme d'Or)",
+    "verdict": "ok",
+    "evidence_quote": "The Square won the Palme d'Or at the 70th Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Triangle_of_Sadness"
+  },
+  {
+    "film": "Dogtooth",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "Sa nomination à l'Oscar du Meilleur Film Étranger et son prix à Un Certain Regard à Cannes en 2009",
+    "verdict": "ok",
+    "evidence_quote": "It won the Prix Un Certain Regard at the 2009 Cannes Film Festival and was nominated for Best Foreign Language Film at the 83rd Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Dogtooth_(film)"
+  },
+  {
+    "film": "The Shawshank Redemption",
+    "year": 1994,
+    "field": "cultural_note",
+    "claim": "Ses sept nominations aux Oscars, bien que sans victoire",
+    "verdict": "ok",
+    "evidence_quote": "nominated for seven Academy Awards in 1995",
+    "source_url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
+  },
+  {
+    "film": "Y Tu Mamá También",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "une nomination aux Oscars pour le Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "earned a nomination for Best Original Screenplay at the 2003 Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n"
+  },
+  {
+    "film": "Y Tu Mamá También",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "plusieurs prix à Venise",
+    "verdict": "ok",
+    "evidence_quote": "won the Best Screenplay Award at the Venice Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Y_tu_mam%C3%A1_tambi%C3%A9n"
+  },
+  {
+    "film": "Life Is Beautiful",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "Le film a remporté le Grand Prix du Jury à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "The movie won the Grand Prix at the 1998 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Life_Is_Beautiful"
+  },
+  {
+    "film": "Life Is Beautiful",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "trois Oscars, dont celui du Meilleur Film Étranger et du Meilleur Acteur pour Roberto Benigni",
+    "verdict": "ok",
+    "evidence_quote": "three Academy Awards, including Best International Feature Film and Best Actor for Benigni",
+    "source_url": "https://en.wikipedia.org/wiki/Life_Is_Beautiful"
+  },
+  {
+    "film": "The King's Speech",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "raflant quatre Oscars majeurs en 2011, dont celui du Meilleur Film, du Meilleur Réalisateur, du Meilleur Acteur pour Colin Firth et du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "won the Academy Award for Best Picture, Best Director (Hooper), Best Actor (Firth), and Best Original Screenplay (Seidler)",
+    "source_url": "https://en.wikipedia.org/wiki/The_King's_Speech"
+  },
+  {
+    "film": "House of Flying Daggers",
+    "year": 2004,
+    "field": "cultural_note",
+    "claim": "obtenant une nomination aux Oscars pour la meilleure photographie",
+    "verdict": "ok",
+    "evidence_quote": "It did receive a nomination for Best Cinematography",
+    "source_url": "https://en.wikipedia.org/wiki/House_of_Flying_Daggers"
+  },
+  {
+    "film": "Kagemusha",
+    "year": 1980,
+    "field": "cultural_note",
+    "claim": "Vainqueur de la Palme d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Palme d'Or at the 1980 Cannes Film Festival (tied with All That Jazz )",
+    "source_url": "https://en.wikipedia.org/wiki/Kagemusha"
+  },
+  {
+    "film": "Cries and Whispers",
+    "year": 1972,
+    "field": "cultural_note",
+    "claim": "Récompensé par l'Oscar de la Meilleure Photographie",
+    "verdict": "ok",
+    "evidence_quote": "Sven Nykvist won the Academy Award for Best Cinematography",
+    "source_url": "https://en.wikipedia.org/wiki/Cries_and_Whispers"
+  },
+  {
+    "film": "Talk to Her",
+    "year": 2002,
+    "field": "cultural_note",
+    "claim": "remportant l'Oscar du Meilleur Scénario Original et le Golden Globe du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "the Golden Globe for Best Foreign Language Film, while Almodóvar won the Academy Award for Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Talk_to_Her"
+  },
+  {
+    "film": "Inception",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "Lauréat de quatre Oscars, notamment pour ses effets visuels et sonores révolutionnaires",
+    "verdict": "ok",
+    "evidence_quote": "four Oscars (Best Cinematography, Best Sound Editing, Best Sound Mixing, Best Visual Effects)",
+    "source_url": "https://en.wikipedia.org/wiki/Inception"
+  },
+  {
+    "film": "The Conformist",
+    "year": 1970,
+    "field": "cultural_note",
+    "claim": "Le film a été nommé aux Oscars pour son scénario adapté",
+    "verdict": "ok",
+    "evidence_quote": "was nominated for an Academy Award for Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/The_Conformist_(1970_film)"
+  },
+  {
+    "film": "Winter Sleep",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "Lauréat de la prestigieuse Palme d'Or au Festival de Cannes en 2014",
+    "verdict": "ok",
+    "evidence_quote": "At the 2014 Cannes Film Festival, the film won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Winter_Sleep_(film)"
+  },
+  {
+    "film": "Winter Sleep",
+    "year": 2014,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "\"Winter Sleep\" est le plus long film à avoir remporté la Palme d'Or",
+    "verdict": "unverifiable",
+    "evidence_quote": null,
+    "source_url": null,
+    "note": "No source states the record. Its 196 minutes are longer than the 195-minute Cannes cut of The Leopard, so it is plausible."
+  },
+  {
+    "film": "Inglourious Basterds",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "récompensé par l'Oscar du Meilleur Acteur dans un Second Rôle pour la performance magistrale de Christoph Waltz",
+    "verdict": "ok",
+    "evidence_quote": "Waltz was awarded the Academy Award for Best Supporting Actor",
+    "source_url": "https://en.wikipedia.org/wiki/Inglourious_Basterds"
+  },
+  {
+    "film": "Inglourious Basterds",
+    "year": 2009,
+    "field": "pre_watch_context.what_to_look_for[1]",
+    "claim": "une leçon de jeu d'acteur qui lui a valu un Oscar",
+    "verdict": "ok",
+    "evidence_quote": "Waltz was awarded the Academy Award for Best Supporting Actor",
+    "source_url": "https://en.wikipedia.org/wiki/Inglourious_Basterds"
+  },
+  {
+    "film": "Burning",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Prix FIPRESCI au Festival de Cannes 2018",
+    "verdict": "ok",
+    "evidence_quote": "Burning won the FIPRESCI Prize at the 2018 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Burning_(2018_film)"
+  },
+  {
+    "film": "Mad Max: Fury Road",
+    "year": 2015,
+    "field": "cultural_note",
+    "claim": "a raflé pas moins de six Oscars",
+    "verdict": "ok",
+    "evidence_quote": "nominated for ten awards at the 88th Academy Awards (including Best Picture), winning six awards",
+    "source_url": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road"
+  },
+  {
+    "film": "Touki Bouki",
+    "year": 1973,
+    "field": "cultural_note",
+    "claim": "a non seulement remporté le prestigieux Prix FIPRESCI à Cannes en 1973",
+    "verdict": "unverifiable",
+    "evidence_quote": null,
+    "source_url": null,
+    "note": "Sources disagree: the film's articles list an international critics' award at Cannes 1973, but the festival and FIPRESCI lists for 1973 do not name the film, and French Wikipedia puts its FIPRESCI prize in Moscow."
+  },
+  {
+    "film": "Uncle Boonmee Who Can Recall His Past Lives",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "Il a non seulement remporté la prestigieuse Palme d'Or au Festival de Cannes en 2010",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Palme d'Or at the 2010 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Uncle_Boonmee_Who_Can_Recall_His_Past_Lives"
+  },
+  {
+    "film": "The Departed",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "en offrant à Martin Scorsese son premier Oscar du Meilleur réalisateur, ainsi que le prix du Meilleur film",
+    "verdict": "ok",
+    "evidence_quote": "won Best Picture, Best Director for Scorsese (his only ever personal Oscar win)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Departed"
+  },
+  {
+    "film": "Ugetsu",
+    "year": 1953,
+    "field": "cultural_note",
+    "claim": "ayant remporté le Lion d'Argent à la Mostra de Venise en 1953",
+    "verdict": "ok",
+    "evidence_quote": "won the Silver Lion Award for Best Direction at the Venice Film Festival in 1953",
+    "source_url": "https://en.wikipedia.org/wiki/Ugetsu"
+  },
+  {
+    "film": "Raise the Red Lantern",
+    "year": 1991,
+    "field": "cultural_note",
+    "claim": "en remportant le prestigieux Lion d'Or à la Mostra de Venise",
+    "verdict": "wrong",
+    "evidence_quote": "48th Venice International Film Festival, where it was nominated for the Golden Lion and won the Silver Lion",
+    "source_url": "https://en.wikipedia.org/wiki/Raise_the_Red_Lantern",
+    "correction": {
+      "old": "le prestigieux Lion d'Or à la Mostra",
+      "new": "le prestigieux Lion d'Argent à la Mostra"
+    }
+  },
+  {
+    "film": "Raise the Red Lantern",
+    "year": 1991,
+    "field": "cultural_note",
+    "claim": "en étant nominé à l'Oscar du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "It was also nominated for the Academy Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/Raise_the_Red_Lantern"
+  },
+  {
+    "film": "The Thin Red Line",
+    "year": 1998,
+    "field": "cultural_note",
+    "claim": "Nommé pour sept Oscars, dont celui du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "nominated for seven Academy Awards: Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/The_Thin_Red_Line_(1998_film)"
+  },
+  {
+    "film": "Tumbbad",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "Il a été le premier film indien à ouvrir la Semaine de la Critique à la Mostra de Venise",
+    "verdict": "unverifiable",
+    "evidence_quote": null,
+    "source_url": null,
+    "note": "Wikipedia says it was the first Indian film screened in that section; no source found on whether it opened it."
+  },
+  {
+    "film": "Memento",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "Nominé pour deux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "nominated for Best Original Screenplay and Best Film Editing at the 74th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Memento_(film)"
+  },
+  {
+    "film": "All About My Mother",
+    "year": 1999,
+    "field": "cultural_note",
+    "claim": "Récompensé par l'Oscar du Meilleur film étranger et le Prix de la mise en scène à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "winning the Academy Award for Best Foreign Language Film in addition to the Golden Globe for Best Foreign Language Film and two BAFTA Awards for Best Film Not in the English Language and Best Direction, as well as Best Director at the 52nd Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/All_About_My_Mother"
+  },
+  {
+    "film": "Vertigo",
+    "year": 1958,
+    "field": "cultural_note",
+    "claim": "Bien qu'il n'ait pas remporté de prix majeurs à sa sortie",
+    "verdict": "imprecise",
+    "evidence_quote": "The film received awards at the San Sebastián International Film Festival, including a Silver Seashell for Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Vertigo_(film)",
+    "note": "Prizes at San Sebastián, including the Silver Shell for best director. Not corrected."
+  },
+  {
+    "film": "Vertigo",
+    "year": 1958,
+    "field": "cultural_note",
+    "claim": "ayant détrôné <i>Citizen Kane</i> dans le prestigieux sondage <i>Sight & Sound</i> en 2012",
+    "verdict": "ok",
+    "evidence_quote": "it replaced Citizen Kane as the greatest film ever made in the 2012 Sight & Sound Greatest Films of All Time poll",
+    "source_url": "https://en.wikipedia.org/wiki/Vertigo_(film)"
+  },
+  {
+    "film": "Still Walking",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "n'a peut-être pas remporté les grands prix de ses successeurs",
+    "verdict": "ok",
+    "evidence_quote": "won the Golden Astor for Best Film at the 2008 Mar del Plata International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Still_Walking"
+  },
+  {
+    "film": "Spring, Summer, Fall, Winter... and Spring",
+    "year": 2003,
+    "field": "cultural_note",
+    "claim": "comme le Grand Prix du Festival de San Sebastián",
+    "verdict": "wrong",
+    "evidence_quote": "Prix du public au Festival de San Sebastian 2003",
+    "source_url": "https://fr.wikipedia.org/wiki/Printemps,_%C3%A9t%C3%A9,_automne,_hiver%E2%80%A6_et_printemps",
+    "correction": {
+      "old": "comme le Grand Prix du Festival de San Sebastián",
+      "new": "comme le Prix du public du Festival de San Sebastián"
+    }
+  },
+  {
+    "film": "RRR",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "La victoire de la chanson 'Naatu Naatu' aux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "\"Naatu Naatu\" won the Oscar for Best Original Song at the 95th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/RRR"
+  },
+  {
+    "film": "RRR",
+    "year": 2022,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "qui a remporté un Oscar",
+    "verdict": "ok",
+    "evidence_quote": "\"Naatu Naatu\" won the Oscar for Best Original Song at the 95th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/RRR"
+  },
+  {
+    "film": "Her",
+    "year": 2013,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "with Jonze winning for Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Her_(2013_film)"
+  },
+  {
+    "film": "A Better Tomorrow",
+    "year": 1986,
+    "field": "cultural_note",
+    "claim": "Le film a remporté le Hong Kong Film Award du Meilleur Film",
+    "verdict": "ok",
+    "evidence_quote": "won two awards at the 6th Hong Kong Film Awards: Best Film and Best Actor (Chow)",
+    "source_url": "https://en.wikipedia.org/wiki/A_Better_Tomorrow"
+  },
+  {
+    "film": "The Maltese Falcon",
+    "year": 1941,
+    "field": "cultural_note",
+    "claim": "il a été nominé pour trois Oscars, dont celui du meilleur film",
+    "verdict": "ok",
+    "evidence_quote": "the film was nominated for Best Picture, Greenstreet was nominated for Best Supporting Actor, and Huston for Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/The_Maltese_Falcon_(1941_film)"
+  },
+  {
+    "film": "Bicycle Thieves",
+    "year": 1948,
+    "field": "cultural_note",
+    "claim": "Il a remporté un Oscar d'honneur en 1950",
+    "verdict": "ok",
+    "evidence_quote": "received an Academy Honorary Award (most outstanding foreign language film) in 1950",
+    "source_url": "https://en.wikipedia.org/wiki/Bicycle_Thieves"
+  },
+  {
+    "film": "A Separation",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "Premier film iranien à remporter l'Oscar du Meilleur Film Étranger en 2012",
+    "verdict": "ok",
+    "evidence_quote": "won the Academy Award for Best Foreign Language Film in 2012, becoming the first Iranian film to win the award",
+    "source_url": "https://en.wikipedia.org/wiki/A_Separation"
+  },
+  {
+    "film": "A Separation",
+    "year": 2011,
+    "field": "cultural_note",
+    "claim": "ainsi que l'Ours d'Or à Berlin",
+    "verdict": "ok",
+    "evidence_quote": "It received the Golden Bear for Best Film",
+    "source_url": "https://en.wikipedia.org/wiki/A_Separation"
+  },
+  {
+    "film": "The Handmaiden",
+    "year": 2016,
+    "field": "cultural_note",
+    "claim": "au Festival de Cannes où il a été nommé pour la Palme d'Or",
+    "verdict": "ok",
+    "evidence_quote": "selected to compete for the Palme d'Or at the 2016 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Handmaiden"
+  },
+  {
+    "film": "The Wrestler",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "lui valant un Golden Globe et une nomination aux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "he went on to win a Golden Globe, a British Academy Film Award, an Independent Spirit Award as well as an Oscar nomination for Best Actor",
+    "source_url": "https://en.wikipedia.org/wiki/The_Wrestler_(2008_film)"
+  },
+  {
+    "film": "The Wrestler",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "Il a remporté le prestigieux Lion d'Or à la Mostra de Venise",
+    "verdict": "ok",
+    "evidence_quote": "won the Golden Lion Award at the 65th Venice International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Wrestler_(2008_film)"
+  },
+  {
+    "film": "Harakiri",
+    "year": 1962,
+    "field": "cultural_note",
+    "claim": "récompensé par le Prix spécial du Jury au Festival de Cannes en 1963",
+    "verdict": "ok",
+    "evidence_quote": "received the Special Jury Award",
+    "source_url": "https://en.wikipedia.org/wiki/Harakiri_(1962_film)"
+  },
+  {
+    "film": "The Banshees of Inisherin",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "Il a été nommé pour neuf Oscars, dont celui du Meilleur Film, et a remporté trois Golden Globes",
+    "verdict": "ok",
+    "evidence_quote": "received nine nominations at the 95th Academy Awards, including Best Picture and Best Director. At the 80th Golden Globe Awards, it won three awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Banshees_of_Inisherin"
+  },
+  {
+    "film": "Requiem for a Dream",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "a valu à Ellen Burstyn une nomination à l'Oscar",
+    "verdict": "ok",
+    "evidence_quote": "Academy Awards ¦ Best Actress ¦ Ellen Burstyn ¦ <Nom>",
+    "source_url": "https://en.wikipedia.org/wiki/Requiem_for_a_Dream"
+  },
+  {
+    "film": "Manila in the Claws of Light",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "présenté à Cannes",
+    "verdict": "imprecise",
+    "evidence_quote": "The restored film premiered at the 2013 Cannes Film Festival as part of the Cinema Classics section",
+    "source_url": "https://en.wikipedia.org/wiki/Manila_in_the_Claws_of_Light",
+    "note": "The restored version was shown at Cannes Classics in 2013; the text can suggest a selection in 1975. Not corrected."
+  },
+  {
+    "film": "Hunger",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "Vainqueur de la prestigieuse Caméra d'Or au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "premiered at the 2008 Cannes Film Festival, winning the prestigious Caméra d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Hunger_(2008_film)"
+  },
+  {
+    "film": "The Favourite",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "remportant l'Oscar de la Meilleure Actrice pour Olivia Colman",
+    "verdict": "ok",
+    "evidence_quote": "the Academy Award for Best Actress, and numerous other awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Favourite_(2018_film)"
+  },
+  {
+    "film": "The Favourite",
+    "year": 2018,
+    "field": "cultural_note",
+    "claim": "le Grand Prix du Jury à Venise",
+    "verdict": "ok",
+    "evidence_quote": "75th Venice International Film Festival, where it won the Grand Jury Prize",
+    "source_url": "https://en.wikipedia.org/wiki/The_Favourite_(2018_film)"
+  },
+  {
+    "film": "The Silence of the Lambs",
+    "year": 1991,
+    "field": "cultural_note",
+    "claim": "en étant l'un des trois seuls films à remporter les « Big Five » Oscars",
+    "verdict": "ok",
+    "evidence_quote": "it became the third—and most recent—film to win the \"Big Five\" categories",
+    "source_url": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)"
+  },
+  {
+    "film": "The Silence of the Lambs",
+    "year": 1991,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "pour sa performance oscarisée en tant qu'Hannibal Lecter",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Big Five Academy Awards: Best Picture, Best Director (Demme), Best Actor (Hopkins)",
+    "source_url": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)"
+  },
+  {
+    "film": "Black Swan",
+    "year": 2010,
+    "field": "cultural_note",
+    "claim": "qui lui a valu l'Oscar de la Meilleure Actrice",
+    "verdict": "ok",
+    "evidence_quote": "nominated for five Academy Awards (Best Picture, Best Director, Best Actress, Best Cinematography and Best Film Editing), with Portman winning Best Actress",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Swan_(film)"
+  },
+  {
+    "film": "Farewell My Concubine",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "Il a non seulement remporté la prestigieuse Palme d'Or au Festival de Cannes en 1993",
+    "verdict": "ok",
+    "evidence_quote": "jointly won the Palme d'Or with The Piano at the 1993 Cannes Film Festival, becoming the first Chinese-language film to receive the award",
+    "source_url": "https://en.wikipedia.org/wiki/Farewell_My_Concubine_(film)"
+  },
+  {
+    "film": "Farewell My Concubine",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "il a aussi été nominé pour deux Oscars",
+    "verdict": "ok",
+    "evidence_quote": "received two nominations at the 66th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Farewell_My_Concubine_(film)"
+  },
+  {
+    "film": "The Host",
+    "year": 2006,
+    "field": "pre_watch_context.director_context",
+    "claim": "l'oscarisé « Parasite »",
+    "verdict": "ok",
+    "evidence_quote": "Parasite became the first non-English language film in Academy Awards history to win Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+  },
+  {
+    "film": "Gangs of Wasseypur",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "Présenté à la Quinzaine des Réalisateurs à Cannes",
+    "verdict": "ok",
+    "evidence_quote": "screened in its entirety at the 2012 Cannes Directors' Fortnight",
+    "source_url": "https://en.wikipedia.org/wiki/Gangs_of_Wasseypur"
+  },
+  {
+    "film": "Crouching Tiger, Hidden Dragon",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "le premier film taïwanais à remporter l'Oscar du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "Taiwan has been nominated three times, and won once for Crouching Tiger, Hidden Dragon",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Taiwanese_submissions_for_the_Academy_Award_for_Best_International_Feature_Film"
+  },
+  {
+    "film": "Ran",
+    "year": 1985,
+    "field": "cultural_note",
+    "claim": "Nommé pour quatre Oscars et lauréat de celui des Meilleurs Costumes",
+    "verdict": "ok",
+    "evidence_quote": "Ran was nominated for the Academy Awards for art direction, cinematography, costume design (which it won), and Kurosawa's direction",
+    "source_url": "https://en.wikipedia.org/wiki/Ran_(film)"
+  },
+  {
+    "film": "Anatomy of a Fall",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "Lauréat de la prestigieuse Palme d'Or au Festival de Cannes 2023",
+    "verdict": "ok",
+    "evidence_quote": "Anatomy of a Fall was awarded the Palme d'Or at the 76th Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Anatomy_of_a_Fall"
+  },
+  {
+    "film": "Anatomy of a Fall",
+    "year": 2023,
+    "field": "cultural_note",
+    "claim": "l'Oscar du Meilleur Scénario Original",
+    "verdict": "ok",
+    "evidence_quote": "won Best Original Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Anatomy_of_a_Fall"
+  },
+  {
+    "film": "Anatomy of a Fall",
+    "year": 2023,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "a remporté la 'Palm Dog' au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Palm Dog Award: Messi as Snoop in Anatomy of a Fall",
+    "source_url": "https://en.wikipedia.org/wiki/2023_Cannes_Film_Festival"
+  },
+  {
+    "film": "Taste of Cherry",
+    "year": 1997,
+    "field": "cultural_note",
+    "claim": "ayant remporté la prestigieuse Palme d'Or au Festival de Cannes en 1997 (ex aequo avec \"L'Anguille\")",
+    "verdict": "ok",
+    "evidence_quote": "won the Palme d'Or at the 1997 Cannes Film Festival, which it shared with The Eel",
+    "source_url": "https://en.wikipedia.org/wiki/Taste_of_Cherry"
+  },
+  {
+    "film": "Les Diaboliques",
+    "year": 1955,
+    "field": "pre_watch_context.director_context",
+    "claim": "'Le Salaire de la Peur' (Palme d'Or à Cannes)",
+    "verdict": "ok",
+    "evidence_quote": "winning both the Golden Bear and the Palme d'Or at the 1953 Berlin Film Festival and Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Wages_of_Fear"
+  },
+  {
+    "film": "Nobody Knows",
+    "year": 2004,
+    "field": "cultural_note",
+    "claim": "en remportant le Prix d'interprétation masculine au Festival de Cannes pour Yuya Yagira, qui, à seulement 14 ans, est devenu le plus jeune lauréat de l'histoire du festival",
+    "verdict": "ok",
+    "evidence_quote": "Yuya Yagira became the youngest Best Actor winner in the history of the Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Nobody_Knows_(2004_film)"
+  },
+  {
+    "film": "Blade Runner 2049",
+    "year": 2017,
+    "field": "cultural_note",
+    "claim": "sa direction artistique époustouflante et sa cinématographie magistrale – récompensées par deux Oscars, dont celui de Roger Deakins",
+    "verdict": "wrong",
+    "evidence_quote": "winning Best Cinematography for Deakins, and Best Visual Effects for John Nelson",
+    "source_url": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+    "correction": {
+      "old": "sa direction artistique époustouflante et sa cinématographie magistrale – récompensées par",
+      "new": "ses effets visuels époustouflants et sa cinématographie magistrale – récompensés par"
+    }
+  },
+  {
+    "film": "Pain and Glory",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "en valant à Antonio Banderas le Prix d'interprétation masculine au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Banderas for Best Actor and Alberto Iglesias for Best Soundtrack",
+    "source_url": "https://en.wikipedia.org/wiki/Pain_and_Glory"
+  },
+  {
+    "film": "Pain and Glory",
+    "year": 2019,
+    "field": "cultural_note",
+    "claim": "plusieurs nominations aux Oscars",
+    "verdict": "imprecise",
+    "evidence_quote": "At the 92nd Academy Awards, Pain and Glory was nominated for Best International Feature Film, and Banderas was nominated for Best Actor",
+    "source_url": "https://en.wikipedia.org/wiki/Pain_and_Glory",
+    "correction": {
+      "old": "et plusieurs nominations aux Oscars",
+      "new": "et une nomination à l'Oscar du Meilleur Acteur"
+    }
+  },
+  {
+    "film": "The Secret in Their Eyes",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "couronnée par l'Oscar du Meilleur film en langue étrangère en 2010",
+    "verdict": "ok",
+    "evidence_quote": "winning for Best Foreign Language Film at the 82nd Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Secret_in_Their_Eyes"
+  },
+  {
+    "film": "The White Ribbon",
+    "year": 2009,
+    "field": "cultural_note",
+    "claim": "récompensée par la Palme d'Or au Festival de Cannes et le Golden Globe du meilleur film étranger",
+    "verdict": "ok",
+    "evidence_quote": "2009 Cannes Film Festival where it won the Palme d'Or, followed by largely positive reviews and several other major awards, including the 2010 Golden Globe Award for Best Foreign Language Film",
+    "source_url": "https://en.wikipedia.org/wiki/The_White_Ribbon"
+  },
+  {
+    "film": "The White Ribbon",
+    "year": 2009,
+    "field": "pre_watch_context.director_context",
+    "claim": "sa première Palme d'Or",
+    "verdict": "ok",
+    "evidence_quote": "making Haneke the second filmmaker to win for consecutive films",
+    "source_url": "https://en.wikipedia.org/wiki/Amour_(2012_film)"
+  },
+  {
+    "film": "Nights of Cabiria",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "son deuxième Oscar du Meilleur film étranger",
+    "verdict": "ok",
+    "evidence_quote": "This marked the second consecutive year that both Italy and Fellini won the award",
+    "source_url": "https://en.wikipedia.org/wiki/Nights_of_Cabiria"
+  },
+  {
+    "film": "Casablanca",
+    "year": 1942,
+    "field": "cultural_note",
+    "claim": "Il a remporté trois Oscars majeurs – Meilleur Film, Meilleur Réalisateur et Meilleur Scénario",
+    "verdict": "ok",
+    "evidence_quote": "win the Academy Award for Best Picture, while Curtiz was selected as Best Director and the Epsteins and Koch were honored for Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Casablanca_(film)"
+  },
+  {
+    "film": "Mulholland Drive",
+    "year": 2001,
+    "field": "cultural_note",
+    "claim": "Il a valu à David Lynch le Prix de la mise en scène au Festival de Cannes",
+    "verdict": "ok",
+    "evidence_quote": "Lynch was awarded the Best Director prize at the festival, shared with Joel Coen",
+    "source_url": "https://en.wikipedia.org/wiki/Mulholland_Drive_(film)"
+  },
+  {
+    "film": "Amores Perros",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "Nommé à l'Oscar du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "was nominated for the Academy Award for Best Foreign Language Film in 2000",
+    "source_url": "https://en.wikipedia.org/wiki/Amores_perros"
+  },
+  {
+    "film": "Amores Perros",
+    "year": 2000,
+    "field": "cultural_note",
+    "claim": "lauréat du BAFTA du Meilleur Film Non Anglophone",
+    "verdict": "ok",
+    "evidence_quote": "The film won the BAFTA Award for Best Film Not in the English Language",
+    "source_url": "https://en.wikipedia.org/wiki/Amores_perros"
+  },
+  {
+    "film": "Trainspotting",
+    "year": 1996,
+    "field": "cultural_note",
+    "claim": "obtenant une nomination aux Oscars pour son scénario adapté",
+    "verdict": "ok",
+    "evidence_quote": "Hodge was also nominated for the Academy Award for Best Adapted Screenplay at the 69th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Trainspotting_(film)"
+  },
+  {
+    "film": "L'Avventura",
+    "year": 1960,
+    "field": "cultural_note",
+    "claim": "Récompensé par le Prix Spécial du Jury à Cannes en 1960",
+    "verdict": "imprecise",
+    "evidence_quote": "a reçu le Prix du jury au Festival de Cannes 1960",
+    "source_url": "https://fr.wikipedia.org/wiki/L'avventura",
+    "correction": {
+      "old": "le Prix Spécial du Jury à Cannes",
+      "new": "le Prix du Jury à Cannes"
+    }
+  },
+  {
+    "film": "L'Avventura",
+    "year": 1960,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "ce qui contribua à lui faire obtenir le Prix Spécial du Jury",
+    "verdict": "imprecise",
+    "evidence_quote": "reçoit, en définitive, le prix du jury",
+    "source_url": "https://fr.wikipedia.org/wiki/L'avventura",
+    "correction": {
+      "old": "obtenir le Prix Spécial du Jury",
+      "new": "obtenir le Prix du Jury"
+    }
+  },
+  {
+    "film": "Solaris",
+    "year": 1972,
+    "field": "cultural_note",
+    "claim": "Il a remporté le Grand Prix Spécial du Jury au Festival de Cannes en 1972",
+    "verdict": "ok",
+    "evidence_quote": "Solaris won the Grand Prix Spécial du Jury at the 1972 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Solaris_(1972_film)"
+  },
+  {
+    "film": "The Orphanage",
+    "year": 2007,
+    "field": "cultural_note",
+    "claim": "dont 7 Goyas",
+    "verdict": "ok",
+    "evidence_quote": "won seven Goya awards",
+    "source_url": "https://en.wikipedia.org/wiki/The_Orphanage_(2007_film)"
+  },
+  {
+    "film": "Taxi Driver",
+    "year": 1976,
+    "field": "cultural_note",
+    "claim": "lauréat de la Palme d'Or au Festival de Cannes en 1976 et nommé pour quatre Oscars",
+    "verdict": "ok",
+    "evidence_quote": "Palme d'Or at the 1976 Cannes Film Festival and four nominations at the 49th Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Taxi_Driver"
+  },
+  {
+    "film": "Volver",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "remportant le Prix du scénario et le Prix d'interprétation féminine collectif au Festival de Cannes 2006",
+    "verdict": "ok",
+    "evidence_quote": "won two awards at the festival, for Best Actress (shared by the six main actresses) and Best Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Volver"
+  },
+  {
+    "film": "Volver",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "ainsi que cinq Goyas",
+    "verdict": "ok",
+    "evidence_quote": "21st Goya Awards || colspan = \"2\" | Best Film || <Won> || rowspan = \"14\" | |- ¦ Best Director || Pedro Almodóvar || <Won> |- ¦ Best Original Screenplay || Pedro Almodóvar || <Nom> |- ¦ Best Actress || Penélope Cruz || <Won> |- ¦ Best Original Score || Alberto Iglesias || <Won> |- ¦ rowspan = \"3\" | Best Supporting Actress || Carmen Maura || <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Volver"
+  },
+  {
+    "film": "Volver",
+    "year": 2006,
+    "field": "cultural_note",
+    "claim": "une nomination à l'Oscar de la meilleure actrice, la première pour une actrice espagnole dans un rôle principal",
+    "verdict": "ok",
+    "evidence_quote": "making her the first Spanish woman ever to be nominated in that category",
+    "source_url": "https://en.wikipedia.org/wiki/Volver"
+  },
+  {
+    "film": "12 Angry Men",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "Nommé pour trois Oscars",
+    "verdict": "ok",
+    "evidence_quote": "it was nominated for Best Picture, Best Director and Best Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/12_Angry_Men"
+  },
+  {
+    "film": "12 Angry Men",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "lauréat de l'Ours d'Or à Berlin",
+    "verdict": "ok",
+    "evidence_quote": "Golden Bear ¦ Sidney Lumet ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/12_Angry_Men"
+  },
+  {
+    "film": "The Exorcist",
+    "year": 1973,
+    "field": "cultural_note",
+    "claim": "Nommé à dix Oscars, dont celui du Meilleur film – une première pour un film d'horreur",
+    "verdict": "ok",
+    "evidence_quote": "nominated for ten Academy Awards and won two. It was the first horror film to be nominated for Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/The_Exorcist"
+  },
+  {
+    "film": "The Exorcist",
+    "year": 1973,
+    "field": "cultural_note",
+    "claim": "il a remporté les statuettes du Meilleur scénario adapté et du Meilleur son",
+    "verdict": "ok",
+    "evidence_quote": "Blatty won Best Adapted Screenplay, while the sound engineers took Best Sound",
+    "source_url": "https://en.wikipedia.org/wiki/The_Exorcist"
+  },
+  {
+    "film": "The Exorcist",
+    "year": 1973,
+    "field": "pre_watch_context.director_context",
+    "claim": "\"French Connection\", pour lequel il a remporté l'Oscar du Meilleur réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "won five, for Best Picture, Best Actor (Hackman), Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/The_French_Connection_(film)"
+  },
+  {
+    "film": "Star Wars",
+    "year": 1977,
+    "field": "cultural_note",
+    "claim": "Le film a remporté sept Oscars",
+    "verdict": "ok",
+    "evidence_quote": "It received six Academy Awards",
+    "source_url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+    "note": "Six competitive Oscars plus a Special Achievement Award."
+  },
+  {
+    "film": "Star Wars",
+    "year": 1977,
+    "field": "cultural_note",
+    "claim": "Le film a remporté sept Oscars",
+    "verdict": "ok",
+    "evidence_quote": "Special Achievement Academy Award ¦ Ben Burtt ¦ <Won>",
+    "source_url": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
+    "note": "Six competitive Oscars plus a Special Achievement Award."
+  },
+  {
+    "film": "My Neighbor Totoro",
+    "year": 1988,
+    "field": "cultural_note",
+    "claim": "Bien qu'il n'ait pas remporté de prix majeurs à sa sortie",
+    "verdict": "wrong",
+    "evidence_quote": "received numerous awards, including the Animage Anime Grand Prix prize, the Mainichi Film Award, and Kinema Junpo Award for Best Film in 1988",
+    "source_url": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro",
+    "correction": {
+      "old": "Bien qu'il n'ait pas remporté de prix majeurs à sa sortie, son impact culturel est immense",
+      "new": "Élu meilleur film de l'année au Japon (prix Mainichi et Kinema Junpo), il a un impact culturel immense"
+    }
+  },
+  {
+    "film": "A Clockwork Orange",
+    "year": 1971,
+    "field": "cultural_note",
+    "claim": "le film a été nominé pour plusieurs Oscars",
+    "verdict": "ok",
+    "evidence_quote": "four nominations at the 44th Academy Awards, including Best Picture",
+    "source_url": "https://en.wikipedia.org/wiki/A_Clockwork_Orange_(film)"
+  },
+  {
+    "film": "Sholay",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "Bien qu'il n'ait pas remporté de nombreux prix majeurs à l'époque",
+    "verdict": "ok",
+    "evidence_quote": "Sholay was nominated for nine Filmfare Awards, and the only winner was M. S. Shinde",
+    "source_url": "https://en.wikipedia.org/wiki/Sholay"
+  },
+  {
+    "film": "Whiplash",
+    "year": 2014,
+    "field": "cultural_note",
+    "claim": "Simmons un Oscar du Meilleur Acteur dans un Second Rôle, parmi d'autres récompenses prestigieuses pour le montage et le mixage sonore",
+    "verdict": "ok",
+    "evidence_quote": "J. K. Simmons received the Academy Award for Best Supporting Actor for his performance, Tom Cross won the Academy Award for Best Film Editing while Craig Mann, Ben Wilkins, and Thomas Curley won the Academy Award for Best Sound Mixing",
+    "source_url": "https://en.wikipedia.org/wiki/Whiplash_(2014_film)"
+  },
+  {
+    "film": "A Fistful of Dollars",
+    "year": 1964,
+    "field": "cultural_note",
+    "claim": "Sans récompenses majeures à sa sortie",
+    "verdict": "imprecise",
+    "evidence_quote": "Ennio Morricone - Per un pugno di dollari",
+    "source_url": "https://it.wikipedia.org/wiki/Nastri_d'argento_1965",
+    "note": "Ennio Morricone won the 1965 Nastro d'argento for the score. Not corrected."
+  },
+  {
+    "film": "Closely Watched Trains",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "a remporté l'Oscar du Meilleur film en langue étrangère en 1968",
+    "verdict": "ok",
+    "evidence_quote": "won the Best Foreign Language Oscar at the 40th Academy Awards in 1968",
+    "source_url": "https://en.wikipedia.org/wiki/Closely_Watched_Trains"
+  },
+  {
+    "film": "Django Unchained",
+    "year": 2012,
+    "field": "cultural_note",
+    "claim": "Le film a remporté deux Oscars, dont celui du Meilleur Scénario Original pour Tarantino et du Meilleur Acteur dans un Second Rôle pour Christoph Waltz",
+    "verdict": "ok",
+    "evidence_quote": "winning Best Supporting Actor (Waltz) and Best Original Screenplay (Tarantino)",
+    "source_url": "https://en.wikipedia.org/wiki/Django_Unchained"
+  },
+  {
+    "film": "Metropolis",
+    "year": 1927,
+    "field": "cultural_note",
+    "claim": "il est inscrit au registre Mémoire du monde de l'UNESCO",
+    "verdict": "ok",
+    "evidence_quote": "In 2001, the film was inscribed on UNESCO's Memory of the World International Register",
+    "source_url": "https://en.wikipedia.org/wiki/Metropolis_(1927_film)"
+  },
+  {
+    "film": "Blow-Up",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "Palme d'Or à Cannes en 1967",
+    "verdict": "ok",
+    "evidence_quote": "In the main competition of the 1967 Cannes Film Festival, Blowup won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Blowup"
+  },
+  {
+    "film": "Kanal",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "Récompensé du Prix Spécial du Jury à Cannes en 1957",
+    "verdict": "ok",
+    "evidence_quote": "The film was the winner of the Special Jury Award at the 1957 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Kana%C5%82"
+  },
+  {
+    "film": "Persona",
+    "year": 1966,
+    "field": "cultural_note",
+    "claim": "Sans avoir remporté de grands prix internationaux à sa sortie",
+    "verdict": "wrong",
+    "evidence_quote": "It was Bergman's first work to win the National Society of Film Critics Award for Best Film",
+    "source_url": "https://en.wikipedia.org/wiki/Persona_(1966_film)",
+    "note": "Corrected in corrections-textes-ia.sql; that replacement is right (Guldbagge for best film, National Society of Film Critics award for best film)."
+  },
+  {
+    "film": "The Scent of Green Papaya",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "Il a été le premier film vietnamien à être nommé à l'Oscar du Meilleur film en langue étrangère",
+    "verdict": "ok",
+    "evidence_quote": "Vietnam was nominated only once for The Scent of Green Papaya (1993)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Vietnamese_submissions_for_the_Academy_Award_for_Best_International_Feature_Film"
+  },
+  {
+    "film": "The Scent of Green Papaya",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "Lauréat de la Caméra d'Or au Festival de Cannes en 1993",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Caméra d'Or prize at the 1993 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Scent_of_Green_Papaya"
+  },
+  {
+    "film": "Oldboy",
+    "year": 2003,
+    "field": "cultural_note",
+    "claim": "remportant le Grand Prix au Festival de Cannes en 2004, sous la présidence de Quentin Tarantino",
+    "verdict": "ok",
+    "evidence_quote": "winning the Grand Prix at the 2004 Cannes Film Festival, where it garnered high praise from Quentin Tarantino, the president of the jury",
+    "source_url": "https://en.wikipedia.org/wiki/Oldboy_(2003_film)"
+  },
+  {
+    "film": "Three Colors: Blue",
+    "year": 1993,
+    "field": "cultural_note",
+    "claim": "elle a raflé le Lion d'Or à Venise",
+    "verdict": "ok",
+    "evidence_quote": "Venice Film Festival, 1993: Golden Lion",
+    "source_url": "https://en.wikipedia.org/wiki/Three_Colours:_Blue"
+  },
+  {
+    "film": "The Leopard",
+    "year": 1963,
+    "field": "cultural_note",
+    "claim": "Récompensé par la Palme d'Or au Festival de Cannes en 1963",
+    "verdict": "ok",
+    "evidence_quote": "The film won the Palme d'Or at the 1963 Cannes Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/The_Leopard_(1963_film)"
+  },
+  {
+    "film": "Brief Encounter",
+    "year": 1945,
+    "field": "cultural_note",
+    "claim": "Il a été nominé pour trois Oscars, dont ceux de la Meilleure Actrice et du Meilleur Réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "three nominations at the 19th Academy Awards, Best Director, Best Actress (for Johnson), and Best Adapted Screenplay",
+    "source_url": "https://en.wikipedia.org/wiki/Brief_Encounter"
+  },
+  {
+    "film": "Brief Encounter",
+    "year": 1945,
+    "field": "cultural_note",
+    "claim": "régulièrement cité dans les listes des plus grands films britanniques, notamment par le BFI",
+    "verdict": "ok",
+    "evidence_quote": "BFI Top 100 British films",
+    "source_url": "https://en.wikipedia.org/wiki/Brief_Encounter"
+  },
+  {
+    "film": "Wild Strawberries",
+    "year": 1957,
+    "field": "cultural_note",
+    "claim": "Il a remporté l'Ours d'Or au Festival de Berlin en 1958",
+    "verdict": "ok",
+    "evidence_quote": "won the Golden Bear for Best Film at the 8th Berlin International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/Wild_Strawberries_(film)"
+  },
+  {
+    "film": "8½",
+    "year": 1963,
+    "field": "cultural_note",
+    "claim": "Couronné de deux Oscars, dont celui du Meilleur Film Étranger",
+    "verdict": "ok",
+    "evidence_quote": "8½ won two Academy Awards for Best Foreign Language Film and Best Costume Design",
+    "source_url": "https://en.wikipedia.org/wiki/8%C2%BD"
+  },
+  {
+    "film": "8½",
+    "year": 1963,
+    "field": "cultural_note",
+    "claim": "du Grand Prix du Festival de Moscou",
+    "verdict": "ok",
+    "evidence_quote": "won the prestigious Grand Prize at the 3rd Moscow International Film Festival",
+    "source_url": "https://en.wikipedia.org/wiki/8%C2%BD"
+  },
+  {
+    "film": "The Treasure of the Sierra Madre",
+    "year": 1948,
+    "field": "cultural_note",
+    "claim": "en remportant trois Oscars majeurs en 1949 – Meilleur Réalisateur et Meilleur Scénario pour John Huston, et Meilleur Acteur dans un second rôle pour son père, Walter Huston",
+    "verdict": "ok",
+    "evidence_quote": "winning three Academy Awards – Best Director and Best Screenplay for John Huston, and Best Supporting Actor for Walter Huston",
+    "source_url": "https://en.wikipedia.org/wiki/The_Treasure_of_the_Sierra_Madre_(film)"
+  },
+  {
+    "film": "The Treasure of the Sierra Madre",
+    "year": 1948,
+    "field": "pre_watch_context.director_context",
+    "claim": "Il lui a valu ses premiers Oscars en tant que réalisateur et scénariste",
+    "verdict": "ok",
+    "evidence_quote": "Best Director and Best Writing, Screenplay for John Huston, his only Oscars",
+    "source_url": "https://en.wikipedia.org/wiki/The_Treasure_of_the_Sierra_Madre_(film)"
+  },
+  {
+    "film": "On the Waterfront",
+    "year": 1954,
+    "field": "cultural_note",
+    "claim": "récompensé par huit Oscars, dont celui du Meilleur Film, du Meilleur Réalisateur et du Meilleur Acteur pour la performance iconique de Marlon Brando",
+    "verdict": "ok",
+    "evidence_quote": "won eight, including Best Picture, Best Actor for Brando, Best Supporting Actress for Saint, and Best Director for Kazan",
+    "source_url": "https://en.wikipedia.org/wiki/On_the_Waterfront"
+  },
+  {
+    "film": "Blue Is the Warmest Color",
+    "year": 2013,
+    "field": "cultural_note",
+    "claim": "ayant remporté la prestigieuse Palme d'Or au Festival de Cannes en 2013",
+    "verdict": "ok",
+    "evidence_quote": "At the 2013 Cannes Film Festival, the film unanimously won the Palme d'Or",
+    "source_url": "https://en.wikipedia.org/wiki/Blue_Is_the_Warmest_Colour"
+  },
+  {
+    "film": "Blue Is the Warmest Color",
+    "year": 2013,
+    "field": "pre_watch_context.fun_fact",
+    "claim": "les deux actrices principales, Léa Seydoux et Adèle Exarchopoulos, ont exceptionnellement partagé la Palme d'Or avec le réalisateur",
+    "verdict": "ok",
+    "evidence_quote": "It is the first film to have the Palme d'Or awarded to both the director and the lead actresses",
+    "source_url": "https://en.wikipedia.org/wiki/Blue_Is_the_Warmest_Colour"
+  },
+  {
+    "film": "Decision to Leave",
+    "year": 2022,
+    "field": "cultural_note",
+    "claim": "Son prix de la Meilleure Réalisation au Festival de Cannes 2022",
+    "verdict": "ok",
+    "evidence_quote": "2022 Cannes Film Festival, where Park Chan-wook won Best Director",
+    "source_url": "https://en.wikipedia.org/wiki/Decision_to_Leave"
+  },
+  {
+    "film": "The Class",
+    "year": 2008,
+    "field": "cultural_note",
+    "claim": "récompensé par la prestigieuse Palme d'Or au Festival de Cannes en 2008, une première pour un film français depuis 21 ans",
+    "verdict": "ok",
+    "evidence_quote": "unanimous Palme d'Or at the 2008 Cannes Film Festival, making it the first French film to do so since 1987",
+    "source_url": "https://en.wikipedia.org/wiki/The_Class_(2008_film)"
+  },
+  {
+    "film": "One Flew Over the Cuckoo's Nest",
+    "year": 1975,
+    "field": "cultural_note",
+    "claim": "en remportant les cinq Oscars majeurs (Meilleur Film, Réalisateur, Acteur, Actrice, Scénario Adapté)",
+    "verdict": "ok",
+    "evidence_quote": "second of three films to win all five major Academy Awards (Best Picture, Best Actor, Best Actress, Best Director, and Best Adapted Screenplay)",
+    "source_url": "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo's_Nest_(film)"
+  }
+]

@@ -27,7 +27,7 @@ const corrections: Correction[] = [
   ["Sansho the Bailiff", "pre_watch_context",
     "Le scénario est basé sur une légende japonaise du 11ème siècle, souvent racontée aux enfants. Mizoguchi l'a",
     "Le scénario est adapté d'une nouvelle de Mori Ōgai (1915), elle-même tirée d'une légende japonaise dont l'action se situe au 11ème siècle. Mizoguchi l'a"],
-  ["Reservoir Dogs", "cultural_note", "n'ayant pas reçu de prix majeurs à l'époque", "n'ayant été primé à l'époque que dans des festivals comme Stockholm et Sitges"],
+  ["Reservoir Dogs", "cultural_note", "n'ayant pas reçu de prix majeurs à l'époque", "ayant surtout été primé à l'époque dans des festivals comme Stockholm et Sitges"],
   ["The Intouchables", "cultural_note", "le film français le plus vu à l'étranger de tous les temps", "le film français le plus vu à l'étranger, jusqu'à « Lucy » en 2014"],
   ["Star Wars", "pre_watch_context", "son premier film expérimental, ", "son premier long métrage, "],
 ]
