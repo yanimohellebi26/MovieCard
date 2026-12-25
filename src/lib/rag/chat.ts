@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Movie } from "@/types"
 import filmEmbeddings from "@/data/film-embeddings.json"
 import type { Lang } from "@/lib/i18n"
+import { correctedFilm } from "@/lib/text-corrections"
 import type { SeenFilm } from "./request"
 import { buildFilmIndex, fuseRankings, parseQuestion, searchFilms, type FilmIndex } from "./search"
 import { decodeVector, rankByVector, toUnitVector, type Vector } from "./vectors"
@@ -34,7 +35,7 @@ let catalogue: { readonly index: FilmIndex<Movie>; readonly loadedAt: number } |
 async function getCatalogue(supabase: SupabaseClient): Promise<FilmIndex<Movie>> {
   if (catalogue && Date.now() - catalogue.loadedAt < CATALOGUE_TTL_MS) return catalogue.index
   const { data } = await supabase.from("movies").select("*").order("id")
-  const index = buildFilmIndex((data ?? []) as Movie[])
+  const index = buildFilmIndex(((data ?? []) as Movie[]).map(correctedFilm))
   if (index.entries.length > 0) catalogue = { index, loadedAt: Date.now() }
   return index
 }

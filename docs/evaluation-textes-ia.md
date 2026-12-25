@@ -41,7 +41,7 @@ Les anecdotes de tournage sont le point faible : 3 des 5 erreurs, et une sur cin
 
 Discutables : *Persona* et *Reservoir Dogs* (« pas de grand prix »), *L'Intendant Sansho* (la nouvelle de 1915 est omise), *Intouchables* (record battu en 2014), *Star Wars* (« premier film expérimental »).
 
-Les dix corrections sont dans [`supabase/corrections-textes-ia.sql`](../supabase/corrections-textes-ia.sql). **Elles ne sont pas encore appliquées à la base.**
+Les dix corrections sont dans [`supabase/corrections-textes-ia.sql`](../supabase/corrections-textes-ia.sql). Le site les applique à la lecture (`src/data/text-corrections.json`) ; elles ne sont pas encore écrites en base.
 
 ## Méthode
 

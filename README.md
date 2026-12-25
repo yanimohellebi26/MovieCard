@@ -69,7 +69,7 @@ Les fiches enseignent le cinéma avec des textes écrits par un modèle : leur e
 - **2,6 % d'erreurs confirmées** (5 sur 196, intervalle à 95 % : 0,5 % à 4,8 %), et 5,1 % en comptant les formulations discutables ;
 - 30 autres affirmations restent introuvables, surtout des anecdotes de tournage, qui concentrent aussi 3 des 5 erreurs.
 
-Limites : le premier verdict vient de Gemini et la relecture d'un autre agent IA, sans relecture humaine ; seules les fiches film sont couvertes. Les corrections sont prêtes dans `supabase/corrections-textes-ia.sql` mais pas encore appliquées. Le 25 décembre 2026, toutes les affirmations de prix et de récompenses des 341 films ont été comparées à Wikipédia par un agent IA (`scripts/eval/award-check.json`) : 17 passages sont corrigés dans `supabase/corrections-prix.sql`, pas encore appliqué non plus. Méthode et détail : [docs/evaluation-textes-ia.md](docs/evaluation-textes-ia.md).
+Limites : le premier verdict vient de Gemini et la relecture d'un autre agent IA, sans relecture humaine ; seules les fiches film sont couvertes. Le 25 décembre 2026, toutes les affirmations de prix et de récompenses des 341 films ont aussi été comparées à Wikipédia par un agent IA (`scripts/eval/award-check.json`), ce qui a donné 17 passages à reprendre. Les 27 corrections (`src/data/text-corrections.json`) sont appliquées à la lecture, sur les fiches comme dans ce que reçoit CinéBot ; la base garde les textes d'origine tant que `supabase/corrections-textes-ia.sql` et `supabase/corrections-prix.sql` n'y sont pas exécutés. Les prix cités sur les pages des cinéastes n'ont pas été vérifiés. Méthode et détail : [docs/evaluation-textes-ia.md](docs/evaluation-textes-ia.md).
 
 ## Le moteur de cartes
 

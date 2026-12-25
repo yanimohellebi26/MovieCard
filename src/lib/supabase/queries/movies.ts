@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { isUuid } from "@/lib/api/input"
+import { correctedFilm } from "@/lib/text-corrections"
 import type { Movie } from "@/types"
 
 export interface MovieFilters {
@@ -47,7 +48,7 @@ export async function getMovies(
     .range(from, to)
 
   if (error) throw error
-  return { data: (data ?? []) as Movie[], count: count ?? 0 }
+  return { data: ((data ?? []) as Movie[]).map(correctedFilm), count: count ?? 0 }
 }
 
 export async function countMovies(supabase: SupabaseClient): Promise<number> {
@@ -72,7 +73,7 @@ export async function getMovieById(
     .single()
 
   if (error && error.code !== "PGRST116") throw error
-  return (data as Movie) ?? null
+  return data ? correctedFilm(data as Movie) : null
 }
 
 export async function getMoviesByIds(
@@ -87,7 +88,7 @@ export async function getMoviesByIds(
     .in("id", [...ids])
 
   if (error) throw error
-  return (data ?? []) as Movie[]
+  return ((data ?? []) as Movie[]).map(correctedFilm)
 }
 
 export async function getRandomUnwatchedMovie(
@@ -132,7 +133,7 @@ export async function getRandomUnwatchedMovie(
   if (candidates.length === 0) return null
 
   const index = Math.floor(Math.random() * candidates.length)
-  return candidates[index]
+  return correctedFilm(candidates[index])
 }
 
 export async function searchMovies(
@@ -149,5 +150,5 @@ export async function searchMovies(
     .limit(limit)
 
   if (error) throw error
-  return (data ?? []) as Movie[]
+  return ((data ?? []) as Movie[]).map(correctedFilm)
 }
