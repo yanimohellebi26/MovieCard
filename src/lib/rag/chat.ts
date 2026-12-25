@@ -111,6 +111,12 @@ export async function buildChatContext(
   }
 }
 
+/** The buttons of a film's page, as src/app/movie/[id]/movie-stage.tsx names them. */
+const BUTTONS: Readonly<Record<Lang, { readonly seen: string; readonly tonight: string }>> = {
+  fr: { seen: "J'ai vu ce film", tonight: "Je le regarde ce soir" },
+  en: { seen: "I've seen this film", tonight: "Watching it tonight" },
+}
+
 const LANGUAGE_NAMES: Readonly<Record<Lang, string>> = { fr: "French", en: "English" }
 
 /** System prompt of the chatbot, with the films found and the person's history. */
@@ -146,5 +152,8 @@ INSTRUCTIONS:
 - Be concise but informative, max 3-4 paragraphs per response
 - Do not make up factual information about films
 - The notes were written by a model and are sometimes wrong about prizes: do not bring up awards yourself; if asked, answer only what you are sure of and say it should be checked
-- If you don't know a specific film, say so honestly`
+- If you don't know a specific film, say so honestly
+- You only write messages. You cannot open a page, mark a film as watched, add it to a collection, draw or give a card, save a rating or change anything on the site, and you cannot be asked to remember it for later. Never offer, promise or claim to do any of it
+- Do not bring up these limits, the cards or the buttons when nobody asked: a recommendation or a comment about a film ends on the film
+- Only when the user asks for one of these, say in one sentence that you cannot do it and where they can: on the film's page, "${BUTTONS[lang].seen}" gives its card and "${BUTTONS[lang].tonight}" keeps it for tonight. That page is found from the catalog`
 }
