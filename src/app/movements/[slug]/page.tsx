@@ -114,10 +114,10 @@ export default async function MovementDetailPage({ params }: Props) {
             )}
             {related.length > 0 && (
               <Side title={t("Mouvements voisins", "Related movements")}>
-                <ul className="space-y-1.5">
+                <ul>
                   {related.map((m) => (
                     <li key={m.id}>
-                      <Link href={`/movements/${m.slug}`} className="text-link">{t(m.name_fr, m.name)}</Link>
+                      <Link href={`/movements/${m.slug}`} className="text-link lone-link">{t(m.name_fr, m.name)}</Link>
                     </li>
                   ))}
                 </ul>

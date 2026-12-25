@@ -102,7 +102,7 @@ export async function MovieDossier({ movie, preWatchContext, connections, journe
           )}
           {movie.movement && movementHref && (
             <Side title={t("Mouvement", "Movement")}>
-              <Link href={`/movements/${movementHref}`} className="text-link">{movementLabel(movie.movement, lang)}</Link>
+              <Link href={`/movements/${movementHref}`} className="text-link lone-link">{movementLabel(movie.movement, lang)}</Link>
             </Side>
           )}
           {movie.influences?.length > 0 && (
@@ -133,10 +133,10 @@ export async function MovieDossier({ movie, preWatchContext, connections, journe
           )}
           {journeys.length > 0 && (
             <Side title={t("Dans les parcours", "In these journeys")}>
-              <ul className="space-y-1.5">
+              <ul>
                 {journeys.map((j) => (
                   <li key={j.slug}>
-                    <Link href={`/journeys/${j.slug}`} className="text-link">{t(withAccents(j.title_fr), j.title)}</Link>
+                    <Link href={`/journeys/${j.slug}`} className="text-link lone-link">{t(withAccents(j.title_fr), j.title)}</Link>
                   </li>
                 ))}
               </ul>

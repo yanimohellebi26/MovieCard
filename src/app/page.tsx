@@ -41,7 +41,7 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-            <Link href="/example" className="text-link mt-9 inline-block py-2">
+            <Link href="/example" className="text-link lone-link mt-9">
               {t("Voir une collection d'exemple, déjà commencée", "See an example collection, already under way")}
             </Link>
           </div>

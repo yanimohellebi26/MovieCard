@@ -105,7 +105,7 @@ function Conversation({ question, initial, ready }: ConversationProps) {
         <div className="flex items-baseline justify-between gap-4">
           <h1 className="poster-type text-4xl sm:text-5xl">CinéBot</h1>
           {messages.length > 0 && !isLoading && (
-            <button type="button" onClick={() => show([])} className="text-link cursor-pointer py-2 text-sm">
+            <button type="button" onClick={() => show([])} className="text-link lone-link cursor-pointer text-sm">
               {t("Nouvelle conversation", "New conversation")}
             </button>
           )}

@@ -100,9 +100,9 @@ export default async function DirectorDetailPage({ params }: Props) {
           <div className="space-y-8 text-[0.9375rem]">
             {director.movement_slugs.length > 0 && (
               <Side title={t("Mouvements", "Movements")}>
-                <ul className="space-y-1.5">
+                <ul>
                   {director.movement_slugs.map((s) => (
-                    <li key={s}><Link href={`/movements/${s}`} className="text-link">{movementLabel(s, lang)}</Link></li>
+                    <li key={s}><Link href={`/movements/${s}`} className="text-link lone-link">{movementLabel(s, lang)}</Link></li>
                   ))}
                 </ul>
               </Side>

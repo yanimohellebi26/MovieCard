@@ -9,7 +9,7 @@ function FooterList({ section }: { readonly section: Section }) {
       <ul className="mt-2 flex flex-wrap gap-x-5 text-sm text-muted">
         {section.links.map(({ href, label }) => (
           <li key={href}>
-            <Link href={href} className="inline-block py-1.5 hover:text-foreground hover:underline underline-offset-4">
+            <Link href={href} className="lone-link hover:text-foreground hover:underline underline-offset-4">
               {label}
             </Link>
           </li>
@@ -38,9 +38,9 @@ export async function Footer() {
             "Affiches et photos : TMDB. Ce site utilise l'API de TMDB sans être approuvé ni certifié par TMDB.",
             "Posters and stills: TMDB. This site uses the TMDB API but is not endorsed or certified by TMDB."
           )}{" "}
-          <Link className="text-link inline-block py-1.5" href="/privacy">{t("Vos données", "Your data")}</Link>
+          <Link className="text-link lone-link" href="/privacy">{t("Vos données", "Your data")}</Link>
           {" · "}
-          <a className="text-link inline-block py-1.5" href="https://github.com/yanimohellebi26/MovieCard">
+          <a className="text-link lone-link" href="https://github.com/yanimohellebi26/MovieCard">
             {t("Code source", "Source code")}
           </a>
         </p>

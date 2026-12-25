@@ -34,7 +34,7 @@ export default async function PrivacyPage() {
             )}
           </p>
           <p className="mt-3">
-            <Link href="/profile" className="text-link">{t("Tout effacer", "Erase everything")}</Link>
+            <Link href="/profile" className="text-link lone-link">{t("Tout effacer", "Erase everything")}</Link>
           </p>
         </Part>
         <Part title={t("Quand vous écrivez à CinéBot", "When you write to CinéBot")}>

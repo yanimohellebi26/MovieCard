@@ -58,7 +58,7 @@ export default async function TodayPage() {
                 </p>
               )}
               {film && (
-                <Link href={`/movie/${film.id}`} className="text-link mt-6 inline-block py-1">
+                <Link href={`/movie/${film.id}`} className="text-link lone-link mt-4">
                   {t(`Voir la fiche de ${film.title}`, `Open ${film.title}`)}
                 </Link>
               )}

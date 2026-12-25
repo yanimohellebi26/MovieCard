@@ -19,7 +19,7 @@ export default async function RegisterPage() {
   const signIn = (
     <p className="mt-6 text-[0.9375rem] text-muted">
       {t("Déjà un compte ?", "Already have an account?")}{" "}
-      <Link href="/login" className="text-link inline-block py-2">{t("Se connecter", "Sign in")}</Link>
+      <Link href="/login" className="text-link lone-link">{t("Se connecter", "Sign in")}</Link>
     </p>
   )
 
