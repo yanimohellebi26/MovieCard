@@ -1,37 +1,22 @@
-/**
- * Format a runtime in minutes to "X h XX"
- */
-export function formatRuntime(minutes: number): string {
+import { LOCALES, type Lang } from "@/lib/i18n"
+
+/** 112 → "1 h 52" in French, "1h 52m" in English. */
+export function formatRuntime(minutes: number, lang: Lang): string {
   if (minutes <= 0) return ""
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
+  if (lang === "en") return [h > 0 && `${h}h`, m > 0 && `${m}m`].filter(Boolean).join(" ")
   if (h === 0) return `${m} min`
   if (m === 0) return `${h} h`
   return `${h} h ${m.toString().padStart(2, "0")}`
 }
 
-/**
- * Format a date to French locale string
- */
-export function formatDate(date: Date | string): string {
-  return new Date(date).toLocaleDateString("fr-FR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  })
+/** "25 décembre 2026", "December 25, 2026" */
+export function formatDate(date: Date | string, lang: Lang): string {
+  return new Date(date).toLocaleDateString(LOCALES[lang], { day: "numeric", month: "long", year: "numeric" })
 }
 
-/**
- * Format a number with French locale (space as thousand separator)
- */
-export function formatNumber(n: number): string {
-  return n.toLocaleString("fr-FR")
-}
-
-/**
- * Pluralize a French word (simple: add 's')
- */
-export function pluralize(count: number, singular: string, plural?: string): string {
-  if (count <= 1) return singular
-  return plural ?? `${singular}s`
+/** One decimal: "7,5" in French, "7.5" in English. */
+export function formatMark(mark: number, lang: Lang): string {
+  return mark.toLocaleString(LOCALES[lang], { maximumFractionDigits: 1 })
 }

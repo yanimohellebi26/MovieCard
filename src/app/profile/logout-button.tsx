@@ -3,9 +3,11 @@
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/lib/i18n/client"
 
 export function LogoutButton() {
   const router = useRouter()
+  const { t } = useLanguage()
 
   async function handleLogout() {
     const supabase = createClient()
@@ -16,7 +18,7 @@ export function LogoutButton() {
 
   return (
     <Button variant="secondary" onClick={handleLogout}>
-      Se déconnecter
+      {t("Se déconnecter", "Sign out")}
     </Button>
   )
 }

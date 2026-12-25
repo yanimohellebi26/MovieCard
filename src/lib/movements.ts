@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n"
+
 /**
  * `movies.movement` holds an English name ("Nouvelle Vague"), while the `movements` table,
  * its pages and the badges are keyed by slug ("nouvelle-vague"). This is the only place
@@ -45,6 +47,32 @@ export const MOVEMENT_LABELS: Readonly<Record<string, string>> = {
   "romanian-new-wave": "Nouvelle vague roumaine",
 }
 
+/** English names of the same movements. */
+export const MOVEMENT_LABELS_EN: Readonly<Record<string, string>> = {
+  "silent-era": "Silent era",
+  "german-expressionism": "German Expressionism",
+  "soviet-montage": "Soviet montage",
+  "classic-hollywood": "Classical Hollywood",
+  "film-noir": "Film noir",
+  "neorealism": "Italian neorealism",
+  "japanese-golden-age": "Japanese golden age",
+  "indian-parallel-cinema": "Indian parallel cinema",
+  "british-new-wave": "British New Wave",
+  "nouvelle-vague": "French New Wave",
+  "third-cinema": "Third Cinema",
+  "african-cinema": "African cinema",
+  "iranian-new-wave": "Iranian New Wave",
+  "new-german-cinema": "New German Cinema",
+  "czech-new-wave": "Czech New Wave",
+  "new-hollywood": "New Hollywood",
+  "australian-new-wave": "Australian New Wave",
+  "hong-kong-new-wave": "Hong Kong New Wave",
+  "taiwanese-new-cinema": "Taiwanese New Cinema",
+  "dogme-95": "Dogme 95",
+  "korean-new-wave": "Korean New Wave",
+  "romanian-new-wave": "Romanian New Wave",
+}
+
 /** Slug of a movement given by a film (name or slug), or null when it has no page. */
 export function movementSlug(value: string | null | undefined): string | null {
   if (!value) return null
@@ -57,8 +85,8 @@ export function movementNames(slug: string): string[] {
   return [slug, ...Object.keys(SLUG_BY_NAME).filter((name) => SLUG_BY_NAME[name] === slug)]
 }
 
-export function movementLabel(value: string): string {
-  return MOVEMENT_LABELS[movementSlug(value) ?? ""] ?? value
+export function movementLabel(value: string, lang: Lang): string {
+  return (lang === "fr" ? MOVEMENT_LABELS : MOVEMENT_LABELS_EN)[movementSlug(value) ?? ""] ?? value
 }
 
 /**

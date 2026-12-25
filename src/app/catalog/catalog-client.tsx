@@ -5,6 +5,7 @@ import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
 import { Button } from "@/components/ui/button"
 import { Input, Select } from "@/components/ui/input"
 import type { CatalogueFilm } from "@/lib/catalogue"
+import { useLanguage } from "@/lib/i18n/client"
 import { countryLabel, genreLabel, sortedByLabel } from "@/lib/labels"
 
 type ListedFilm = Pick<
@@ -13,11 +14,11 @@ type ListedFilm = Pick<
 >
 
 const SORTS = {
-  recent: { label: "Plus récents", compare: (a: ListedFilm, b: ListedFilm) => b.number - a.number },
-  old: { label: "Plus anciens", compare: (a: ListedFilm, b: ListedFilm) => a.number - b.number },
-  title: { label: "De A à Z", compare: (a: ListedFilm, b: ListedFilm) => a.title.localeCompare(b.title, "fr") },
+  recent: { label: ["Plus récents", "Newest"], compare: (a: ListedFilm, b: ListedFilm) => b.number - a.number },
+  old: { label: ["Plus anciens", "Oldest"], compare: (a: ListedFilm, b: ListedFilm) => a.number - b.number },
+  title: { label: ["De A à Z", "A to Z"], compare: (a: ListedFilm, b: ListedFilm) => a.title.localeCompare(b.title, "fr") },
   rating: {
-    label: "Meilleure note IMDb",
+    label: ["Meilleure note IMDb", "Best IMDb rating"],
     compare: (a: ListedFilm, b: ListedFilm) => (b.imdb_rating ?? 0) - (a.imdb_rating ?? 0) || a.number - b.number,
   },
 } as const
@@ -31,6 +32,7 @@ const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toL
 const unique = (values: readonly string[]) => [...new Set(values)]
 
 export function CatalogClient({ films }: { readonly films: readonly ListedFilm[] }) {
+  const { lang, t } = useLanguage()
   const [search, setSearch] = useState("")
   const [genre, setGenre] = useState("")
   const [country, setCountry] = useState("")
@@ -49,6 +51,7 @@ export function CatalogClient({ films }: { readonly films: readonly ListedFilm[]
     )
     .toSorted(SORTS[sort].compare)
 
+  const more = Math.min(PAGE_SIZE, found.length - limit)
   const narrowed = Boolean(query || genre || country || decade)
 
   /** Any new choice starts again from the top of the list. */
@@ -70,33 +73,33 @@ export function CatalogClient({ films }: { readonly films: readonly ListedFilm[]
       <div className="grid grid-cols-2 items-end gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <Input
-            label="Titre ou cinéaste"
+            label={t("Titre ou cinéaste", "Title or director")}
             type="search"
             value={search}
             onChange={(e) => choose(setSearch)(e.target.value)}
           />
         </div>
         <Select label="Genre" value={genre} onChange={(e) => choose(setGenre)(e.target.value)}>
-          <option value="">Tous</option>
-          {sortedByLabel(unique(films.flatMap((f) => f.genre)), genreLabel).map((g) => (
-            <option key={g} value={g}>{genreLabel(g)}</option>
+          <option value="">{t("Tous", "All")}</option>
+          {sortedByLabel(unique(films.flatMap((f) => f.genre)), genreLabel, lang).map((g) => (
+            <option key={g} value={g}>{genreLabel(g, lang)}</option>
           ))}
         </Select>
-        <Select label="Pays" value={country} onChange={(e) => choose(setCountry)(e.target.value)}>
-          <option value="">Tous</option>
-          {sortedByLabel(unique(films.flatMap((f) => f.country)), countryLabel).map((c) => (
-            <option key={c} value={c}>{countryLabel(c)}</option>
+        <Select label={t("Pays", "Country")} value={country} onChange={(e) => choose(setCountry)(e.target.value)}>
+          <option value="">{t("Tous", "All")}</option>
+          {sortedByLabel(unique(films.flatMap((f) => f.country)), countryLabel, lang).map((c) => (
+            <option key={c} value={c}>{countryLabel(c, lang)}</option>
           ))}
         </Select>
-        <Select label="Époque" value={decade} onChange={(e) => choose(setDecade)(e.target.value)}>
-          <option value="">Toutes</option>
+        <Select label={t("Époque", "Decade")} value={decade} onChange={(e) => choose(setDecade)(e.target.value)}>
+          <option value="">{t("Toutes", "Any")}</option>
           {Array.from({ length: 11 }, (_, i) => 1920 + i * 10).map((d) => (
-            <option key={d} value={d}>Années {d}</option>
+            <option key={d} value={d}>{t(`Années ${d}`, `${d}s`)}</option>
           ))}
         </Select>
-        <Select label="Ordre" value={sort} onChange={(e) => choose((v) => setSort(v as Sort))(e.target.value)}>
+        <Select label={t("Ordre", "Order")} value={sort} onChange={(e) => choose((v) => setSort(v as Sort))(e.target.value)}>
           {Object.entries(SORTS).map(([key, { label }]) => (
-            <option key={key} value={key}>{label}</option>
+            <option key={key} value={key}>{t<string>(label[0], label[1])}</option>
           ))}
         </Select>
       </div>
@@ -106,13 +109,16 @@ export function CatalogClient({ films }: { readonly films: readonly ListedFilm[]
           {found.length} {found.length > 1 ? "films" : "film"}
         </p>
         {narrowed && (
-          <Button variant="ghost" className="px-0" onClick={clear}>Effacer les filtres</Button>
+          <Button variant="ghost" className="px-0" onClick={clear}>{t("Effacer les filtres", "Clear filters")}</Button>
         )}
       </div>
 
       {found.length === 0 ? (
         <p className="max-w-md pb-24 leading-relaxed">
-          Aucun film du catalogue ne réunit ces critères. Retirez un filtre pour élargir la liste.
+          {t(
+            "Aucun film du catalogue ne réunit ces critères. Retirez un filtre pour élargir la liste.",
+            "No film in the catalog meets all these criteria. Remove a filter to see more."
+          )}
         </p>
       ) : (
         <FilmGrid>
@@ -125,7 +131,7 @@ export function CatalogClient({ films }: { readonly films: readonly ListedFilm[]
       {found.length > limit && (
         <div className="mt-10 text-center">
           <Button variant="secondary" onClick={() => setLimit(limit + PAGE_SIZE)}>
-            Voir {Math.min(PAGE_SIZE, found.length - limit)} films de plus
+            {t(`Voir ${more} films de plus`, `Show ${more} more films`)}
           </Button>
         </div>
       )}

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
+import { isUuid } from "@/lib/api/input"
 import type { Movie } from "@/types"
 
 export interface MovieFilters {
@@ -62,6 +63,8 @@ export async function getMovieById(
   supabase: SupabaseClient,
   id: string
 ): Promise<Movie | null> {
+  // The database answers with an error, not with "no row", when the id is not a UUID.
+  if (!isUuid(id)) return null
   const { data, error } = await supabase
     .from("movies")
     .select("*")

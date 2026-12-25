@@ -1,41 +1,51 @@
 import type { Metadata } from "next"
-import { redirect } from "next/navigation"
+import Link from "next/link"
 import { CardGallery } from "@/components/cards/card-gallery"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
 import { getCatalogue } from "@/lib/catalogue"
-import { isDemoUser } from "@/lib/demo"
-import { getCardsByUser } from "@/lib/supabase/queries/cards"
-import { createClient } from "@/lib/supabase/server"
+import { getLanguage } from "@/lib/i18n/server"
+import { accountJournal } from "@/lib/journal/account"
+import { getAccount } from "@/lib/supabase/account"
 
-export const metadata: Metadata = { title: "Ma collection, MovieCard" }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return { title: t("Ma collection, MovieCard", "My collection, MovieCard") }
+}
 
 export default async function CollectionPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect("/login?redirect=/collection")
-
-  const [cards, films] = await Promise.all([getCardsByUser(supabase, user.id), getCatalogue()])
-  const held = new Set(cards.map((c) => c.movie_id))
+  const [{ t }, { supabase, account }, films] = await Promise.all([getLanguage(), getAccount(), getCatalogue()])
+  const journal = account ? await accountJournal(supabase, account.id) : undefined
 
   return (
     <>
       <SectionNav of="collection" />
       <Page>
-        <PageTitle title="Ma collection">
-          <p>Une carte par film vu. Ouvrez-en une pour la voir en grand et la télécharger.</p>
+        <PageTitle title={t("Ma collection", "My collection")}>
+          <p>
+            {t(
+              "Une carte par film vu. Ouvrez-en une pour la voir en grand et la télécharger.",
+              "One card for each film watched. Open one to see it full size and download it."
+            )}
+          </p>
+          {!account && (
+            <p className="mt-2 text-sm">
+              {t("Elle est gardée sur cet appareil, sans compte.", "It is kept on this device, with no account.")}{" "}
+              <Link href="/profile" className="text-link">{t("Gérer ou effacer", "Manage or erase")}</Link>
+            </p>
+          )}
         </PageTitle>
         {films.length === 0 ? (
-          <Notice title="Le catalogue ne répond pas">
-            <p>Vos cartes ne sont pas perdues. Rechargez la page dans quelques minutes.</p>
+          <Notice title={t("Le catalogue ne répond pas", "The catalog is not responding")}>
+            <p>
+              {t(
+                "Vos cartes ne sont pas perdues. Rechargez la page dans quelques minutes.",
+                "Your cards are not lost. Reload the page in a few minutes."
+              )}
+            </p>
           </Notice>
         ) : (
-          <CardGallery
-            cards={cards}
-            films={films.filter((f) => held.has(f.id))}
-            total={films.length}
-            visitor={isDemoUser(user)}
-          />
+          <CardGallery journal={journal} films={films} />
         )}
       </Page>
     </>

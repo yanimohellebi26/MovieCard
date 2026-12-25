@@ -4,15 +4,16 @@ import { Page } from "@/components/layout/page"
 import { MovieDossier } from "@/components/movie/movie-details"
 import { MovieHeading } from "@/components/movie/movie-heading"
 import { getCatalogue } from "@/lib/catalogue"
-import { isDemoUser } from "@/lib/demo"
+import { getLanguage } from "@/lib/i18n/server"
 import { genreLabel, joinLabels } from "@/lib/labels"
-import { getNextSerialNumber, getUserCardForMovie } from "@/lib/supabase/queries/cards"
+import { getUserCardForMovie } from "@/lib/supabase/queries/cards"
 import { getConnectionsForMovie } from "@/lib/supabase/queries/connections"
 import { getMovieById, getMoviesByIds } from "@/lib/supabase/queries/movies"
 import { getUserMovie } from "@/lib/supabase/queries/user-movies"
+import { getAccount } from "@/lib/supabase/account"
 import { createClient } from "@/lib/supabase/server"
 import type { FilmConnection, PreWatchContext } from "@/types"
-import { MovieStage } from "./movie-stage"
+import { MovieStage, type StageEntry } from "./movie-stage"
 
 interface MoviePageProps {
   params: Promise<{ id: string }>
@@ -20,12 +21,16 @@ interface MoviePageProps {
 
 export async function generateMetadata({ params }: MoviePageProps): Promise<Metadata> {
   const { id } = await params
-  const supabase = await createClient()
-  const movie = await getMovieById(supabase, id)
-  if (!movie) return { title: "Film introuvable, MovieCard" }
+  const { lang, t } = await getLanguage()
+  const movie = await getMovieById(await createClient(), id)
+  if (!movie) return { title: t("Film introuvable, MovieCard", "Film not found, MovieCard") }
 
   const title = `${movie.title} (${movie.year}), MovieCard`
-  const description = `${movie.title} de ${movie.director}, ${movie.year}. ${joinLabels(movie.genre ?? [], genreLabel)}. À voir avant et après la séance.`
+  const genres = joinLabels(movie.genre ?? [], genreLabel, lang)
+  const description = t(
+    `${movie.title} de ${movie.director}, ${movie.year}. ${genres}. À lire avant et après la séance.`,
+    `${movie.title} by ${movie.director}, ${movie.year}. ${genres}. What to know before watching it, and its card.`
+  )
 
   return {
     title,
@@ -47,19 +52,16 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
 
 export default async function MoviePage({ params }: MoviePageProps) {
   const { id } = await params
-  const supabase = await createClient()
+  const { supabase, account } = await getAccount()
 
   const movie = await getMovieById(supabase, id)
   if (!movie) notFound()
 
-  const { data: { user } } = await supabase.auth.getUser()
-  const visitor = isDemoUser(user)
 
-  const [films, userMovie, ownedCard, nextSerial, links, director, steps] = await Promise.all([
+  const [films, userMovie, ownedCard, links, director, steps] = await Promise.all([
     getCatalogue(),
-    user ? getUserMovie(supabase, user.id, movie.id) : null,
-    user ? getUserCardForMovie(supabase, user.id, movie.id) : null,
-    visitor ? getNextSerialNumber(supabase) : null,
+    account ? getUserMovie(supabase, account.id, movie.id) : null,
+    account ? getUserCardForMovie(supabase, account.id, movie.id) : null,
     getConnectionsForMovie(supabase, movie.id).catch(() => [] as FilmConnection[]),
     supabase.from("directors").select("slug").eq("name", movie.director).maybeSingle(),
     supabase.from("journey_steps").select("journey_id").eq("movie_id", movie.id),
@@ -71,7 +73,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
 
   const [linkedMovies, journeys] = await Promise.all([
     linkedIds.length > 0 ? getMoviesByIds(supabase, linkedIds) : [],
-    journeyIds.length > 0 ? supabase.from("journeys").select("slug, title_fr").in("id", journeyIds) : { data: [] },
+    journeyIds.length > 0 ? supabase.from("journeys").select("slug, title, title_fr").in("id", journeyIds) : { data: [] },
   ])
   const linkedById = new Map(linkedMovies.map((m) => [m.id, m]))
   const connections = links.flatMap((connection) => {
@@ -82,6 +84,19 @@ export default async function MoviePage({ params }: MoviePageProps) {
   // Added after the generated types: see supabase/migrations
   const preWatchContext = (movie as unknown as { pre_watch_context?: PreWatchContext | null }).pre_watch_context ?? null
   const film = films.find((f) => f.id === movie.id)
+  const accountEntry: StageEntry | null =
+    userMovie && userMovie.status !== "suggested"
+      ? {
+          status: userMovie.status,
+          rating: userMovie.rating,
+          card: ownedCard && {
+            seed: ownedCard.seed,
+            rarity: ownedCard.rarity,
+            serial: ownedCard.serial_number,
+            createdAt: ownedCard.created_at,
+          },
+        }
+      : null
 
   return (
     <Page>
@@ -99,23 +114,20 @@ export default async function MoviePage({ params }: MoviePageProps) {
           backdrop_url: movie.backdrop_url,
           movement: movie.movement,
           imdb_rating: movie.imdb_rating,
+          language: movie.language,
           number: film?.number ?? 1,
         }}
         total={films.length || 1}
-        ownedCard={ownedCard}
-        status={userMovie?.status ?? null}
-        rated={Boolean(userMovie?.rating)}
-        signedIn={user !== null}
-        visitorSerial={nextSerial}
+        accountEntry={account ? accountEntry : undefined}
       >
-        <MovieHeading movie={movie} directorSlug={director.data?.slug ?? null} userRating={userMovie?.rating ?? null} />
+        <MovieHeading movie={movie} directorSlug={director.data?.slug ?? null} />
       </MovieStage>
 
       <MovieDossier
         movie={movie}
         preWatchContext={preWatchContext}
         connections={connections}
-        journeys={(journeys.data ?? []) as { slug: string; title_fr: string }[]}
+        journeys={(journeys.data ?? []) as { slug: string; title: string; title_fr: string }[]}
       />
     </Page>
   )

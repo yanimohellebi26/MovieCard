@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { seedMovies } from "@/data/seed-movies"
 import { BADGES, type UserStats } from "@/lib/achievements/definitions"
-import { MOVEMENT_LABELS, movementLabel, movementNames, movementSlug, withoutOpeningCheer } from "./movements"
+import { MOVEMENT_LABELS, MOVEMENT_LABELS_EN, movementLabel, movementNames, movementSlug, withoutOpeningCheer } from "./movements"
 
 const usedByFilms = [...new Set(seedMovies.flatMap((m) => (m.movement ? [m.movement] : [])))]
 
@@ -16,7 +16,12 @@ describe("movements", () => {
     expect(MOVEMENT_LABELS).toHaveProperty(slug!)
     // The page asks the database for these values: the film's own must be one of them.
     expect(movementNames(slug!)).toContain(name)
-    expect(movementLabel(name)).toBe(MOVEMENT_LABELS[slug!])
+    expect(movementLabel(name, "fr")).toBe(MOVEMENT_LABELS[slug!])
+    expect(movementLabel(name, "en")).toBe(MOVEMENT_LABELS_EN[slug!])
+  })
+
+  it("names every movement in both languages", () => {
+    expect(Object.keys(MOVEMENT_LABELS_EN).sort()).toEqual(Object.keys(MOVEMENT_LABELS).sort())
   })
 
   it("accepts a slug and rejects an unknown movement", () => {

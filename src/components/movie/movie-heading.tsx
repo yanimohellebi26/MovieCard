@@ -1,21 +1,24 @@
 import Link from "next/link"
+import { getLanguage } from "@/lib/i18n/server"
 import { countryLabel, genreLabel, joinLabels } from "@/lib/labels"
-import { formatRuntime } from "@/lib/utils/format"
+import { formatMark, formatRuntime } from "@/lib/utils/format"
 import type { Movie } from "@/types"
 
 interface MovieHeadingProps {
   readonly movie: Movie
   readonly directorSlug: string | null
-  readonly userRating: number | null
 }
 
-export function MovieHeading({ movie, directorSlug, userRating }: MovieHeadingProps) {
+export async function MovieHeading({ movie, directorSlug }: MovieHeadingProps) {
+  const { lang, t } = await getLanguage()
   const rows: readonly [string, string | null][] = [
-    ["Genre", joinLabels(movie.genre, genreLabel)],
-    ["Pays", joinLabels(movie.country, countryLabel)],
-    ["Durée", movie.runtime ? formatRuntime(movie.runtime) : null],
-    ["Note IMDb", movie.imdb_rating ? `${String(movie.imdb_rating).replace(".", ",")} sur 10` : null],
-    ["Votre note", userRating ? `${userRating} sur 10` : null],
+    ["Genre", joinLabels(movie.genre, genreLabel, lang)],
+    [t("Pays", "Country"), joinLabels(movie.country, countryLabel, lang)],
+    [t("Durée", "Length"), movie.runtime ? formatRuntime(movie.runtime, lang) : null],
+    [
+      t("Note IMDb", "IMDb rating"),
+      movie.imdb_rating ? t(`${formatMark(movie.imdb_rating, lang)} sur 10`, `${formatMark(movie.imdb_rating, lang)} out of 10`) : null,
+    ],
   ]
 
   return (

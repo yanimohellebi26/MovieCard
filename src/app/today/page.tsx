@@ -2,51 +2,63 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
+import { FrenchNote } from "@/components/ui/french-note"
 import { getCatalogue } from "@/lib/catalogue"
+import { LOCALES } from "@/lib/i18n"
+import { getLanguage } from "@/lib/i18n/server"
 import { getTodayFact } from "@/lib/supabase/queries/daily-facts"
 import { createClient } from "@/lib/supabase/server"
 import { tmdbImage } from "@/lib/tmdb/image"
 import type { FactType } from "@/types"
 
-export const metadata: Metadata = {
-  title: "Aujourd'hui dans le cinéma, MovieCard",
-  description: "Un fait de l'histoire du cinéma, à la date du jour.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return {
+    title: t("Aujourd'hui dans le cinéma, MovieCard", "Today in cinema, MovieCard"),
+    description: t(
+      "Un fait de l'histoire du cinéma, à la date du jour.",
+      "A fact from the history of cinema, for today's date."
+    ),
+  }
 }
 
-const FACT_LABELS: Record<FactType, string> = {
-  release: "Sortie de film",
-  birthday: "Naissance",
-  award: "Récompense",
-  event: "Événement",
-  death: "Disparition",
+const FACT_LABELS: Record<FactType, readonly [fr: string, en: string]> = {
+  release: ["Sortie de film", "Film release"],
+  birthday: ["Naissance", "Birth"],
+  award: ["Récompense", "Award"],
+  event: ["Événement", "Event"],
+  death: ["Disparition", "Death"],
 }
 
 export default async function TodayPage() {
+  const { lang, t } = await getLanguage()
   const fact = await getTodayFact(await createClient()).catch(() => null)
+  const label = fact ? t<string>(FACT_LABELS[fact.fact_type][0], FACT_LABELS[fact.fact_type][1]) : ""
   const film = fact?.related_movie_id
     ? (await getCatalogue()).find((f) => f.id === fact.related_movie_id)
     : undefined
-  const date = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long" })
+  const date = new Date().toLocaleDateString(LOCALES[lang], { day: "numeric", month: "long" })
 
   return (
     <>
       <SectionNav of="learn" />
       <Page>
-        <PageTitle title={`Un ${date} dans le cinéma`} />
+        <PageTitle title={t(`Un ${date} dans le cinéma`, `${date} in cinema`)} />
         {fact ? (
           <div className="sheet grid max-w-4xl gap-8 p-6 sm:p-10 md:grid-cols-[1fr_11rem]">
             <div>
-              <p className="poster-type text-6xl">{fact.year_event ?? FACT_LABELS[fact.fact_type]}</p>
-              {fact.year_event && <p className="mt-1 text-sm text-muted">{FACT_LABELS[fact.fact_type]}</p>}
-              <p className="mt-5 max-w-xl text-lg leading-relaxed">{fact.fact_text}</p>
+              <p className="poster-type text-6xl">{fact.year_event ?? label}</p>
+              {fact.year_event && <p className="mt-1 text-sm text-muted">{label}</p>}
+              {lang === "en" && <div className="mt-5"><FrenchNote>This fact is in French for now.</FrenchNote></div>}
+              <p lang="fr" className="mt-5 max-w-xl text-lg leading-relaxed">{fact.fact_text}</p>
               {(fact.related_director || fact.source) && (
                 <p className="mt-4 text-sm text-muted">
-                  {[fact.related_director, fact.source && `Source : ${fact.source}`].filter(Boolean).join(". ")}
+                  {[fact.related_director, fact.source && t(`Source : ${fact.source}`, `Source: ${fact.source}`)].filter(Boolean).join(". ")}
                 </p>
               )}
               {film && (
                 <Link href={`/movie/${film.id}`} className="text-link mt-6 inline-block py-1">
-                  Voir la fiche de {film.title}
+                  {t(`Voir la fiche de ${film.title}`, `Open ${film.title}`)}
                 </Link>
               )}
             </div>
@@ -55,10 +67,12 @@ export default async function TodayPage() {
             )}
           </div>
         ) : (
-          <Notice title="Rien de noté à cette date">
+          <Notice title={t("Rien de noté à cette date", "Nothing noted for this date")}>
             <p>
-              Le calendrier ne couvre pas encore tous les jours. La{" "}
-              <Link href="/timeline" className="text-link">frise</Link> montre tout le catalogue, année par année.
+              {t("Le calendrier ne couvre pas encore tous les jours.", "The calendar does not cover every day yet.")}{" "}
+              <Link href="/timeline" className="text-link">
+                {t("Voir la frise du catalogue, année par année", "See the timeline of the catalog, year by year")}
+              </Link>
             </p>
           </Notice>
         )}

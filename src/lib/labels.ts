@@ -1,3 +1,5 @@
+import { LOCALES, type Lang } from "@/lib/i18n"
+
 /** French labels for values stored in English in the catalogue. */
 export const GENRE_LABELS: Readonly<Record<string, string>> = {
   Action: "Action",
@@ -69,26 +71,52 @@ export const COUNTRY_LABELS: Readonly<Record<string, string>> = {
   Vietnam: "Viêt Nam",
 }
 
-export const genreLabel = (genre: string): string => GENRE_LABELS[genre] ?? genre
-export const countryLabel = (country: string): string => COUNTRY_LABELS[country] ?? country
+type Label = (value: string, lang: Lang) => string
+
+export const genreLabel: Label = (genre, lang) => (lang === "fr" ? (GENRE_LABELS[genre] ?? genre) : genre)
+export const countryLabel: Label = (country, lang) => (lang === "fr" ? (COUNTRY_LABELS[country] ?? country) : country)
+
+/** `directors.nationality` is stored in French, in the gender of the person: matched by its stem. */
+const NATIONALITIES_EN: readonly (readonly [stem: string, english: string])[] = [
+  ["américain", "American"], ["français", "French"], ["britannique", "British"], ["japonais", "Japanese"],
+  ["italien", "Italian"], ["indien", "Indian"], ["allemand", "German"], ["espagnol", "Spanish"], ["russe", "Russian"],
+  ["chinois", "Chinese"], ["suédois", "Swedish"], ["polonais", "Polish"], ["mexicain", "Mexican"],
+  ["iranien", "Iranian"], ["taïwanais", "Taiwanese"], ["hongrois", "Hungarian"], ["brésilien", "Brazilian"],
+  ["sud-coréen", "South Korean"], ["coréen du sud", "South Korean"], ["autrichien", "Austrian"], ["danois", "Danish"],
+  ["australien", "Australian"], ["sénégalais", "Senegalese"], ["soviétique", "Soviet"], ["argentin", "Argentine"],
+  ["tchèque", "Czech"], ["hongkong", "Hong Kong"], ["hong kong", "Hong Kong"], ["grec", "Greek"],
+  ["canadien", "Canadian"], ["finlandais", "Finnish"], ["néo-zélandais", "New Zealander"], ["turc", "Turkish"],
+  ["turque", "Turkish"], ["mauritanien", "Mauritanian"], ["thaïlandais", "Thai"], ["colombien", "Colombian"],
+  ["roumain", "Romanian"], ["bosnien", "Bosnian"], ["sud-africain", "South African"], ["nigérian", "Nigerian"],
+  ["islandais", "Icelandic"], ["belge", "Belgian"], ["philippin", "Filipino"], ["libanais", "Lebanese"],
+  ["irlandais", "Irish"], ["franco-vietnamien", "French-Vietnamese"],
+]
+
+export const nationalityLabel: Label = (value, lang) => {
+  if (lang === "fr") return value
+  const folded = value.toLowerCase()
+  return NATIONALITIES_EN.find(([stem]) => folded.startsWith(stem))?.[1] ?? value
+}
 
 /** "Italie, Algérie" */
-export const joinLabels = (values: readonly string[], label: (value: string) => string): string =>
-  values.map(label).join(", ")
+export const joinLabels = (values: readonly string[], label: Label, lang: Lang): string =>
+  values.map((value) => label(value, lang)).join(", ")
 
-/** Options of a filter, sorted by their French label. */
-export function sortedByLabel(values: readonly string[], label: (value: string) => string): string[] {
-  return [...values].sort((a, b) => label(a).localeCompare(label(b), "fr"))
+/** Options of a filter, sorted by their label. */
+export function sortedByLabel(values: readonly string[], label: Label, lang: Lang): string[] {
+  return [...values].sort((a, b) => label(a, lang).localeCompare(label(b, lang), LOCALES[lang]))
 }
 
 /** "1967-1980" → "1967–1980", "1998-present" → "depuis 1998" */
-export function periodLabel(period: string): string {
+export function periodLabel(period: string, lang: Lang): string {
   const open = /^(\d{4})-present$/.exec(period)
-  return open ? `depuis ${open[1]}` : period.replace("-", "\u2013")
+  if (open) return lang === "fr" ? `depuis ${open[1]}` : `since ${open[1]}`
+  return period.replace("-", "\u2013")
 }
 
+/** Names of the levels of difficulty, in French then in English. */
 export const DIFFICULTY_LABELS = {
-  beginner: "Débutant",
-  intermediate: "Intermédiaire",
-  advanced: "Avancé",
+  beginner: ["Débutant", "Beginner"],
+  intermediate: ["Intermédiaire", "Intermediate"],
+  advanced: ["Avancé", "Advanced"],
 } as const

@@ -3,18 +3,17 @@
 import { useRef, useState } from "react"
 import { toPng } from "html-to-image"
 import { Button } from "@/components/ui/button"
-import type { CatalogueFilm } from "@/lib/catalogue"
-import type { Card } from "@/types"
+import { useLanguage } from "@/lib/i18n/client"
+import type { HeldCard } from "./card-gallery"
 import { LobbyCard } from "./lobby-card"
 
-interface CardExportProps {
-  readonly card: Card
-  readonly film: CatalogueFilm
+interface CardExportProps extends HeldCard {
   readonly total: number
 }
 
 /** Saves the card as a 2100 × 1650 image, the 14 × 11 format of a lobby card. */
 export function CardExport({ card, film, total }: CardExportProps) {
+  const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<"idle" | "working" | "failed">("idle")
 
@@ -46,17 +45,20 @@ export function CardExport({ card, film, total }: CardExportProps) {
             rarity={card.rarity}
             number={film.number}
             total={total}
-            serial={card.serial_number}
+            serial={card.serial}
             large
           />
         </div>
       </div>
       <Button onClick={handleExport} loading={state === "working"}>
-        {state === "working" ? "Préparation…" : "Télécharger l'image"}
+        {state === "working" ? t("Préparation…", "Preparing…") : t("Télécharger l'image", "Download the image")}
       </Button>
       {state === "failed" && (
         <p role="alert" className="w-full text-sm text-error">
-          L&apos;image n&apos;a pas pu être préparée. Vérifiez la connexion et réessayez.
+          {t(
+            "L'image n'a pas pu être préparée. Vérifiez la connexion et réessayez.",
+            "The image could not be prepared. Check your connection and try again."
+          )}
         </p>
       )}
     </>

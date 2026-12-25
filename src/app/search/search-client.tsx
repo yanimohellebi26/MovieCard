@@ -5,8 +5,9 @@ import { useSearchParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import { createClient } from "@/lib/supabase/client"
+import { useLanguage } from "@/lib/i18n/client"
 import { withAccents } from "@/lib/accents"
-import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
+import { joinLabels, nationalityLabel, periodLabel } from "@/lib/labels"
 
 interface SearchResult {
   readonly type: "movie" | "director" | "movement" | "glossary" | "journey"
@@ -17,14 +18,15 @@ interface SearchResult {
 }
 
 const TYPES = [
-  { type: "movie", label: "Films" },
-  { type: "director", label: "Réalisateurs" },
-  { type: "movement", label: "Mouvements" },
-  { type: "glossary", label: "Glossaire" },
-  { type: "journey", label: "Parcours" },
+  { type: "movie", fr: "Films", en: "Films" },
+  { type: "director", fr: "Réalisateurs", en: "Directors" },
+  { type: "movement", fr: "Mouvements", en: "Movements" },
+  { type: "glossary", fr: "Glossaire", en: "Glossary" },
+  { type: "journey", fr: "Parcours", en: "Journeys" },
 ] as const
 
 export function SearchClient() {
+  const { lang, t } = useLanguage()
   const searchParams = useSearchParams()
   const router = useRouter()
   const initialQuery = searchParams.get("q") ?? ""
@@ -82,7 +84,7 @@ export function SearchClient() {
         type: "director",
         id: d.id,
         title: d.name,
-        subtitle: joinLabels((d.nationality as string[]) ?? [], countryLabel),
+        subtitle: joinLabels((d.nationality as string[]) ?? [], nationalityLabel, lang),
         href: `/directors/${d.slug}`,
       })
     }
@@ -91,8 +93,8 @@ export function SearchClient() {
       searchResults.push({
         type: "movement",
         id: m.id,
-        title: m.name_fr,
-        subtitle: periodLabel(m.period),
+        title: t(m.name_fr, m.name),
+        subtitle: periodLabel(m.period, lang),
         href: `/movements/${m.slug}`,
       })
     }
@@ -101,9 +103,9 @@ export function SearchClient() {
       searchResults.push({
         type: "glossary",
         id: g.id,
-        title: g.term_fr,
-        subtitle: "Terme du glossaire",
-        href: `/glossary?search=${encodeURIComponent(g.term_fr)}`,
+        title: t(g.term_fr, g.term),
+        subtitle: t("Terme du glossaire", "Glossary term"),
+        href: `/glossary?search=${encodeURIComponent(t(g.term_fr, g.term))}`,
       })
     }
 
@@ -111,15 +113,16 @@ export function SearchClient() {
       searchResults.push({
         type: "journey",
         id: j.id,
-        title: withAccents(j.title_fr),
-        subtitle: "Parcours",
+        title: t(withAccents(j.title_fr), j.title),
+        subtitle: t("Parcours", "Journey"),
         href: `/journeys/${j.slug}`,
       })
     }
 
     setResults(searchResults)
     setLoading(false)
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` follows `lang`
+  }, [lang])
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current)
@@ -138,7 +141,7 @@ export function SearchClient() {
   return (
     <>
       <Input
-        label="Un film, un nom, un mouvement, un terme"
+        label={t("Un film, un nom, un mouvement, un terme", "A film, a name, a movement, a term")}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -147,21 +150,24 @@ export function SearchClient() {
 
       <div className="mt-8" aria-live="polite">
         {loading ? (
-          <p className="text-muted">Recherche…</p>
+          <p className="text-muted">{t("Recherche…", "Searching…")}</p>
         ) : query.length < 2 ? (
-          <p className="text-muted">Tapez au moins deux lettres.</p>
+          <p className="text-muted">{t("Tapez au moins deux lettres.", "Type at least two letters.")}</p>
         ) : results.length === 0 ? (
           <p className="text-muted">
-            Aucun résultat pour « {query} ». Essayez le titre original, ou seulement le nom de famille.
+            {t(
+              `Aucun résultat pour « ${query} ». Essayez le titre original, ou seulement le nom de famille.`,
+              `Nothing found for “${query}”. Try the original title, or only the last name.`
+            )}
           </p>
         ) : (
           <div className="space-y-10">
-            {TYPES.map(({ type, label }) => {
+            {TYPES.map(({ type, fr, en }) => {
               const items = results.filter((r) => r.type === type)
               if (items.length === 0) return null
               return (
                 <section key={type}>
-                  <h2 className="poster-type mb-2 text-3xl">{label}</h2>
+                  <h2 className="poster-type mb-2 text-3xl">{t<string>(fr, en)}</h2>
                   <ul>
                     {items.map((item) => (
                       <li key={item.id} className="border-t border-rule">

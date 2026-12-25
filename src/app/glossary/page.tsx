@@ -1,13 +1,21 @@
 import type { Metadata } from "next"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
+import { FrenchNote } from "@/components/ui/french-note"
+import { getLanguage } from "@/lib/i18n/server"
 import { getGlossaryTerms } from "@/lib/supabase/queries/glossary"
 import { createClient } from "@/lib/supabase/server"
 import { GlossaryClient } from "./glossary-client"
 
-export const metadata: Metadata = {
-  title: "Glossaire du cinéma, MovieCard",
-  description: "Le vocabulaire du cinéma expliqué avec des exemples.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return {
+    title: t("Glossaire du cinéma, MovieCard", "Film glossary, MovieCard"),
+    description: t(
+      "Le vocabulaire du cinéma expliqué avec des exemples.",
+      "The vocabulary of cinema, explained with examples."
+    ),
+  }
 }
 
 interface GlossaryPageProps {
@@ -15,21 +23,36 @@ interface GlossaryPageProps {
 }
 
 export default async function GlossaryPage({ searchParams }: GlossaryPageProps) {
-  const { search } = await searchParams
+  const [{ t }, { search }] = await Promise.all([getLanguage(), searchParams])
   const terms = await getGlossaryTerms(await createClient()).catch(() => [])
 
   return (
     <>
       <SectionNav of="learn" />
       <Page>
-        <PageTitle title="Glossaire">
+        <PageTitle title={t("Glossaire", "Glossary")}>
           {terms.length > 0 && (
-            <p>{terms.length} termes de cadrage, de montage, de son et de récit, chacun avec un exemple.</p>
+            <p>
+              {t(
+                `${terms.length} termes de cadrage, de montage, de son et de récit, chacun avec un exemple.`,
+                `${terms.length} terms about framing, editing, sound and storytelling, each with an example.`
+              )}
+            </p>
           )}
+          <div className="mt-4">
+            <FrenchNote question="Explain three film terms every beginner should know, with an example for each.">
+              The definitions are in French for now.
+            </FrenchNote>
+          </div>
         </PageTitle>
         {terms.length === 0 ? (
-          <Notice title="Glossaire indisponible">
-            <p>La base ne répond pas pour l&apos;instant. Rechargez la page dans quelques minutes.</p>
+          <Notice title={t("Glossaire indisponible", "Glossary unavailable")}>
+            <p>
+              {t(
+                "La base ne répond pas pour l'instant. Rechargez la page dans quelques minutes.",
+                "The database is not responding right now. Reload the page in a few minutes."
+              )}
+            </p>
           </Notice>
         ) : (
           <GlossaryClient terms={terms} initialSearch={typeof search === "string" ? search : ""} />

@@ -1,58 +1,35 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { createClient } from "@/lib/supabase/server"
-import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo"
-import { getUserMovie } from "@/lib/supabase/queries/user-movies"
-import { getUserCardForMovie, createCard, getNextSerialNumber } from "@/lib/supabase/queries/cards"
+import { isUuid, readObject, refuse } from "@/lib/api/input"
 import { generateCardTraits } from "@/lib/card-engine/generator"
+import { requestLanguage } from "@/lib/i18n/server"
+import { getAccount } from "@/lib/supabase/account"
+import { createCard, getNextSerialNumber, getUserCardForMovie } from "@/lib/supabase/queries/cards"
+import { getUserMovie } from "@/lib/supabase/queries/user-movies"
 
 export async function POST(request: NextRequest) {
-  const supabase = await createClient()
+  const { t } = requestLanguage(request)
+  const { supabase, account } = await getAccount()
+  if (!account) return refuse(401, t("Connectez-vous d'abord.", "Sign in first."))
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const movieId = (await readObject(request))?.movieId
+  if (!isUuid(movieId)) return refuse(400, t("Il faut un film valide.", "A valid film is needed."))
 
-  if (!user) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  const userMovie = await getUserMovie(supabase, account.id, movieId)
+  if (userMovie?.status !== "watched") {
+    return refuse(403, t("Il faut avoir vu ce film pour obtenir sa carte.", "You need to have seen this film to get its card."))
   }
 
-  if (isDemoUser(user)) {
-    return demoReadOnlyResponse()
-  }
+  const existing = await getUserCardForMovie(supabase, account.id, movieId)
+  if (existing) return NextResponse.json({ card: existing })
 
-  const { movieId } = (await request.json()) as { movieId: string }
-
-  if (!movieId) {
-    return NextResponse.json({ error: "movieId requis" }, { status: 400 })
-  }
-
-  // Verify the user has watched this movie
-  const userMovie = await getUserMovie(supabase, user.id, movieId)
-  if (!userMovie || userMovie.status !== "watched") {
-    return NextResponse.json(
-      { error: "Il faut avoir vu ce film pour obtenir sa carte" },
-      { status: 403 }
-    )
-  }
-
-  // Check if a card already exists
-  const existing = await getUserCardForMovie(supabase, user.id, movieId)
-  if (existing) {
-    return NextResponse.json({ card: existing })
-  }
-
-  // Generate the card
-  const generated = generateCardTraits(user.id, movieId, Date.now())
-  const serialNumber = await getNextSerialNumber(supabase)
-
+  const generated = generateCardTraits(account.id, movieId, Date.now())
   const card = await createCard(supabase, {
-    user_id: user.id,
+    user_id: account.id,
     movie_id: movieId,
     seed: generated.seed,
-    serial_number: serialNumber,
+    serial_number: await getNextSerialNumber(supabase),
     rarity: generated.rarity,
     traits: { ...generated.traits },
   })
-
   return NextResponse.json({ card, created: true })
 }

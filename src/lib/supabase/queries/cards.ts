@@ -1,6 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Card, Rarity } from "@/types"
-import { DEMO_USER_ID, shiftDemoCard } from "@/lib/demo"
 
 export interface CardFilters {
   readonly rarity?: Rarity
@@ -26,17 +25,7 @@ export async function getCardsByUser(
 
   const { data, error } = await query.order("created_at", { ascending: false })
   if (error) throw error
-  const cards = (data ?? []) as Card[]
-  if (userId !== DEMO_USER_ID || cards.length === 0) return cards
-
-  // Visitor: same date shift as the films, from the day the account was filled.
-  const { data: seeded } = await supabase
-    .from("user_movies")
-    .select("created_at")
-    .eq("user_id", userId)
-    .limit(1)
-    .single()
-  return seeded ? cards.map((card) => shiftDemoCard(card, seeded.created_at)) : cards
+  return (data ?? []) as Card[]
 }
 
 export async function getCardById(
@@ -88,34 +77,6 @@ export async function getNextSerialNumber(
 
   if (!data || data.length === 0) return 1
   return data[0].serial_number + 1
-}
-
-export async function countCardsByRarity(
-  supabase: SupabaseClient,
-  userId: string
-): Promise<Record<Rarity, number>> {
-  const { data, error } = await supabase
-    .from("cards")
-    .select("rarity")
-    .eq("user_id", userId)
-
-  if (error) throw error
-
-  const counts: Record<string, number> = {
-    common: 0,
-    uncommon: 0,
-    rare: 0,
-    epic: 0,
-    legendary: 0,
-  }
-
-  for (const row of data ?? []) {
-    if (row.rarity in counts) {
-      counts[row.rarity] += 1
-    }
-  }
-
-  return counts as Record<Rarity, number>
 }
 
 export async function getUserCardForMovie(

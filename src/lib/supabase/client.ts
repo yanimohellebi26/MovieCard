@@ -9,7 +9,7 @@ const isConfigured =
 export function createClient() {
   if (!isConfigured) {
     throw new Error(
-      "Supabase n'est pas configuré. Ajoutez NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_ANON_KEY dans .env.local"
+      "Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local"
     )
   }
   return createBrowserClient(supabaseUrl, supabaseKey);

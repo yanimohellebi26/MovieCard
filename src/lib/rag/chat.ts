@@ -1,7 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { Movie } from "@/types"
 import filmEmbeddings from "@/data/film-embeddings.json"
-import { countryLabel, genreLabel, joinLabels } from "@/lib/labels"
+import type { Lang } from "@/lib/i18n"
+import type { SeenFilm } from "./request"
 import { buildFilmIndex, fuseRankings, parseQuestion, searchFilms, type FilmIndex } from "./search"
 import { decodeVector, rankByVector, toUnitVector, type Vector } from "./vectors"
 
@@ -87,81 +88,62 @@ export async function retrieveFilms(
   return results.length > 0 ? results : sample(candidates, FALLBACK_RESULTS)
 }
 
-/**
- * Build context for the chatbot from the user's history (most recent first) and a search
- * in the catalogue.
- */
+/** Context for the answer: the films seen (most recent first) and a search in the catalogue. */
 export async function buildChatContext(
   supabase: SupabaseClient,
-  userId: string,
+  history: readonly SeenFilm[],
   userMessage: string,
   embed?: EmbedQuestion
 ): Promise<ChatContext> {
-  const [{ data: userMovies }, index] = await Promise.all([
-    supabase
-      .from("user_movies")
-      .select("movie_id, rating")
-      .eq("user_id", userId)
-      .eq("status", "watched")
-      .order("watched_at", { ascending: false, nullsFirst: false }),
-    getCatalogue(supabase),
-  ])
-
+  const index = await getCatalogue(supabase)
   const byId = new Map(index.entries.map(({ film }) => [film.id, film]))
-  const history = (userMovies ?? []) as { movie_id: string; rating: number | null }[]
-  const watched = history.flatMap((um) => byId.get(um.movie_id) ?? [])
+  const watched = history.flatMap((seen) => byId.get(seen.id) ?? [])
 
   return {
     relevantMovies: await retrieveFilms(index, userMessage, watched, embed),
     watchedMovieTitles: watched.map((m) => `${m.title} (${m.year}) - ${m.director}`),
     favoriteMovies: history
-      .filter((um) => (um.rating ?? 0) >= 8)
-      .flatMap((um) => byId.get(um.movie_id) ?? [])
+      .filter((seen) => (seen.rating ?? 0) >= 8)
+      .flatMap((seen) => byId.get(seen.id) ?? [])
       .map((m) => `${m.title} (${m.year})`),
-    totalWatched: history.length,
+    totalWatched: watched.length,
   }
 }
 
-/**
- * Build the system prompt for the chatbot with RAG context injected.
- */
-export function buildSystemPrompt(context: ChatContext): string {
+const LANGUAGE_NAMES: Readonly<Record<Lang, string>> = { fr: "French", en: "English" }
+
+/** System prompt of the chatbot, with the films found and the person's history. */
+export function buildSystemPrompt(context: ChatContext, lang: Lang): string {
   const movieDescriptions = context.relevantMovies
     .map(
       (m) =>
-        `- "${m.title}" (${m.year}) by ${m.director} [${joinLabels(m.country, countryLabel)}], ${joinLabels(m.genre, genreLabel)}${m.synopsis ? `\n  Synopsis: ${m.synopsis.slice(0, 200)}...` : ""}${m.cultural_note ? `\n  Cultural note: ${m.cultural_note.slice(0, 200)}...` : ""}`
+        `- "${m.title}" (${m.year}) by ${m.director} [${m.country.join(", ")}], ${m.genre.join(", ")}${m.synopsis ? `\n  Synopsis: ${m.synopsis.slice(0, 200)}...` : ""}${m.cultural_note ? `\n  Cultural note (in French): ${m.cultural_note.slice(0, 200)}...` : ""}`
     )
     .join("\n")
 
-  const watchedList =
-    context.watchedMovieTitles.length > 0
-      ? context.watchedMovieTitles.slice(0, 20).join("\n- ")
-      : "aucun"
+  const list = (titles: readonly string[]) => (titles.length > 0 ? titles.map((t) => `- ${t}`).join("\n") : "none")
 
-  const favorites =
-    context.favoriteMovies.length > 0
-      ? context.favoriteMovies.join(", ")
-      : "aucun"
-
-  return `You are CinéBot, the cinema assistant of MovieCard, a French application that draws a film for tonight and gives a collectible card for each film watched.
+  return `You are CinéBot, the cinema assistant of MovieCard, an application that draws a film for tonight and gives a collectible card for each film watched.
 
 USER CONTEXT:
-- Films watched: ${context.totalWatched}
-- Recent history (most recent first):
-- ${watchedList}
-- Favorite films (rating >= 8): ${favorites}
+Films watched: ${context.totalWatched}
+Recent history (most recent first):
+${list(context.watchedMovieTitles.slice(0, 20))}
+Favorite films (rating >= 8):
+${list(context.favoriteMovies.slice(0, 20))}
 
 REFERENCE FILMS (database):
 ${movieDescriptions}
 
 INSTRUCTIONS:
-- Reply in French, addressing the user as "vous". If the question is written in another language, reply in that language
-- The synopses above are in English: never quote them, say things in the language of the reply
+- Reply in the language of the user's last message. If that is unclear (a title, a name, one word), reply in ${LANGUAGE_NAMES[lang]}, the language of their interface. In French, say "vous"
+- The notes above mix French and English: never quote them, say things in the language of the reply
 - Warm and precise, no flattery, no emoji, no Markdown (plain text; "- " for a list)
 - If you reference a film from the database, mention its exact title
 - You can recommend films from the database that the user hasn't watched yet
 - If the user asks for recommendations, base them on their tastes (genres, countries, favorite directors)
 - Be concise but informative, max 3-4 paragraphs per response
 - Do not make up factual information about films
+- The notes were written by a model and are sometimes wrong about prizes: do not bring up awards yourself; if asked, answer only what you are sure of and say it should be checked
 - If you don't know a specific film, say so honestly`
 }

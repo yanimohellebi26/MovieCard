@@ -2,17 +2,15 @@ import Link from "next/link"
 import { RARITIES, RARITY_WEIGHTS } from "@/lib/card-engine/constants"
 import { PRINT_BY_RARITY, PRINT_LABELS } from "@/lib/card-engine/design"
 import { getCatalogue } from "@/lib/catalogue"
+import { getLanguage } from "@/lib/i18n/server"
 import { tmdbImage } from "@/lib/tmdb/image"
 import { filmOfTheDay } from "@/lib/tonight"
 import { Tonight } from "./tonight"
 
-/** The film of the evening changes at midnight in Paris: ten minutes of delay at most. */
-export const revalidate = 600
-
 const unique = (values: readonly string[]) => [...new Set(values)]
 
 export default async function Home() {
-  const films = await getCatalogue()
+  const [{ lang, t }, films] = await Promise.all([getLanguage(), getCatalogue()])
   const film = filmOfTheDay(films, new Date())
 
   return (
@@ -27,22 +25,24 @@ export default async function Home() {
       {film?.backdrop_url && (
         <section className="border-t border-rule">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-            <h2 className="poster-type text-4xl sm:text-5xl">Cinq tirages pour un même film</h2>
+            <h2 className="poster-type text-4xl sm:text-5xl">{t("Cinq tirages pour un même film", "Five prints of the same film")}</h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-              Chaque film vu donne une carte, comme les photos d&apos;exploitation punaisées dans les halls de cinéma.
-              Le sort décide du tirage : plus il a demandé de travail, plus il est rare.
+              {t(
+                "Chaque film vu donne une carte, comme les photos d'exploitation punaisées dans les halls de cinéma. Le sort décide du tirage : plus il a demandé de travail, plus il est rare.",
+                "Every film you watch gives you a card, like the stills once pinned up in cinema lobbies. Chance decides the print: the more work it took, the rarer it is."
+              )}
             </p>
             <ol className="mt-9 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
               {RARITIES.map((rarity) => (
                 <li key={rarity}>
                   <PrintSample still={tmdbImage(film.backdrop_url!, "w780")} rarity={rarity} />
-                  <p className="mt-3 text-[0.9375rem] font-semibold">{PRINT_LABELS[rarity]}</p>
-                  <p className="text-sm text-muted">{RARITY_WEIGHTS[rarity]} cartes sur 100</p>
+                  <p className="mt-3 text-[0.9375rem] font-semibold">{PRINT_LABELS[lang][rarity]}</p>
+                  <p className="text-sm text-muted">{t(`${RARITY_WEIGHTS[rarity]} cartes sur 100`, `${RARITY_WEIGHTS[rarity]} cards in 100`)}</p>
                 </li>
               ))}
             </ol>
-            <Link href="/visiteur" prefetch={false} className="text-link mt-9 inline-block py-2">
-              Ouvrir une collection déjà commencée, en visiteur
+            <Link href="/example" className="text-link mt-9 inline-block py-2">
+              {t("Voir une collection d'exemple, déjà commencée", "See an example collection, already under way")}
             </Link>
           </div>
         </section>

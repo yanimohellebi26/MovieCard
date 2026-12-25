@@ -1,129 +1,57 @@
-"use client"
-
-import { useState, type FormEvent } from "react"
-import { useRouter } from "next/navigation"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client"
+import { RegisterForm } from "@/components/auth/register-form"
 import { Page, PageTitle } from "@/components/layout/page"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { buttonClass } from "@/components/ui/button"
+import { getLanguage } from "@/lib/i18n/server"
+import { isSignupOpen } from "@/lib/signup"
 
-export default function RegisterPage() {
-  const router = useRouter()
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return { title: t("Créer un compte, MovieCard", "Create an account, MovieCard") }
+}
 
-  const [displayName, setDisplayName] = useState("")
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+// SIGNUP_OPEN is read at each visit, not once at build time.
+export const dynamic = "force-dynamic"
 
-  function validate(): string | null {
-    if (displayName.trim().length < 2) return "Le nom doit compter au moins 2 caractères"
-    if (password.length < 8) return "Le mot de passe doit compter au moins 8 caractères"
-    if (password !== confirmPassword) return "Les deux mots de passe sont différents"
-    return null
-  }
+export default async function RegisterPage() {
+  const { t } = await getLanguage()
+  const signIn = (
+    <p className="mt-6 text-[0.9375rem] text-muted">
+      {t("Déjà un compte ?", "Already have an account?")}{" "}
+      <Link href="/login" className="text-link inline-block py-2">{t("Se connecter", "Sign in")}</Link>
+    </p>
+  )
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault()
-    setError(null)
-
-    const validationError = validate()
-    if (validationError) {
-      setError(validationError)
-      return
-    }
-
-    if (!isSupabaseConfigured()) {
-      setError("Supabase n'est pas configuré : ajoutez les variables d'environnement dans .env.local")
-      return
-    }
-
-    setLoading(true)
-
-    const supabase = createClient()
-    const { error: authError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          display_name: displayName.trim(),
-        },
-      },
-    })
-
-    if (authError) {
-      setError(
-        authError.code === "user_already_exists"
-          ? "Un compte existe déjà avec cette adresse e-mail"
-          : "Le compte n'a pas pu être créé. Vérifiez l'adresse e-mail et réessayez."
-      )
-      setLoading(false)
-      return
-    }
-
-    router.push("/")
-    router.refresh()
+  if (!isSignupOpen()) {
+    return (
+      <Page className="max-w-2xl">
+        <PageTitle title={t("Les inscriptions sont fermées", "Sign-ups are closed")}>
+          <p>
+            {t(
+              "On ne peut pas créer de compte pour l'instant, et ce n'est pas nécessaire : tout le site marche sans, et votre collection est gardée dans ce navigateur.",
+              "You cannot create an account for now, and you do not need one: the whole site works without it, and your collection is kept in this browser."
+            )}
+          </p>
+        </PageTitle>
+        <Link href="/" className={buttonClass()}>{t("Voir le film de ce soir", "See tonight's film")}</Link>
+        {signIn}
+      </Page>
+    )
   }
 
   return (
     <Page className="max-w-lg">
-        <PageTitle title="Créer un compte">
-          <p>Pour garder vos cartes et votre progression d&apos;un appareil à l&apos;autre.</p>
-        </PageTitle>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <Input
-            label="Nom affiché"
-            type="text"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            required
-            autoComplete="name"
-          />
-
-          <Input
-            label="Adresse e-mail"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            autoComplete="email"
-          />
-
-          <Input
-            label="Mot de passe"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="new-password"
-          />
-
-          <Input
-            label="Confirmer le mot de passe"
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-            autoComplete="new-password"
-          />
-
-          {error && (
-            <p role="alert" className="text-sm text-error">{error}</p>
+      <PageTitle title={t("Créer un compte", "Create an account")}>
+        <p>
+          {t(
+            "Pour garder vos cartes et votre progression d'un appareil à l'autre.",
+            "To keep your cards and your progress from one device to another."
           )}
-
-          <Button type="submit" loading={loading} className="mt-2">
-            {loading ? "Création…" : "Créer mon compte"}
-          </Button>
-        </form>
-
-        <p className="mt-6 text-[0.9375rem] text-muted">
-          Déjà un compte ?{" "}
-          <Link href="/login" className="text-link">
-            Se connecter
-          </Link>
         </p>
+      </PageTitle>
+      <RegisterForm />
+      {signIn}
     </Page>
   )
 }

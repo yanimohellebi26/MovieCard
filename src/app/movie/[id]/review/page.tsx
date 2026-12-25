@@ -1,15 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
+import { AfterWatching } from "@/components/journal/after-watching"
 import { Page, PageTitle } from "@/components/layout/page"
 import { MovieReviewForm } from "@/components/movie/movie-review-form"
 import { MovieUnlockedContent } from "@/components/movie/movie-unlocked-content"
 import { getFilmNumbers } from "@/lib/catalogue"
+import { getLanguage } from "@/lib/i18n/server"
+import { getAccount } from "@/lib/supabase/account"
 import { getMovieById } from "@/lib/supabase/queries/movies"
 import { getUserMovie } from "@/lib/supabase/queries/user-movies"
-import { createClient } from "@/lib/supabase/server"
 
-export const metadata: Metadata = { title: "Mon avis, MovieCard" }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return { title: t("Mon avis, MovieCard", "My review, MovieCard") }
+}
 
 interface ReviewPageProps {
   params: Promise<{ id: string }>
@@ -17,27 +22,32 @@ interface ReviewPageProps {
 
 export default async function ReviewPage({ params }: ReviewPageProps) {
   const { id } = await params
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect(`/login?redirect=/movie/${id}/review`)
+  const [{ t }, { supabase, account }] = await Promise.all([getLanguage(), getAccount()])
 
   const movie = await getMovieById(supabase, id)
   if (!movie) notFound()
-  const [userMovie, numbers] = await Promise.all([getUserMovie(supabase, user.id, movie.id), getFilmNumbers()])
+  const [userMovie, numbers] = await Promise.all([
+    account ? getUserMovie(supabase, account.id, movie.id) : null,
+    getFilmNumbers(),
+  ])
+  const unlocked = <MovieUnlockedContent movie={movie} />
 
   return (
     <Page className="max-w-3xl">
-      <PageTitle title={`Mon avis sur ${movie.title}`}>
-        <Link href={`/movie/${movie.id}`} className="text-link">Retour à la fiche du film</Link>
+      <PageTitle title={t(`Mon avis sur ${movie.title}`, `My review of ${movie.title}`)}>
+        <Link href={`/movie/${movie.id}`} className="text-link">
+          {t("Retour à la fiche du film", "Back to the film")}
+        </Link>
       </PageTitle>
       <MovieReviewForm
         movie={movie}
         number={numbers.byId[movie.id]}
         total={numbers.total || undefined}
-        initialRating={userMovie?.rating ?? undefined}
-        initialComment={userMovie?.comment ?? undefined}
+        accountReview={account ? userMovie : undefined}
       />
-      {userMovie?.status === "watched" && <MovieUnlockedContent movie={movie} />}
+      {account
+        ? userMovie?.status === "watched" && unlocked
+        : <AfterWatching filmId={movie.id}>{unlocked}</AfterWatching>}
     </Page>
   )
 }

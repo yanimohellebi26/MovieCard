@@ -1,20 +1,21 @@
 import type { Metadata } from "next"
-import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
 import { ChatWindow } from "@/components/chat/chat-window"
+import { getLanguage } from "@/lib/i18n/server"
 
-export const metadata: Metadata = { title: "CinéBot, MovieCard" }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return {
+    title: "CinéBot, MovieCard",
+    description: t("Posez une question sur les films du catalogue.", "Ask a question about the films of the catalog."),
+  }
+}
 
-export default async function ChatPage() {
-  const supabase = await createClient()
+interface ChatPageProps {
+  readonly searchParams: Promise<{ q?: string | string[] }>
+}
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) redirect("/login?redirect=/chat")
-
-  return (
-    <ChatWindow />
-  )
+/** `?q=` writes a question in the field; it is never sent without a click. */
+export default async function ChatPage({ searchParams }: ChatPageProps) {
+  const { q } = await searchParams
+  return <ChatWindow question={typeof q === "string" ? q.slice(0, 300) : ""} />
 }

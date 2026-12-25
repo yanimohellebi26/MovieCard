@@ -1,3 +1,6 @@
+"use client"
+
+import { useLanguage } from "@/lib/i18n/client"
 import { cn } from "@/lib/utils/cn"
 
 export function Skeleton({ className }: { readonly className?: string }) {
@@ -6,9 +9,10 @@ export function Skeleton({ className }: { readonly className?: string }) {
 
 /** Waiting state shared by the pages: the title, a line of text, then the shape of what comes. */
 export function PageSkeleton({ shape = "list" }: { readonly shape?: "list" | "posters" | "cards" | "sheet" }) {
+  const { t } = useLanguage()
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14" role="status">
-      <span className="sr-only">Chargement…</span>
+      <span className="sr-only">{t("Chargement…", "Loading…")}</span>
       <Skeleton className="h-14 w-64" />
       <Skeleton className="mt-5 h-4 w-full max-w-md" />
       <div className="mt-12">

@@ -10,9 +10,9 @@ export function Part({ title, children }: { readonly title: string; readonly chi
   )
 }
 
-export function Points({ items }: { readonly items: readonly string[] }) {
+export function Points({ items, lang }: { readonly items: readonly string[]; readonly lang?: string }) {
   return (
-    <ul className="list-disc space-y-2.5 pl-5 marker:text-muted">
+    <ul lang={lang} className="list-disc space-y-2.5 pl-5 marker:text-muted">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   )

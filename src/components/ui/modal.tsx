@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react"
 import { X } from "lucide-react"
+import { useLanguage } from "@/lib/i18n/client"
 
 interface ModalProps {
   readonly onClose: () => void
@@ -11,6 +12,7 @@ interface ModalProps {
 
 /** Native dialog: focus stays inside, Escape closes, the page behind is inert. */
 export function Modal({ onClose, title, children }: ModalProps) {
+  const { t } = useLanguage()
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export function Modal({ onClose, title, children }: ModalProps) {
             type="button"
             onClick={() => ref.current?.close()}
             className="-m-2 grid size-11 place-items-center text-muted hover:text-foreground"
-            aria-label="Fermer"
+            aria-label={t("Fermer", "Close")}
           >
             <X className="size-5" aria-hidden="true" />
           </button>

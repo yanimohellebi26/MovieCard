@@ -5,24 +5,27 @@ import { usePathname } from "next/navigation"
 import { BookOpen, Clapperboard, Images, LayoutGrid, MessageCircle, Search, User } from "lucide-react"
 import { cn } from "@/lib/utils/cn"
 import { useAuth } from "@/lib/hooks/use-auth"
+import { useLanguage } from "@/lib/i18n/client"
+import { LanguageSwitch } from "./language-switch"
 
 /** The five entries of the site. Every other page is reached from one of them. */
-export const NAV_ENTRIES = [
-  { href: "/", label: "Ce soir", icon: Clapperboard, pages: [] },
-  { href: "/catalog", label: "Catalogue", icon: LayoutGrid, pages: ["/movie", "/search"] },
+const NAV_ENTRIES = [
+  { href: "/", label: ["Ce soir", "Tonight"], icon: Clapperboard, pages: [] },
+  { href: "/catalog", label: ["Catalogue", "Catalog"], icon: LayoutGrid, pages: ["/movie", "/search"] },
   {
     href: "/apprendre",
-    label: "Apprendre",
+    label: ["Apprendre", "Learn"],
     icon: BookOpen,
     pages: ["/movements", "/directors", "/journeys", "/glossary", "/timeline", "/challenges", "/today"],
   },
-  { href: "/collection", label: "Ma collection", icon: Images, pages: ["/progress", "/recap"] },
-  { href: "/chat", label: "CinéBot", icon: MessageCircle, pages: [] },
+  { href: "/collection", label: ["Ma collection", "My collection"], icon: Images, pages: ["/progress", "/recap", "/example"] },
+  { href: "/chat", label: ["CinéBot", "CinéBot"], icon: MessageCircle, pages: [] },
 ] as const
 
 export function Navbar() {
   const pathname = usePathname()
   const { user } = useAuth()
+  const { t } = useLanguage()
 
   const isCurrent = (entry: (typeof NAV_ENTRIES)[number]) =>
     pathname === entry.href || entry.pages.some((p) => pathname === p || pathname.startsWith(`${p}/`))
@@ -31,11 +34,11 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-background">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
-          <Link href="/" className="poster-type text-[1.75rem] text-foreground" aria-label="MovieCard, accueil">
+          <Link href="/" className="poster-type text-[1.75rem] text-foreground" aria-label={t("MovieCard, accueil", "MovieCard, home")}>
             MovieCard
           </Link>
 
-          <nav aria-label="Navigation principale" className="hidden md:block">
+          <nav aria-label={t("Navigation principale", "Main navigation")} className="hidden md:block">
             <ul className="flex items-center gap-7">
               {NAV_ENTRIES.map((entry) => (
                 <li key={entry.href}>
@@ -49,7 +52,7 @@ export function Navbar() {
                         : "border-transparent text-muted hover:text-foreground"
                     )}
                   >
-                    {entry.label}
+                    {t<string>(entry.label[0], entry.label[1])}
                   </Link>
                 </li>
               ))}
@@ -57,16 +60,17 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center">
+            <LanguageSwitch />
             <Link
               href="/search"
-              aria-label="Rechercher"
+              aria-label={t("Rechercher", "Search")}
               className="grid size-11 place-items-center text-muted transition-colors hover:text-foreground"
             >
               <Search className="size-5" aria-hidden="true" />
             </Link>
             <Link
-              href={user ? "/profile" : "/login"}
-              aria-label={user ? "Mon compte" : "Se connecter"}
+              href="/profile"
+              aria-label={user ? t("Mon compte", "My account") : t("Mes données", "My data")}
               className="-mr-3 grid size-11 place-items-center text-muted transition-colors hover:text-foreground"
             >
               <User className="size-5" aria-hidden="true" />
@@ -76,7 +80,7 @@ export function Navbar() {
       </header>
 
       <nav
-        aria-label="Navigation principale"
+        aria-label={t("Navigation principale", "Main navigation")}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-card-bg pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <ul className="grid h-[3.75rem] grid-cols-5">
@@ -91,7 +95,7 @@ export function Navbar() {
                 )}
               >
                 <entry.icon className="size-5" aria-hidden="true" />
-                {entry.label}
+                {t<string>(entry.label[0], entry.label[1])}
               </Link>
             </li>
           ))}

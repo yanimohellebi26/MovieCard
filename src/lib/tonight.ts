@@ -20,6 +20,17 @@ export interface DrawFilters {
   readonly decade?: string
 }
 
+/** The filters sent by a browser, or null when one of them cannot be a filter. */
+export function parseFilters(value: unknown): DrawFilters | null {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return null
+  const { genre, country, maxRuntime, decade } = value as Record<string, unknown>
+  const isText = (v: unknown) => v === undefined || (typeof v === "string" && v.length <= 60)
+  if (!isText(genre) || !isText(country)) return null
+  if (maxRuntime !== undefined && !(Number.isInteger(maxRuntime) && (maxRuntime as number) > 0)) return null
+  if (decade !== undefined && !(typeof decade === "string" && /^(19|20)\d0$/.test(decade))) return null
+  return { genre, country, maxRuntime, decade } as DrawFilters
+}
+
 /** Plain draw for someone without an account: every film that matches has the same chance. */
 export function drawFilm(
   films: readonly CatalogueFilm[],

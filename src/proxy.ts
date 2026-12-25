@@ -1,36 +1,22 @@
-import { type NextRequest, NextResponse } from "next/server"
+import { NextResponse, type NextRequest } from "next/server"
+import { isDemoUser } from "@/lib/demo"
 import { updateSession } from "@/lib/supabase/middleware"
 
-// Routes that require authentication
-const protectedRoutes = ["/collection", "/progress", "/chat", "/profile"]
-
+/** Every page is open: this only keeps the session of an account fresh. */
 export async function proxy(request: NextRequest) {
-  // Skip Supabase if env vars are not configured
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  if (!supabaseUrl || supabaseUrl.startsWith("your_")) {
-    return NextResponse.next({ request })
-  }
+  const configured = process.env.NEXT_PUBLIC_SUPABASE_URL?.startsWith("http")
+  // Nearly everyone comes without an account: no session, nothing to refresh.
+  const hasSession = request.cookies.getAll().some(({ name }) => name.startsWith("sb-"))
+  if (!configured || !hasSession) return NextResponse.next({ request })
 
   const { user, supabaseResponse } = await updateSession(request)
   const { pathname } = request.nextUrl
-
-  // Check if route requires auth
-  const isProtectedRoute = protectedRoutes.some((route) => pathname === route)
-  const isReviewPage = pathname.match(/^\/movie\/[^/]+\/review/)
-
-  if ((isProtectedRoute || isReviewPage) && !user) {
-    const loginUrl = request.nextUrl.clone()
-    loginUrl.pathname = "/login"
-    loginUrl.searchParams.set("redirect", pathname)
-    return Response.redirect(loginUrl)
+  if (user && !isDemoUser(user) && (pathname === "/login" || pathname === "/register")) {
+    return NextResponse.redirect(new URL("/", request.url))
   }
-
-  // Redirect authenticated users away from auth pages
-  if (user && (pathname === "/login" || pathname === "/register")) {
-    const homeUrl = request.nextUrl.clone()
-    homeUrl.pathname = "/"
-    return Response.redirect(homeUrl)
-  }
-
   return supabaseResponse
+}
+
+export const config = {
+  matcher: ["/((?!_next/|api/keepalive|icons/|.*\\.(?:ico|svg|png|jpg|webp|json|txt|xml)$).*)"],
 }

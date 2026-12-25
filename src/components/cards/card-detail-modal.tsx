@@ -1,22 +1,25 @@
+"use client"
+
 import Link from "next/link"
 import { buttonClass } from "@/components/ui/button"
 import { Modal } from "@/components/ui/modal"
 import { RARITY_WEIGHTS } from "@/lib/card-engine/constants"
 import { PRINT_LABELS } from "@/lib/card-engine/design"
-import type { CatalogueFilm } from "@/lib/catalogue"
+import { useLanguage } from "@/lib/i18n/client"
 import { formatDate } from "@/lib/utils/format"
-import type { Card } from "@/types"
 import { CardExport } from "./card-export"
+import type { HeldCard } from "./card-gallery"
 import { LobbyCard } from "./lobby-card"
 
-interface CardDetailModalProps {
-  readonly card: Card
-  readonly film: CatalogueFilm
+interface CardDetailModalProps extends HeldCard {
   readonly total: number
   readonly onClose: () => void
 }
 
 export function CardDetailModal({ card, film, total, onClose }: CardDetailModalProps) {
+  const { lang, t } = useLanguage()
+  const print = `${PRINT_LABELS[lang][card.rarity]}, ${RARITY_WEIGHTS[card.rarity]}`
+  const date = formatDate(card.createdAt, lang)
   return (
     <Modal onClose={onClose} title={film.title}>
       <LobbyCard
@@ -25,17 +28,19 @@ export function CardDetailModal({ card, film, total, onClose }: CardDetailModalP
         rarity={card.rarity}
         number={film.number}
         total={total}
-        serial={card.serial_number}
+        serial={card.serial}
         large
       />
       <p className="mt-5 text-sm leading-relaxed text-muted">
-        {PRINT_LABELS[card.rarity]}, {RARITY_WEIGHTS[card.rarity]} cartes sur 100. Tirée le{" "}
-        {formatDate(card.created_at)}, graine {card.seed} : la même graine redonne toujours la même carte.
+        {t(
+          `${print} cartes sur 100. Tirée le ${date}, graine ${card.seed} : la même graine redonne toujours la même carte.`,
+          `${print} cards in 100. Printed on ${date}, seed ${card.seed}: the same seed always gives the same card.`
+        )}
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <CardExport card={card} film={film} total={total} />
         <Link href={`/movie/${film.id}`} className={buttonClass("secondary")}>
-          Voir la fiche du film
+          {t("Voir la fiche du film", "Open this film")}
         </Link>
       </div>
     </Modal>

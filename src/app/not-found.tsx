@@ -2,18 +2,28 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Page, PageTitle } from "@/components/layout/page"
 import { buttonClass } from "@/components/ui/button"
+import { getLanguage } from "@/lib/i18n/server"
 
-export const metadata: Metadata = { title: "Page introuvable, MovieCard" }
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return { title: t("Page introuvable, MovieCard", "Page not found, MovieCard") }
+}
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { t } = await getLanguage()
   return (
     <Page>
-      <PageTitle title="Cette page n'est pas à l'affiche">
-        <p>L&apos;adresse est fausse ou le film n&apos;est plus au catalogue.</p>
+      <PageTitle title={t("Cette page n'est pas à l'affiche", "This page is not showing")}>
+        <p>
+          {t(
+            "L'adresse est fausse ou le film n'est plus au catalogue.",
+            "The address is wrong or the film has left the catalog."
+          )}
+        </p>
       </PageTitle>
       <div className="flex flex-wrap gap-3">
-        <Link href="/catalog" className={buttonClass()}>Voir le catalogue</Link>
-        <Link href="/" className={buttonClass("secondary")}>Retour à l&apos;accueil</Link>
+        <Link href="/catalog" className={buttonClass()}>{t("Voir le catalogue", "See the catalog")}</Link>
+        <Link href="/" className={buttonClass("secondary")}>{t("Retour à l'accueil", "Back to the home page")}</Link>
       </div>
     </Page>
   )

@@ -1,7 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createClient } from "@supabase/supabase-js"
-import { createClient as createServerClient } from "@/lib/supabase/server"
 import { completeVertex, getVertexConfig, parseJsonAnswer } from "@/lib/ai/vertex"
+import { isUuid, readObject, refuse } from "@/lib/api/input"
+import { requestLanguage } from "@/lib/i18n/server"
+import { consumeQuota } from "@/lib/quota"
+import { getAccount } from "@/lib/supabase/account"
+import { getMovieById } from "@/lib/supabase/queries/movies"
+import type { Movie } from "@/types"
+
+/** Each call that writes a film's anecdotes is paid for, and there is one film per call at most. */
+const PER_ACCOUNT = { name: "enrich", limit: 10, windowSeconds: 24 * 60 * 60 }
 
 interface EnrichmentResult {
   readonly anecdotes_post: string[]
@@ -9,33 +17,17 @@ interface EnrichmentResult {
   readonly influences: string[]
 }
 
+/** Writes the anecdotes of a film once, for everyone. Only a real account may ask for it. */
 export async function POST(request: NextRequest) {
-  const serverSupabase = await createServerClient()
+  const { t } = requestLanguage(request)
+  const { supabase: serverSupabase, account } = await getAccount()
+  if (!account) return refuse(403, t("Réservé aux comptes.", "For accounts only."))
 
-  const {
-    data: { user },
-  } = await serverSupabase.auth.getUser()
+  const movieId = (await readObject(request))?.movieId
+  if (!isUuid(movieId)) return refuse(400, t("Il faut un film valide.", "A valid film is needed."))
 
-  if (!user) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
-  }
-
-  const { movieId } = (await request.json()) as { movieId: string }
-
-  if (!movieId) {
-    return NextResponse.json({ error: "movieId requis" }, { status: 400 })
-  }
-
-  // Fetch movie data
-  const { data: movie, error: fetchError } = await serverSupabase
-    .from("movies")
-    .select("*")
-    .eq("id", movieId)
-    .single()
-
-  if (fetchError || !movie) {
-    return NextResponse.json({ error: "Film non trouvé" }, { status: 404 })
-  }
+  const movie = await getMovieById(serverSupabase, movieId)
+  if (!movie) return refuse(404, t("Film introuvable.", "Film not found."))
 
   // Skip if already enriched
   if (movie.anecdotes_post && movie.anecdotes_post.length > 0) {
@@ -53,6 +45,11 @@ export async function POST(request: NextRequest) {
       { error: "Aucun modèle n'est configuré" },
       { status: 503 }
     )
+  }
+
+  const quota = await consumeQuota(PER_ACCOUNT, account.id)
+  if (!quota.allowed) {
+    return refuse(429, t("Limite du jour atteinte.", "Daily limit reached."), { "Retry-After": String(quota.retryAfterSeconds) })
   }
 
   // Generate anecdotes via Gemini (Vertex AI first, AI Studio key otherwise)
@@ -101,7 +98,7 @@ export async function POST(request: NextRequest) {
 async function generateEnrichment(
   vertex: ReturnType<typeof getVertexConfig>,
   apiKey: string | undefined,
-  movie: Record<string, unknown>
+  movie: Movie
 ): Promise<EnrichmentResult | null> {
   const prompt = `Tu es un cinéphile passionné. Pour le film suivant, génère du contenu en français qui serait parfait à sortir lors d'une soirée entre amis — des anecdotes surprenantes, drôles ou impressionnantes.
 

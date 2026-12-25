@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react"
+import { isDemoUser } from "@/lib/demo"
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client"
 import type { User } from "@supabase/supabase-js"
 
@@ -30,14 +31,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
+      setUser(isDemoUser(session?.user) ? null : (session?.user ?? null))
       setLoading(false)
     })
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
-        setUser(session?.user ?? null)
+        setUser(isDemoUser(session?.user) ? null : (session?.user ?? null))
         setLoading(false)
       }
     )

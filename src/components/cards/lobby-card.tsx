@@ -1,6 +1,9 @@
+"use client"
+
 import type { CSSProperties } from "react"
 import type { Movie, Rarity } from "@/types"
 import { cardDesign, PRINT_LABELS } from "@/lib/card-engine/design"
+import { useLanguage } from "@/lib/i18n/client"
 import { tmdbImage } from "@/lib/tmdb/image"
 import { cn } from "@/lib/utils/cn"
 
@@ -35,6 +38,7 @@ const PIN_CORNERS = [
 export function LobbyCard({
   film, seed, rarity, number, total, serial, large = false, developing = false, className,
 }: LobbyCardProps) {
+  const { lang, t } = useLanguage()
   const design = cardDesign(seed, rarity)
   const posterUrl = film.poster_url && tmdbImage(film.poster_url, large ? "w500" : "w342")
   const stillUrl = film.backdrop_url && tmdbImage(film.backdrop_url, large ? "w1280" : "w780")
@@ -57,7 +61,7 @@ export function LobbyCard({
       </div>
     )
   const posterImage = posterUrl ? (
-    <img src={posterUrl} alt={`Affiche de ${film.title}`} loading={large ? "eager" : "lazy"} />
+    <img src={posterUrl} alt={t(`Affiche de ${film.title}`, `Poster of ${film.title}`)} loading={large ? "eager" : "lazy"} />
   ) : null
   const poster = (
     <div key="poster" className="lobby-poster">
@@ -123,8 +127,8 @@ export function LobbyCard({
             {film.director}, {film.year}
           </p>
           <p className="shrink-0">
-            {PRINT_LABELS[rarity]}
-            {serial !== undefined && <span className="lobby-proof">, épreuve n° {serial}</span>}
+            {PRINT_LABELS[lang][rarity]}
+            {serial !== undefined && <span className="lobby-proof">{t(`, épreuve n° ${serial}`, `, print no. ${serial}`)}</span>}
           </p>
         </div>
       </div>

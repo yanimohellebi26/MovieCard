@@ -3,12 +3,19 @@ import Link from "next/link"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
 import { getCatalogue } from "@/lib/catalogue"
+import { getLanguage } from "@/lib/i18n/server"
 import { getMovements } from "@/lib/supabase/queries/movements"
 import { createClient } from "@/lib/supabase/server"
 
-export const metadata: Metadata = {
-  title: "Frise, MovieCard",
-  description: "Les 341 films du catalogue par décennie, avec les mouvements de chaque époque.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return {
+    title: t("Frise, MovieCard", "Timeline, MovieCard"),
+    description: t(
+      "Les 341 films du catalogue par décennie, avec les mouvements de chaque époque.",
+      "The 341 films of the catalog by decade, with the movements of each era."
+    ),
+  }
 }
 
 /** "1959-1968", "1920s-1930s", "1998-present" → first and last decade. */
@@ -20,7 +27,7 @@ function decadesOf(period: string): readonly [number, number] {
 
 export default async function TimelinePage() {
   const supabase = await createClient()
-  const [films, movements] = await Promise.all([getCatalogue(), getMovements(supabase).catch(() => [])])
+  const [{ t }, films, movements] = await Promise.all([getLanguage(), getCatalogue(), getMovements(supabase).catch(() => [])])
   const decades = [...new Set(films.map((f) => Math.floor(f.year / 10) * 10))].sort((a, b) => a - b)
   const filmsOf = (decade: number) => films.filter((f) => Math.floor(f.year / 10) * 10 === decade)
   const most = Math.max(1, ...decades.map((d) => filmsOf(d).length))
@@ -29,17 +36,22 @@ export default async function TimelinePage() {
     <>
       <SectionNav of="learn" />
       <Page>
-        <PageTitle title="Frise">
-          <p>Tout le catalogue, décennie par décennie, avec les mouvements de chaque époque.</p>
+        <PageTitle title={t("Frise", "Timeline")}>
+          <p>
+            {t(
+              "Tout le catalogue, décennie par décennie, avec les mouvements de chaque époque.",
+              "The whole catalog, decade by decade, with the movements of each era."
+            )}
+          </p>
         </PageTitle>
 
         {films.length === 0 ? (
-          <Notice title="Le catalogue ne répond pas">
-            <p>Rechargez la page dans quelques minutes.</p>
+          <Notice title={t("Le catalogue ne répond pas", "The catalog is not responding")}>
+            <p>{t("Rechargez la page dans quelques minutes.", "Reload the page in a few minutes.")}</p>
           </Notice>
         ) : (
           <>
-            <nav aria-label="Décennies" className="mb-16">
+            <nav aria-label={t("Décennies", "Decades")} className="mb-16">
               <ol className="flex h-52 items-end gap-1 border-b border-rule sm:gap-3">
                 {decades.map((decade) => (
                   <li key={decade} className="h-full min-w-0 flex-1">
@@ -70,14 +82,14 @@ export default async function TimelinePage() {
                   >
                     <div>
                       <h2 className="poster-type text-5xl">
-                        <span className="sr-only">Années </span>
+                        <span className="sr-only">{t("Années ", "The ")}</span>
                         {decade}
                       </h2>
                       {active.length > 0 && (
                         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm md:block md:space-y-1.5">
                           {active.map((m) => (
                             <li key={m.id}>
-                              <Link href={`/movements/${m.slug}`} className="text-link">{m.name_fr}</Link>
+                              <Link href={`/movements/${m.slug}`} className="text-link">{t(m.name_fr, m.name)}</Link>
                             </li>
                           ))}
                         </ul>

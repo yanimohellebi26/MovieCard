@@ -4,16 +4,13 @@ import { useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils/cn"
-import { COLLECTION_LINKS, LEARN_LINKS } from "./sections"
-
-const SECTIONS = {
-  learn: { label: "Apprendre", links: LEARN_LINKS },
-  collection: { label: "Ma collection", links: COLLECTION_LINKS },
-}
+import { useLanguage } from "@/lib/i18n/client"
+import { sections } from "./sections"
 
 /** Pages that belong to the same entry of the main navigation. Scrolls sideways on a phone. */
-export function SectionNav({ of }: { readonly of: keyof typeof SECTIONS }) {
-  const { label, links } = SECTIONS[of]
+export function SectionNav({ of }: { readonly of: keyof ReturnType<typeof sections> }) {
+  const { t } = useLanguage()
+  const { label, links } = sections(t)[of]
   const pathname = usePathname()
   const list = useRef<HTMLUListElement>(null)
 
@@ -28,7 +25,7 @@ export function SectionNav({ of }: { readonly of: keyof typeof SECTIONS }) {
     <nav aria-label={label} className="border-b border-rule">
       <ul ref={list} className="section-links relative mx-auto flex max-w-6xl gap-5 overflow-x-auto sm:gap-6 px-4 [scrollbar-width:none] sm:px-6">
         {links.map(({ href, label: text }) => {
-          const current = pathname === href || pathname.startsWith(`${href}/`)
+          const current = pathname === href || (of !== "example" && pathname.startsWith(`${href}/`))
           return (
             <li key={href}>
               <Link

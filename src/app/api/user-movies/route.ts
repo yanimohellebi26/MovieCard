@@ -1,52 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { createClient } from "@/lib/supabase/server"
-import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo"
+import { isUuid, readObject, refuse } from "@/lib/api/input"
+import { requestLanguage } from "@/lib/i18n/server"
+import { getAccount } from "@/lib/supabase/account"
+import { getMovieById } from "@/lib/supabase/queries/movies"
 import { createUserMovie, getUserMovies } from "@/lib/supabase/queries/user-movies"
 import type { MovieStatus } from "@/types"
 
-export async function GET() {
-  const supabase = await createClient()
+const STATUSES: readonly unknown[] = ["suggested", "watching", "watched"] satisfies MovieStatus[]
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
-  }
-
-  const userMovies = await getUserMovies(supabase, user.id)
-  return NextResponse.json({ userMovies })
+export async function GET(request: NextRequest) {
+  const { t } = requestLanguage(request)
+  const { supabase, account } = await getAccount()
+  if (!account) return refuse(401, t("Connectez-vous d'abord.", "Sign in first."))
+  return NextResponse.json({ userMovies: await getUserMovies(supabase, account.id) })
 }
 
 export async function POST(request: NextRequest) {
-  const supabase = await createClient()
+  const { t } = requestLanguage(request)
+  const { supabase, account } = await getAccount()
+  if (!account) return refuse(401, t("Connectez-vous d'abord.", "Sign in first."))
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    return NextResponse.json({ error: "Non authentifié" }, { status: 401 })
+  const body = await readObject(request)
+  if (!isUuid(body?.movieId) || !STATUSES.includes(body.status)) {
+    return refuse(400, t("Il faut un film et un statut valides.", "A valid film and status are needed."))
   }
+  if (!(await getMovieById(supabase, body.movieId))) return refuse(404, t("Film introuvable.", "Film not found."))
 
-  if (isDemoUser(user)) {
-    return demoReadOnlyResponse()
-  }
-
-  const body = await request.json()
-  const { movieId, status } = body as {
-    movieId: string
-    status: MovieStatus
-  }
-
-  if (!movieId || !status) {
-    return NextResponse.json(
-      { error: "movieId et status requis" },
-      { status: 400 }
-    )
-  }
-
-  const userMovie = await createUserMovie(supabase, user.id, movieId, status)
+  const userMovie = await createUserMovie(supabase, account.id, body.movieId, body.status as MovieStatus)
   return NextResponse.json({ userMovie })
 }

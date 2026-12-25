@@ -1,50 +1,61 @@
 import type { Metadata } from "next"
+import { SeenCount, SeenNote } from "@/components/journal/seen"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
 import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
 import { getCatalogue } from "@/lib/catalogue"
-import { getActiveChallenges, getPastChallenges, getUserChallenges } from "@/lib/supabase/queries/challenges"
-import { createClient } from "@/lib/supabase/server"
+import { getLanguage } from "@/lib/i18n/server"
+import { getAccount } from "@/lib/supabase/account"
+import { getActiveChallenges, getPastChallenges } from "@/lib/supabase/queries/challenges"
+import { getUserMovies } from "@/lib/supabase/queries/user-movies"
 import { formatDate } from "@/lib/utils/format"
 
-export const metadata: Metadata = {
-  title: "Défis, MovieCard",
-  description: "Des listes de films autour d'un thème.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getLanguage()
+  return {
+    title: t("Défis, MovieCard", "Challenges, MovieCard"),
+    description: t(
+      "Des listes de films autour d'un thème.",
+      "Lists of films around a theme."
+    ),
+  }
 }
 
 export default async function ChallengesPage() {
-  const supabase = await createClient()
-  const [active, past, films, { data: auth }] = await Promise.all([
+  const [{ lang, t }, { supabase, account }, films] = await Promise.all([getLanguage(), getAccount(), getCatalogue()])
+  const [active, past, watched] = await Promise.all([
     getActiveChallenges(supabase).catch(() => []),
     getPastChallenges(supabase).catch(() => []),
-    getCatalogue(),
-    supabase.auth.getUser(),
+    account ? getUserMovies(supabase, account.id, "watched") : null,
   ])
   const filmById = new Map(films.map((f) => [f.id, f]))
-
-  const [progress, seen] = auth.user
-    ? await Promise.all([
-        getUserChallenges(supabase, auth.user.id).catch(() => []),
-        supabase.from("user_movies").select("movie_id").eq("user_id", auth.user.id).eq("status", "watched"),
-      ])
-    : [[], { data: [] }]
-  const watched = new Set((seen.data ?? []).map((row) => row.movie_id as string))
+  const accountSeen = watched?.map((um) => um.movie_id) ?? null
 
   const groups = [
-    { title: "En cours", challenges: active, ended: false },
-    { title: "Terminés, toujours faisables", challenges: past, ended: true },
+    { title: t("En cours", "Open"), challenges: active, ended: false },
+    { title: t("Terminés, toujours faisables", "Closed, still doable"), challenges: past, ended: true },
   ].filter((g) => g.challenges.length > 0)
 
   return (
     <>
       <SectionNav of="learn" />
       <Page>
-        <PageTitle title="Défis">
-          <p>Des listes de films autour d&apos;un thème. Chaque film vu compte, même après la date de fin.</p>
+        <PageTitle title={t("Défis", "Challenges")}>
+          <p>
+            {t(
+              "Des listes de films autour d'un thème. Chaque film vu compte, même après la date de fin.",
+              "Lists of films around a theme. Every film you watch counts, even after the closing date."
+            )}
+          </p>
         </PageTitle>
         {groups.length === 0 && (
-          <Notice title="Aucun défi pour l'instant">
-            <p>Les parcours proposent aussi des films à voir dans un ordre choisi.</p>
+          <Notice title={t("Aucun défi pour l'instant", "No challenge for now")}>
+            <p>
+              {t(
+                "Les parcours proposent aussi des films à voir dans un ordre choisi.",
+                "Journeys also offer films to watch in a chosen order."
+              )}
+            </p>
           </Notice>
         )}
         {groups.map((group) => (
@@ -52,22 +63,20 @@ export default async function ChallengesPage() {
             <h2 className="poster-type mb-6 text-3xl text-muted">{group.title}</h2>
             <div className="space-y-14">
               {group.challenges.map((challenge) => {
-                const done = new Set(progress.find((p) => p.challenge_id === challenge.id)?.completed_movie_ids ?? [])
-                const isDone = (id: string) => watched.has(id) || done.has(id)
-                const count = challenge.movie_ids.filter(isDone).length
+                const date = formatDate(challenge.ends_at, lang)
                 return (
                   <article key={challenge.id} className="border-t border-rule pt-5">
-                    <h3 className="poster-type text-4xl">{challenge.title_fr}</h3>
-                    <p className="mt-2 max-w-2xl leading-relaxed text-muted">{challenge.description}</p>
+                    <h3 className="poster-type text-4xl">{t(challenge.title_fr, challenge.title)}</h3>
+                    <p lang="fr" className="mt-2 max-w-2xl leading-relaxed text-muted">{challenge.description}</p>
                     <p className="mb-6 mt-2 text-sm">
-                      {group.ended ? "Terminé le" : "Jusqu'au"} {formatDate(challenge.ends_at)}
-                      {auth.user ? `. ${count} ${count > 1 ? "films vus" : "film vu"} sur ${challenge.movie_ids.length}.` : ""}
+                      {group.ended ? t(`Terminé le ${date}`, `Closed on ${date}`) : t(`Jusqu'au ${date}`, `Until ${date}`)}.
+                      <SeenCount accountSeen={accountSeen} filmIds={challenge.movie_ids} />
                     </p>
                     <FilmGrid>
                       {challenge.movie_ids.map((id) => {
                         const film = filmById.get(id)
                         return film ? (
-                          <FilmPrint key={id} film={film} number={film.number} note={isDone(id) ? "Vu" : undefined} />
+                          <FilmPrint key={id} film={film} number={film.number} note={<SeenNote accountSeen={accountSeen} filmId={id} />} />
                         ) : null
                       })}
                     </FilmGrid>

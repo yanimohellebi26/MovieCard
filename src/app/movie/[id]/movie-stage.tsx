@@ -3,23 +3,25 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { LobbyCard } from "@/components/cards/lobby-card"
+import { NotKept } from "@/components/journal/not-kept"
 import { Button, buttonClass } from "@/components/ui/button"
 import { RARITY_WEIGHTS } from "@/lib/card-engine/constants"
 import { PRINT_LABELS } from "@/lib/card-engine/design"
 import { hashString } from "@/lib/card-engine/prng"
 import type { CatalogueFilm } from "@/lib/catalogue"
-import { readVisitorCards, winVisitorCard } from "@/lib/visitor-cards"
-import type { Card, MovieStatus } from "@/types"
+import { useLanguage } from "@/lib/i18n/client"
+import { findEntry, planFilm, watchFilm, type JournalEntry } from "@/lib/journal/journal"
+import { updateJournal, useJournal } from "@/lib/journal/store"
+import type { Card } from "@/types"
+
+/** What is known of this film for the person: from their account, or from this browser. */
+export type StageEntry = Pick<JournalEntry, "status" | "rating" | "card">
 
 interface MovieStageProps {
   readonly film: CatalogueFilm
   readonly total: number
-  readonly ownedCard: Card | null
-  readonly status: MovieStatus | null
-  readonly rated: boolean
-  readonly signedIn: boolean
-  /** Set for the visitor account: number of the first card printed in this browser. */
-  readonly visitorSerial: number | null
+  /** Undefined without an account: the journal of this browser is used instead. */
+  readonly accountEntry?: StageEntry | null
   readonly children: ReactNode
 }
 
@@ -27,22 +29,19 @@ const post = (url: string, body: object) =>
   fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
 
 /** The film as a large lobby card, what is known about it, and what can be done with it. */
-export function MovieStage({
-  film, total, ownedCard, status, rated, signedIn, visitorSerial, children,
-}: MovieStageProps) {
-  const [card, setCard] = useState(ownedCard)
-  const [currentStatus, setStatus] = useState(status)
+export function MovieStage({ film, total, accountEntry, children }: MovieStageProps) {
+  const { lang, t } = useLanguage()
+  const signedIn = accountEntry !== undefined
+  const journal = useJournal()
+  const [saved, setSaved] = useState<StageEntry | null>(accountEntry ?? null)
   const [justWon, setJustWon] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const visitor = visitorSerial !== null
   const stage = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!visitor || ownedCard) return
-    const kept = readVisitorCards().find((c) => c.film.id === film.id)
-    if (kept) queueMicrotask(() => setCard(kept.card))
-  }, [visitor, ownedCard, film.id])
+  const entry = signedIn ? saved : findEntry(journal ?? [], film.id)
+  const card = entry?.card ?? null
+  const status = entry?.status ?? null
 
   // On a phone the button is below the card: go back up to watch it develop.
   useEffect(() => {
@@ -52,14 +51,18 @@ export function MovieStage({
   }, [justWon])
 
   async function planTonight() {
-    setBusy(true)
     setError(null)
+    if (!signedIn) {
+      updateJournal((j) => planFilm(j, film.id))
+      return
+    }
+    setBusy(true)
     try {
       const res = await post("/api/user-movies", { movieId: film.id, status: "watching" })
       if (!res.ok) throw new Error()
-      setStatus("watching")
+      setSaved({ status: "watching", rating: null, card: null })
     } catch {
-      setError("Le film n'a pas pu être noté. Réessayez.")
+      setError(t("Le film n'a pas pu être noté. Réessayez.", "The film could not be saved. Try again."))
     } finally {
       setBusy(false)
     }
@@ -67,40 +70,65 @@ export function MovieStage({
 
   async function markWatched() {
     setError(null)
-    if (visitorSerial !== null) {
-      setCard(winVisitorCard(film, visitorSerial).card)
+    if (!signedIn) {
+      updateJournal((j) => watchFilm(j, film.id))
       setJustWon(true)
       return
     }
     setBusy(true)
     try {
-      const saved = await post("/api/user-movies", { movieId: film.id, status: "watched" })
-      if (!saved.ok) throw new Error()
-      setStatus("watched")
+      const res = await post("/api/user-movies", { movieId: film.id, status: "watched" })
+      if (!res.ok) throw new Error()
+      setSaved((s) => ({ status: "watched", rating: s?.rating ?? null, card: s?.card ?? null }))
       // Anecdotes and analysis are written in the background, for the review page.
       void post("/api/movies/enrich", { movieId: film.id }).catch(() => {})
-      const res = await post("/api/cards/generate", { movieId: film.id })
-      if (!res.ok) throw new Error()
-      const { card: printed, created } = (await res.json()) as { card: Card; created?: boolean }
-      setCard(printed)
+      const printed = await post("/api/cards/generate", { movieId: film.id })
+      if (!printed.ok) throw new Error()
+      const { card: won, created } = (await printed.json()) as { card: Card; created?: boolean }
+      setSaved((s) => ({
+        status: "watched",
+        rating: s?.rating ?? null,
+        card: { seed: won.seed, rarity: won.rarity, serial: won.serial_number, createdAt: won.created_at },
+      }))
       setJustWon(created === true)
     } catch {
-      setError("La carte n'a pas pu être tirée. Réessayez.")
+      setError(t("La carte n'a pas pu être tirée. Réessayez.", "The card could not be printed. Try again."))
     } finally {
       setBusy(false)
     }
   }
 
+  function message(): string {
+    if (card) {
+      const print = PRINT_LABELS[lang][card.rarity].toLowerCase()
+      return justWon
+        ? t(
+            `Votre carte est tirée : ${print}, ${RARITY_WEIGHTS[card.rarity]} cartes sur 100.`,
+            `Your card is printed: ${print}, ${RARITY_WEIGHTS[card.rarity]} cards in 100.`
+          )
+        : t(`Cette carte est dans votre collection : ${print}.`, `This card is in your collection: ${print}.`)
+    }
+    return status === "watching"
+      ? t(
+          "Au programme de votre soirée. Revenez après la séance pour tirer sa carte.",
+          "On your program for tonight. Come back after the film to get its card."
+        )
+      : t(
+          "Une fois le film vu, vous tirez sa carte. Le sort décide du tirage.",
+          "Once you have seen the film, you get its card. Chance decides the print."
+        )
+  }
+
   return (
     <div ref={stage} className="grid gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
       <LobbyCard
-        key={card?.id ?? "film"}
+        key={card?.seed ?? "film"}
         film={film}
         seed={card?.seed ?? hashString(film.title)}
         rarity={card?.rarity ?? "rare"}
         number={film.number}
         total={total}
-        serial={card?.serial_number}
+        serial={card?.serial}
         developing={justWon}
         large
       />
@@ -110,43 +138,28 @@ export function MovieStage({
 
         <div className="mt-7 border-t border-rule pt-6">
           <p className="mb-4 text-sm leading-relaxed text-muted" aria-live="polite">
-            {justWon && card
-              ? `Votre carte est tirée : ${PRINT_LABELS[card.rarity].toLowerCase()}, ${RARITY_WEIGHTS[card.rarity]} cartes sur 100.${visitor ? " Elle reste dans ce navigateur." : ""}`
-              : card
-                ? `Cette carte est dans votre collection : ${PRINT_LABELS[card.rarity].toLowerCase()}.`
-                : currentStatus === "watching"
-                  ? "Au programme de votre soirée. Revenez après la séance pour tirer sa carte."
-                  : "Une fois le film vu, vous tirez sa carte. Le sort décide du tirage."}
+            {message()}
           </p>
+          {entry && !signedIn && <NotKept />}
           <div className="flex flex-wrap gap-3">
-            {!signedIn && (
-              <>
-                <Link href={`/login?redirect=/movie/${film.id}`} className={buttonClass()}>
-                  Se connecter pour tirer sa carte
-                </Link>
-                <Link href="/visiteur" prefetch={false} className={buttonClass("secondary")}>
-                  Essayer en visiteur
-                </Link>
-              </>
-            )}
-            {signedIn && !card && (
+            {!card && (
               <Button onClick={markWatched} loading={busy}>
-                {busy ? "Un instant…" : "J'ai vu ce film"}
+                {busy ? t("Un instant…", "One moment…") : t("J'ai vu ce film", "I've seen this film")}
               </Button>
             )}
-            {signedIn && !card && !visitor && currentStatus !== "watching" && currentStatus !== "watched" && (
+            {!card && status === null && (
               <Button variant="secondary" onClick={planTonight} disabled={busy}>
-                Je le regarde ce soir
+                {t("Je le regarde ce soir", "Watching it tonight")}
               </Button>
             )}
             {card && (
               <Link href="/collection" className={buttonClass(justWon ? "primary" : "secondary")}>
-                Voir ma collection
+                {t("Voir ma collection", "See my collection")}
               </Link>
             )}
-            {card && currentStatus === "watched" && (
+            {card && (
               <Link href={`/movie/${film.id}/review`} className={buttonClass("secondary")}>
-                {rated ? "Revoir mon avis" : "Donner mon avis"}
+                {entry?.rating ? t("Revoir mon avis", "Edit my review") : t("Donner mon avis", "Rate this film")}
               </Link>
             )}
           </div>

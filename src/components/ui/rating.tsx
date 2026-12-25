@@ -1,5 +1,6 @@
 "use client"
 
+import { useLanguage } from "@/lib/i18n/client"
 import { cn } from "@/lib/utils/cn"
 
 interface RatingProps {
@@ -9,9 +10,10 @@ interface RatingProps {
 
 /** A mark out of ten, as ten boxes to tick. */
 export function Rating({ value, onChange }: RatingProps) {
+  const { t } = useLanguage()
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold">Votre note sur 10</legend>
+      <legend className="mb-2 text-sm font-semibold">{t("Votre note sur 10", "Your rating out of 10")}</legend>
       <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
         {Array.from({ length: 10 }, (_, i) => i + 1).map((mark) => (
           <label

@@ -5,7 +5,9 @@ import { SectionNav } from "@/components/layout/section-nav"
 import { Part, Points, Side } from "@/components/layout/sheet"
 import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
 import { AiNotice } from "@/components/ui/ai-notice"
+import { FrenchNote } from "@/components/ui/french-note"
 import { getCatalogue } from "@/lib/catalogue"
+import { getLanguage } from "@/lib/i18n/server"
 import { countryLabel, joinLabels, periodLabel } from "@/lib/labels"
 import { movementLabel, movementSlug, withoutOpeningCheer } from "@/lib/movements"
 import { getMovementBySlug, getMovements } from "@/lib/supabase/queries/movements"
@@ -16,17 +18,20 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params
+  const [{ t }, { slug }] = await Promise.all([getLanguage(), params])
   const movement = await getMovementBySlug(await createClient(), slug).catch(() => null)
-  if (!movement) return { title: "Mouvement introuvable, MovieCard" }
+  if (!movement) return { title: t("Mouvement introuvable, MovieCard", "Movement not found, MovieCard") }
   return {
-    title: `${movement.name_fr}, MovieCard`,
-    description: withoutOpeningCheer(movement.description).slice(0, 160),
+    title: `${t(movement.name_fr, movement.name)}, MovieCard`,
+    description: t(
+      withoutOpeningCheer(movement.description).slice(0, 160),
+      `${movement.name}: its films in the catalog and its directors`
+    ),
   }
 }
 
 export default async function MovementDetailPage({ params }: Props) {
-  const { slug } = await params
+  const [{ lang, t }, { slug }] = await Promise.all([getLanguage(), params])
   const supabase = await createClient()
   const movement = await getMovementBySlug(supabase, slug).catch(() => null)
   if (!movement) notFound()
@@ -54,28 +59,31 @@ export default async function MovementDetailPage({ params }: Props) {
     <>
       <SectionNav of="learn" />
       <Page>
-        <PageTitle title={movement.name_fr}>
+        <PageTitle title={t(movement.name_fr, movement.name)}>
           <p>
-            {periodLabel(movement.period)}, {joinLabels(movement.country, countryLabel)}
+            {periodLabel(movement.period, lang)}, {joinLabels(movement.country, countryLabel, lang)}
           </p>
         </PageTitle>
 
         <div className="sheet grid gap-x-14 gap-y-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <div className="max-w-[42rem] space-y-10">
-            <p className="whitespace-pre-line text-lg leading-relaxed">{withoutOpeningCheer(movement.description)}</p>
+            <FrenchNote question={`What is ${movement.name}, and which films should I start with?`}>
+              This text is in French for now.
+            </FrenchNote>
+            <p lang="fr" className="whitespace-pre-line text-lg leading-relaxed">{withoutOpeningCheer(movement.description)}</p>
             {movement.key_characteristics.length > 0 && (
-              <Part title="À quoi on le reconnaît">
-                <Points items={movement.key_characteristics} />
+              <Part title={t("À quoi on le reconnaît", "How to recognize it")}>
+                <Points lang="fr" items={movement.key_characteristics} />
               </Part>
             )}
             {movement.historical_context && (
-              <Part title="Contexte historique">
-                <p className="whitespace-pre-line">{movement.historical_context}</p>
+              <Part title={t("Contexte historique", "Historical context")}>
+                <p lang="fr" className="whitespace-pre-line">{movement.historical_context}</p>
               </Part>
             )}
             {movement.cultural_impact && (
-              <Part title="Ce qu'il a laissé">
-                <p className="whitespace-pre-line">{movement.cultural_impact}</p>
+              <Part title={t("Ce qu'il a laissé", "What it left behind")}>
+                <p lang="fr" className="whitespace-pre-line">{movement.cultural_impact}</p>
               </Part>
             )}
             <AiNotice />
@@ -83,26 +91,26 @@ export default async function MovementDetailPage({ params }: Props) {
 
           <div className="space-y-8 text-[0.9375rem]">
             {movement.key_directors.length > 0 && (
-              <Side title="Principaux cinéastes">
-                <ul className="space-y-1">{movement.key_directors.map((d) => <li key={d}>{d}</li>)}</ul>
+              <Side title={t("Principaux cinéastes", "Main directors")}>
+                <ul lang="fr" className="space-y-1">{movement.key_directors.map((d) => <li key={d}>{d}</li>)}</ul>
               </Side>
             )}
             {movement.influenced_by.length > 0 && (
-              <Side title="Influencé par">
-                <ul className="space-y-1">{movement.influenced_by.map((m) => <li key={m}>{movementLabel(m)}</li>)}</ul>
+              <Side title={t("Influencé par", "Influenced by")}>
+                <ul lang="fr" className="space-y-1">{movement.influenced_by.map((m) => <li key={m}>{movementLabel(m, lang)}</li>)}</ul>
               </Side>
             )}
             {movement.influenced.length > 0 && (
-              <Side title="A influencé">
-                <ul className="space-y-1">{movement.influenced.map((m) => <li key={m}>{movementLabel(m)}</li>)}</ul>
+              <Side title={t("A influencé", "Influenced")}>
+                <ul lang="fr" className="space-y-1">{movement.influenced.map((m) => <li key={m}>{movementLabel(m, lang)}</li>)}</ul>
               </Side>
             )}
             {related.length > 0 && (
-              <Side title="Mouvements voisins">
+              <Side title={t("Mouvements voisins", "Related movements")}>
                 <ul className="space-y-1.5">
                   {related.map((m) => (
                     <li key={m.id}>
-                      <Link href={`/movements/${m.slug}`} className="text-link">{m.name_fr}</Link>
+                      <Link href={`/movements/${m.slug}`} className="text-link">{t(m.name_fr, m.name)}</Link>
                     </li>
                   ))}
                 </ul>
@@ -114,14 +122,17 @@ export default async function MovementDetailPage({ params }: Props) {
         <section className="mt-16">
           <h2 className="poster-type text-balance text-4xl">
             {ownFilms.length > 0
-              ? "Films du mouvement au catalogue"
-              : "Aucun film du catalogue n'est rattaché à ce mouvement"}
+              ? t("Films du mouvement au catalogue", "Films of this movement in the catalog")
+              : t("Aucun film du catalogue n'est rattaché à ce mouvement", "No film in the catalog belongs to this movement")}
           </h2>
           {ownFilms.length === 0 && (
             <p className="mt-3 max-w-2xl leading-relaxed text-muted">
               {directorFilms.length > 0
-                ? "Voici les films de ses principaux cinéastes que contient le catalogue. Ils n'appartiennent pas forcément au mouvement."
-                : "Ses principaux cinéastes n'y sont pas non plus."}
+                ? t(
+                    "Voici les films de ses principaux cinéastes que contient le catalogue. Ils n'appartiennent pas forcément au mouvement.",
+                    "Here are the catalog's films by its main directors. They do not all belong to the movement."
+                  )
+                : t("Ses principaux cinéastes n'y sont pas non plus.", "Its main directors are not there either.")}
             </p>
           )}
           {listed.length > 0 && (

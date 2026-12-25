@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/i18n"
 import type { Rarity } from "@/types"
 import { mulberry32 } from "./prng"
 
@@ -18,12 +19,21 @@ export const PRINT_BY_RARITY: Readonly<Record<Rarity, PrintProcess>> = {
 }
 
 /** Name of the print, as written in the margin. */
-export const PRINT_LABELS: Readonly<Record<Rarity, string>> = {
-  common: "Noir et blanc",
-  uncommon: "Sépia",
-  rare: "Couleurs",
-  epic: "Retouché à la main",
-  legendary: "Retouché, filet laiton",
+export const PRINT_LABELS: Readonly<Record<Lang, Readonly<Record<Rarity, string>>>> = {
+  fr: {
+    common: "Noir et blanc",
+    uncommon: "Sépia",
+    rare: "Couleurs",
+    epic: "Retouché à la main",
+    legendary: "Retouché, filet laiton",
+  },
+  en: {
+    common: "Black and white",
+    uncommon: "Sepia",
+    rare: "Color",
+    epic: "Hand-painted",
+    legendary: "Hand-painted, brass edge",
+  },
 }
 
 /** Where the whole poster stands next to the still. */

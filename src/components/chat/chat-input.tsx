@@ -3,15 +3,20 @@
 import { useState, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { FIELD } from "@/components/ui/input"
+import { useLanguage } from "@/lib/i18n/client"
+import { MAX_MESSAGE } from "@/lib/rag/limits"
 import { cn } from "@/lib/utils/cn"
 
 interface ChatInputProps {
   readonly onSend: (message: string) => void
   readonly disabled?: boolean
+  /** A question already written, to send or to change. */
+  readonly initial?: string
 }
 
-export function ChatInput({ onSend, disabled }: ChatInputProps) {
-  const [value, setValue] = useState("")
+export function ChatInput({ onSend, disabled, initial = "" }: ChatInputProps) {
+  const { t } = useLanguage()
+  const [value, setValue] = useState(initial)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const handleSend = useCallback(() => {
@@ -50,13 +55,14 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         onInput={handleInput}
-        placeholder="Votre question sur un film"
+        placeholder={t("Votre question sur un film", "Your question about a film")}
         disabled={disabled}
-        aria-label="Votre question"
-        rows={1}
+        aria-label={t("Votre question", "Your question")}
+        maxLength={MAX_MESSAGE}
+        rows={Math.min(3, Math.ceil((initial.length + 1) / 45))}
         className={cn(FIELD, "flex-1 resize-none")}
       />
-      <Button onClick={handleSend} disabled={disabled || !value.trim()}>Envoyer</Button>
+      <Button onClick={handleSend} disabled={disabled || !value.trim()}>{t("Envoyer", "Send")}</Button>
     </div>
   )
 }
