@@ -4,7 +4,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { BookOpen, Clapperboard, Images, LayoutGrid, MessageCircle, Search, User } from "lucide-react"
 import { cn } from "@/lib/utils/cn"
-import { useAuth } from "@/lib/hooks/use-auth"
 import { useLanguage } from "@/lib/i18n/client"
 import { LanguageSwitch } from "./language-switch"
 
@@ -22,9 +21,9 @@ const NAV_ENTRIES = [
   { href: "/chat", label: ["CinéBot", "CinéBot"], icon: MessageCircle, pages: [] },
 ] as const
 
-export function Navbar() {
+/** `signedIn` comes from the server: the browser does not load the database client to know it. */
+export function Navbar({ signedIn }: { readonly signedIn: boolean }) {
   const pathname = usePathname()
-  const { user } = useAuth()
   const { t } = useLanguage()
 
   const isCurrent = (entry: (typeof NAV_ENTRIES)[number]) =>
@@ -34,7 +33,7 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-background">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
-          <Link href="/" className="poster-type text-[1.75rem] text-foreground" aria-label={t("MovieCard, accueil", "MovieCard, home")}>
+          <Link href="/" className="poster-type flex h-full items-center text-[1.75rem] text-foreground" aria-label={t("MovieCard, accueil", "MovieCard, home")}>
             MovieCard
           </Link>
 
@@ -70,7 +69,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/profile"
-              aria-label={user ? t("Mon compte", "My account") : t("Mes données", "My data")}
+              aria-label={signedIn ? t("Mon compte", "My account") : t("Mes données", "My data")}
               className="-mr-3 grid size-11 place-items-center text-muted transition-colors hover:text-foreground"
             >
               <User className="size-5" aria-hidden="true" />

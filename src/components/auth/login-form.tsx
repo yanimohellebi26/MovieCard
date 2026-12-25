@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useLanguage } from "@/lib/i18n/client"
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client"
 
 /** `redirect` is a path of this site, checked by the page. */
 export function LoginForm({ redirect }: { readonly redirect: string }) {
@@ -20,6 +19,7 @@ export function LoginForm({ redirect }: { readonly redirect: string }) {
     e.preventDefault()
     setError(null)
     setLoading(true)
+    const { createClient, isSupabaseConfigured } = await import("@/lib/supabase/client")
     const failure = isSupabaseConfigured()
       ? (await createClient().auth.signInWithPassword({ email, password })).error
       : { code: "not_configured" }

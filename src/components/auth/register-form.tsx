@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useLanguage } from "@/lib/i18n/client"
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client"
 
 /** Only shown while sign-ups are open (see lib/signup.ts). */
 export function RegisterForm() {
@@ -36,6 +35,7 @@ export function RegisterForm() {
       return
     }
 
+    const { createClient, isSupabaseConfigured } = await import("@/lib/supabase/client")
     if (!isSupabaseConfigured()) {
       setError(t("Les comptes ne sont pas disponibles.", "Accounts are not available."))
       return

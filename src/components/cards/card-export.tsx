@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { toPng } from "html-to-image"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/i18n/client"
 import type { HeldCard } from "./card-gallery"
@@ -21,6 +20,7 @@ export function CardExport({ card, film, total }: CardExportProps) {
     if (!ref.current) return
     setState("working")
     try {
+      const { toPng } = await import("html-to-image")
       // TMDB only allows other origins on requests that carry one. The copy cached by the <img>
       // of the page was fetched without, so the pictures are asked for again.
       const dataUrl = await toPng(ref.current, { width: 1050, height: 825, pixelRatio: 2, cacheBust: true })

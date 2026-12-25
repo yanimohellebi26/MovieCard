@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { League_Gothic, Libre_Franklin } from "next/font/google";
-import { Providers } from "@/components/layout/providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { LanguageProvider } from "@/lib/i18n/client";
 import { getLanguage } from "@/lib/i18n/server";
+import { isSignedIn } from "@/lib/supabase/account";
 import "./globals.css";
 
 const leagueGothic = League_Gothic({ variable: "--font-league", subsets: ["latin", "latin-ext"] });
@@ -42,7 +43,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { lang, t } = await getLanguage();
+  const [{ lang, t }, signedIn] = await Promise.all([getLanguage(), isSignedIn()]);
   return (
     <html lang={lang} className={`${leagueGothic.variable} ${libreFranklin.variable}`}>
       <body className="antialiased min-h-dvh flex flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0">
@@ -52,13 +53,13 @@ export default async function RootLayout({
         >
           {t("Aller au contenu", "Skip to content")}
         </a>
-        <Providers lang={lang}>
-          <Navbar />
+        <LanguageProvider lang={lang}>
+          <Navbar signedIn={signedIn} />
           <main id="contenu" className="flex-1">
             {children}
           </main>
           <Footer />
-        </Providers>
+        </LanguageProvider>
       </body>
     </html>
   );

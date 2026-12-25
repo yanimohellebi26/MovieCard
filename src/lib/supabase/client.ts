@@ -1,3 +1,7 @@
+/**
+ * The database client of the browser is heavy (200 kB): this file is only imported when it is
+ * needed, with `await import("@/lib/supabase/client")`, by the search and the account forms.
+ */
 import { createBrowserClient } from "@supabase/ssr";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""
