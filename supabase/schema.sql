@@ -101,10 +101,11 @@ CREATE POLICY "Movies are viewable by everyone"
   ON movies FOR SELECT
   USING (true);
 
--- User profiles: users can read all, but only edit their own
-CREATE POLICY "User profiles are viewable by everyone"
+-- User profiles: users can only access their own
+CREATE POLICY "Users can view their own profile"
   ON user_profiles FOR SELECT
-  USING (true);
+  TO authenticated
+  USING ((SELECT auth.uid()) = user_id);
 
 CREATE POLICY "Users can insert their own profile"
   ON user_profiles FOR INSERT
@@ -167,7 +168,9 @@ BEGIN
   INSERT INTO public.streaks (user_id) VALUES (new.id);
   RETURN new;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = '';
+
+REVOKE EXECUTE ON FUNCTION handle_new_user() FROM PUBLIC, anon, authenticated;
 
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users

@@ -124,7 +124,7 @@ src/
 │   └── rate-limit.ts   # compteur en mémoire
 └── proxy.ts        # session Supabase des comptes
 supabase/           # schema.sql, migration-education.sql, migration-visitor.sql,
-                    # migration-quotas.sql, corrections-*.sql
+                    # migration-quotas.sql, migration-profils.sql, corrections-*.sql
 scripts/            # remplissage de la base (TMDB, Gemini, compte visiteur), eval/
 ```
 
