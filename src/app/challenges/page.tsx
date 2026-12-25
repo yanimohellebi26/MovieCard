@@ -4,6 +4,7 @@ import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
 import { FilmGrid, FilmPrint } from "@/components/movie/film-print"
 import { getCatalogue } from "@/lib/catalogue"
+import { getReader } from "@/lib/english"
 import { getLanguage } from "@/lib/i18n/server"
 import { getAccount } from "@/lib/supabase/account"
 import { getActiveChallenges, getPastChallenges } from "@/lib/supabase/queries/challenges"
@@ -28,6 +29,7 @@ export default async function ChallengesPage() {
     getPastChallenges(supabase).catch(() => []),
     account ? getUserMovies(supabase, account.id, "watched") : null,
   ])
+  const read = await getReader("learn", lang)
   const filmById = new Map(films.map((f) => [f.id, f]))
   const accountSeen = watched?.map((um) => um.movie_id) ?? null
 
@@ -67,7 +69,7 @@ export default async function ChallengesPage() {
                 return (
                   <article key={challenge.id} className="border-t border-rule pt-5">
                     <h3 className="poster-type text-4xl">{t(challenge.title_fr, challenge.title)}</h3>
-                    <p lang="fr" className="mt-2 max-w-2xl leading-relaxed text-muted">{challenge.description}</p>
+                    <p className="mt-2 max-w-2xl leading-relaxed text-muted" {...read(challenge.description)} />
                     <p className="mb-6 mt-2 text-sm">
                       {group.ended ? t(`Terminé le ${date}`, `Closed on ${date}`) : t(`Jusqu'au ${date}`, `Until ${date}`)}.
                       <SeenCount accountSeen={accountSeen} filmIds={challenge.movie_ids} />

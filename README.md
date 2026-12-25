@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/MovieCard/actions/workflows/ci.yml)
 
-> **In English.** A way to explore world cinema: 341 films from 1920 to 2023, suggestions that steer you toward countries and decades you have not seen, and a collectible card for every film watched. The CineBot assistant finds films with a hybrid search that reaches a recall at 5 of 0.98 on 50 questions. Those questions were written by an AI agent, not by users. A check of the AI-written texts confirmed errors in 2.6% of the statements reviewed. The interface is in English and French, the notes about films in French only for now. [Try it, no account needed](https://moviecard-seven.vercel.app).
+> **In English.** A way to explore world cinema: 341 films from 1920 to 2023, suggestions that steer you toward countries and decades you have not seen, and a collectible card for every film watched. The CineBot assistant finds films with a hybrid search that reaches a recall at 5 of 0.98 on 50 questions. Those questions were written by an AI agent, not by users. A check of the AI-written texts confirmed errors in 2.6% of the statements reviewed. The whole site is in English and French; the English notes are an AI translation of the French ones. [Try it, no account needed](https://moviecard-seven.vercel.app).
 
 **Démo : [moviecard-seven.vercel.app](https://moviecard-seven.vercel.app)** (sans compte ; [collection d'exemple](https://moviecard-seven.vercel.app/example))
 
@@ -46,7 +46,9 @@ Tout marche sans compte : tirer un film, le marquer comme vu, gagner sa carte, l
 
 ## Deux langues
 
-L'interface existe en français et en anglais (`src/lib/i18n/`) : langue du navigateur au départ, puis choix « FR / EN » gardé dans un cookie. CinéBot répond dans la langue de la question. Les textes des films, des mouvements et des cinéastes n'existent qu'en français pour l'instant ; l'interface anglaise le signale.
+L'interface existe en français et en anglais (`src/lib/i18n/`) : langue du navigateur au départ, puis choix « FR / EN » gardé dans un cookie. CinéBot répond dans la langue de la question.
+
+Les textes longs (films, mouvements, cinéastes, glossaire, parcours, éphéméride) sont écrits en français dans la base. Leur version anglaise est dans `src/data/english/`, 7 977 textes traduits par Gemini 3.5 Flash avec `scripts/translate-texts.mts` et retrouvés par l'empreinte du texte français (`src/lib/english.ts`) : si un texte change en base, le site affiche le français, signalé comme tel, jusqu'à la prochaine traduction. Le script vérifie que les nombres sont conservés, qu'il ne reste pas de français et que la longueur est plausible. Un agent IA a en plus contrôlé les noms de prix et relu 24 textes tirés au sort ; personne n'a relu l'ensemble.
 
 ## La recherche du CineBot
 
@@ -105,7 +107,7 @@ src/
 ├── app/            # Pages (catalog, movie/[id], collection, progress, journeys, chat…),
 │                   # routes API et /example
 ├── components/     # cards/, chat/, movie/, journal/ (données gardées ici), layout/, marquee.tsx (le fronton)…
-├── data/           # les 341 films de départ et leurs embeddings
+├── data/           # les 341 films de départ, leurs embeddings, les textes anglais, les corrections
 ├── lib/
 │   ├── ai/             # client Gemini sur Vertex AI (point d'accès compatible OpenAI)
 │   ├── card-engine/    # génération déterministe des cartes
@@ -148,6 +150,7 @@ npx tsx --env-file=.env.local scripts/seed-db.ts           # 341 films, enrichis
 npx tsx --env-file=.env.local scripts/enrich-education.ts  # contenu éducatif (Gemini)
 npx tsx --env-file=.env.local scripts/seed-journeys.ts     # parcours guidés
 npx tsx --env-file=.env.local scripts/seed-challenges.ts   # défis
+npx tsx --env-file=.env.local scripts/translate-texts.mts  # version anglaise des textes (Gemini)
 ```
 
 ### Variables d'environnement
@@ -159,7 +162,7 @@ Toutes les clés restent côté serveur, sauf les deux variables `NEXT_PUBLIC_*`
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Auth et lecture des données |
 | `SUPABASE_SERVICE_ROLE_KEY` | Scripts de remplissage, `/api/movies/enrich`, limites du chat |
 | `TMDB_ACCESS_TOKEN` | `scripts/seed-db.ts` (affiches, synopsis, casting) |
-| `VERTEX_API_KEY`, `VERTEX_PROJECT` | CineBot et anecdotes : Gemini sur Vertex AI (clé en mode express) |
+| `VERTEX_API_KEY`, `VERTEX_PROJECT` | CineBot, anecdotes et traduction : Gemini sur Vertex AI (clé en mode express) |
 | `VERTEX_LOCATION`, `GEMINI_MODEL` | Facultatifs : `global` et `gemini-3.5-flash-lite` par défaut |
 | `GEMINI_API_KEY` | `scripts/enrich-education.ts`, et repli des anecdotes sans Vertex |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | Replis du CineBot sans Vertex (facultatifs) |

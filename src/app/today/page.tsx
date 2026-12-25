@@ -2,8 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Notice, Page, PageTitle } from "@/components/layout/page"
 import { SectionNav } from "@/components/layout/section-nav"
-import { FrenchNote } from "@/components/ui/french-note"
+import { AiNotice } from "@/components/ui/ai-notice"
 import { getCatalogue } from "@/lib/catalogue"
+import { getReader } from "@/lib/english"
 import { LOCALES } from "@/lib/i18n"
 import { getLanguage } from "@/lib/i18n/server"
 import { getTodayFact } from "@/lib/supabase/queries/daily-facts"
@@ -32,6 +33,7 @@ const FACT_LABELS: Record<FactType, readonly [fr: string, en: string]> = {
 
 export default async function TodayPage() {
   const { lang, t } = await getLanguage()
+  const read = await getReader("learn", lang)
   const fact = await getTodayFact(await createClient()).catch(() => null)
   const label = fact ? t<string>(FACT_LABELS[fact.fact_type][0], FACT_LABELS[fact.fact_type][1]) : ""
   const film = fact?.related_movie_id
@@ -49,11 +51,10 @@ export default async function TodayPage() {
             <div>
               <p className="poster-type text-6xl">{fact.year_event ?? label}</p>
               {fact.year_event && <p className="mt-1 text-sm text-muted">{label}</p>}
-              {lang === "en" && <div className="mt-5"><FrenchNote>This fact is in French for now.</FrenchNote></div>}
-              <p lang="fr" className="mt-5 max-w-xl text-lg leading-relaxed">{fact.fact_text}</p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed" {...read(fact.fact_text)} />
               {(fact.related_director || fact.source) && (
                 <p className="mt-4 text-sm text-muted">
-                  {[fact.related_director, fact.source && t(`Source : ${fact.source}`, `Source: ${fact.source}`)].filter(Boolean).join(". ")}
+                  {[fact.related_director, fact.source && t(`Source : ${fact.source}`, `Source: ${read(fact.source).children}`)].filter(Boolean).join(". ")}
                 </p>
               )}
               {film && (
@@ -61,6 +62,7 @@ export default async function TodayPage() {
                   {t(`Voir la fiche de ${film.title}`, `Open ${film.title}`)}
                 </Link>
               )}
+              <div className="mt-6"><AiNotice /></div>
             </div>
             {film?.poster_url && (
               <img src={tmdbImage(film.poster_url, "w342")} alt="" className="w-40 md:w-full" />
